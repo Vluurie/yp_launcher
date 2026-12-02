@@ -290,13 +290,16 @@ fn plain_wine_on_path_is_the_last_resort() {
 }
 
 #[test]
-fn process_queries_use_pgrep_and_pkill() {
+fn macos_process_queries_use_pgrep_and_pkill() {
     let fake = Arc::new(
         FakeRunner::new()
             .respond_program("pgrep", ProcessOutput::success("123\n"))
             .respond_program("pkill", ProcessOutput::failure(1, "")),
     );
-    let adapter = linux_adapter_with(yp_host::wine::WineContext::isolated(support::linux_host("/h")), fake.clone());
+    let adapter = macos_adapter_with(
+        yp_host::wine::WineContext::isolated(support::host_for(Os::MacOs, &[], "/r")),
+        fake.clone(),
+    );
     assert!(adapter.is_game_running());
     assert!(!adapter.terminate_game());
     let calls = fake.calls();

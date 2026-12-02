@@ -94,10 +94,18 @@ impl PlatformAdapter for WineAdapter {
     }
 
     fn is_game_running(&self) -> bool {
+        #[cfg(target_os = "linux")]
+        if self.ctx.os() == Os::Linux {
+            return super::linux::game_process::running();
+        }
         self.query("pgrep")
     }
 
     fn terminate_game(&self) -> bool {
+        #[cfg(target_os = "linux")]
+        if self.ctx.os() == Os::Linux {
+            return super::linux::game_process::terminate();
+        }
         self.query("pkill")
     }
 
