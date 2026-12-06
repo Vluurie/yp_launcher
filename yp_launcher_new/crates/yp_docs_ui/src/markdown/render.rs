@@ -1,6 +1,5 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
-use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -25,7 +24,7 @@ pub type ToolRenderer = Rc<dyn Fn(&ToolMarker, &mut Window, &mut App) -> Option<
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Figure {
-    pub path: PathBuf,
+    pub resource: gpui::Resource,
     pub width: u32,
     pub height: u32,
 }
@@ -554,7 +553,8 @@ impl Renderer<'_> {
         let alpha = self.look.theme.alpha;
         let sizes = self.look.sizes;
         let hover = colors.accent_primary.opacity(alpha.vignette);
-        let path = figure.path.clone();
+        let source = gpui::ImageSource::Resource(figure.resource);
+        let lightbox_source = source.clone();
         let frame = h_flex()
             .id(self.id("figure"))
             .w_full()
@@ -566,9 +566,9 @@ impl Renderer<'_> {
             .border_color(colors.border_light)
             .cursor_pointer()
             .hover(move |style| style.border_color(hover))
-            .on_click(move |_, window, cx| Lightbox::open(path.clone(), window, cx))
+            .on_click(move |_, window, cx| Lightbox::open(lightbox_source.clone(), window, cx))
             .child(
-                img(figure.path)
+                img(source)
                     .size_full()
                     .object_fit(ObjectFit::Cover),
             );

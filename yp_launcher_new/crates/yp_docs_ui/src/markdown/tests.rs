@@ -457,7 +457,7 @@ fn test_context() -> MarkdownContext {
     MarkdownContext::new("test")
         .figures(|source| {
             Some(Figure {
-                path: docs_dir().join("images").join(source),
+                resource: docs_dir().join("images").join(source).into(),
                 width: 640,
                 height: 360,
             })

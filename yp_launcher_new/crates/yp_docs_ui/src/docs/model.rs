@@ -17,31 +17,29 @@ pub const FIRST_MOD_PAGE: &str = "01_first_mod.md";
 pub struct DocsConfig {
     pub docs_dir: PathBuf,
     pub editable: bool,
+    pub use_embedded: bool,
 }
 
 impl Global for DocsConfig {}
 
 impl DocsConfig {
     pub fn detect(cx: &App) -> Self {
-        let paths = &cx.env().paths;
-        let beside_launcher = paths.docs_dir();
-        let docs_dir = if beside_launcher.is_dir() {
-            beside_launcher
-        } else {
-            let unpacked = paths.data_dir.join(super::embedded::UNPACKED_DIR_NAME);
-            match super::embedded::unpack_embedded(&unpacked) {
-                Ok(Some(dir)) => dir,
-                Ok(None) => beside_launcher,
-                Err(error) => {
-                    log::warn!("could not unpack the embedded docs to {}: {error}", unpacked.display());
-                    beside_launcher
-                }
-            }
-        };
         Self {
-            docs_dir,
+            docs_dir: cx.env().paths.docs_dir(),
             editable: cfg!(debug_assertions),
+            use_embedded: true,
         }
+    }
+
+    fn library(self) -> DocsLibrary {
+        let library = DocsLibrary::new(self.docs_dir).editable(self.editable);
+        if self.use_embedded {
+            let files = yp_ui::Assets::embedded_under("docs/");
+            return library.with_embedded(
+                files.into_iter().map(|file| (format!("assets/{}", file.path), file.data)),
+            );
+        }
+        library
     }
 
     pub fn current(cx: &App) -> Self {
@@ -161,16 +159,24 @@ fn figures_of(library: &DocsLibrary, page_path: &str, document: &Document) -> Ha
     let mut figures = HashMap::new();
     for source in sources {
         let asset = normalize_relative(page_path, &source);
-        let Some(path) = library.file_for(&asset) else {
+        let (resource, dimensions) = if let Some(path) = library.materialize(&asset) {
+            let dimensions = image::image_dimensions(&path);
+            (gpui::Resource::from(path), dimensions)
+        } else if let Some(bytes) = library.embedded_bytes(&asset) {
+            let Some(key) = asset.strip_prefix("assets/") else { continue };
+            let dimensions = image::ImageReader::new(std::io::Cursor::new(bytes))
+                .with_guessed_format()
+                .map_err(image::ImageError::IoError)
+                .and_then(|reader| reader.into_dimensions());
+            (gpui::Resource::Embedded(key.to_owned().into()), dimensions)
+        } else {
             continue;
         };
-        let Ok((width, height)) = image::image_dimensions(&path) else {
-            continue;
-        };
+        let Ok((width, height)) = dimensions else { continue };
         figures.insert(
             source,
             Figure {
-                path,
+                resource,
                 width,
                 height,
             },
@@ -198,7 +204,7 @@ fn lock(library: &Mutex<DocsLibrary>) -> MutexGuard<'_, DocsLibrary> {
 pub fn load_page(library: &Mutex<DocsLibrary>, page: &DocPage) -> Result<OpenPage, String> {
     let mut library = lock(library);
     let markdown = library
-        .content(&page.path)
+        .open_content(&page.path)
         .map_err(|error| error.to_string())?;
     let document = parse_document(&markdown);
     let figures = figures_of(&library, &page.path, &document);
@@ -255,7 +261,7 @@ impl DocsModel {
         single_page: bool,
         cx: &mut Context<Self>,
     ) -> Self {
-        let library = DocsLibrary::new(config.docs_dir).editable(config.editable);
+        let library = config.library();
         let editable = library.can_edit();
         let mut this = Self {
             library: Arc::new(Mutex::new(library)),
@@ -300,7 +306,9 @@ impl DocsModel {
     }
 
     pub fn can_edit(&self) -> bool {
-        self.editable
+        self.current
+            .as_ref()
+            .map_or(self.editable, |page| page.source_file.is_some())
     }
 
     pub fn active_category(&self) -> &str {
@@ -753,9 +761,58 @@ mod tests {
             .find(|open| !open.figures.is_empty())
             .expect("a page with a figure");
         for figure in with_images.figures.values() {
-            assert!(figure.path.is_file());
+            assert!(matches!(&figure.resource, gpui::Resource::Path(path) if path.is_file()));
             assert!(figure.width > 0 && figure.height > 0);
         }
+    }
+
+    const GUIDE: &str = "assets/docs/native/guide.md";
+    const GUIDE_TEXT: &str = "# Guide\n\n![Example](../images/example.jpg)";
+
+    fn embedded_library(docs: &std::path::Path) -> Mutex<DocsLibrary> {
+        let image = std::fs::read(docs_dir().join("images/custom_item.jpg")).unwrap();
+        Mutex::new(DocsLibrary::new(docs).editable(true).with_embedded([
+            (GUIDE.to_owned(), GUIDE_TEXT.as_bytes().into()),
+            ("assets/docs/native/other.md".to_owned(), b"# Other".as_slice().into()),
+            ("assets/docs/images/example.jpg".to_owned(), image.into()),
+        ]))
+    }
+
+    #[test]
+    fn opening_embedded_pages_saves_only_the_page_and_its_figures() {
+        let root = tempfile::tempdir().unwrap();
+        let docs = root.path().join("assets").join("docs");
+        let library = embedded_library(&docs);
+        assert_eq!(lock(&library).load_index().unwrap().len(), 2);
+        assert_eq!(lock(&library).search("Other").unwrap().len(), 1);
+        assert!(!docs.exists());
+
+        let guide = page(GUIDE, "Guide");
+        let open = load_page(&library, &guide).unwrap();
+        let saved = docs.join("native/guide.md");
+        assert_eq!(open.source_file.as_ref(), Some(&saved));
+        assert_eq!(std::fs::read_to_string(&saved).unwrap(), GUIDE_TEXT);
+        assert!(docs.join("images/example.jpg").is_file());
+        assert_eq!(open.figures.len(), 1);
+        assert!(!docs.join("native/other.md").exists());
+        assert!(!docs.join(".embedded").exists());
+
+        std::fs::write(&saved, "# Local edit").unwrap();
+        assert_eq!(load_page(&library, &guide).unwrap().markdown, "# Local edit");
+        lock(&library).invalidate();
+        assert_eq!(lock(&library).load_index().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn embedded_text_and_figures_open_when_the_assets_directory_cannot_be_created() {
+        let root = tempfile::tempdir().unwrap();
+        let assets = root.path().join("assets");
+        std::fs::write(&assets, "blocked").unwrap();
+        let library = embedded_library(&assets.join("docs"));
+        let open = load_page(&library, &page(GUIDE, "Guide")).unwrap();
+        assert_eq!(open.markdown, GUIDE_TEXT);
+        assert!(open.source_file.is_none());
+        assert_eq!(open.figures["../images/example.jpg"].resource, gpui::Resource::Embedded("docs/images/example.jpg".into()));
     }
 
     #[test]

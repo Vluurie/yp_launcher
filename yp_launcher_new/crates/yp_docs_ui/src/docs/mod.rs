@@ -1,4 +1,3 @@
-pub mod embedded;
 pub mod home;
 pub mod model;
 pub mod overlay;

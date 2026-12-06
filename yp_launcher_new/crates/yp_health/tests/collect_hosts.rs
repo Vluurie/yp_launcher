@@ -631,6 +631,17 @@ fn game_folder_without_an_exe_is_the_first_error() {
 
 #[test]
 fn host_platform_adapters_plug_into_collection_notifications_and_cache() {
+    #[cfg(target_os = "linux")]
+    let game = {
+        use std::os::unix::process::CommandExt;
+        use std::process::{Command, Stdio};
+
+        Command::new("cat")
+            .arg0(yp_core::consts::GAME_EXE_NAME)
+            .stdin(Stdio::piped())
+            .spawn()
+            .unwrap()
+    };
     let runner = FakeRunner::new().respond_program("pgrep", ProcessOutput::success("4242\n"));
     let rig = Rig::with_runner(Os::Linux, runner);
     let shared_runner: Arc<dyn ProcessRunner> = Arc::new(rig.runner.clone());
@@ -650,6 +661,8 @@ fn host_platform_adapters_plug_into_collection_notifications_and_cache() {
     .with_system_files(SystemFiles::under(&rig.system_root()))
     .with_gpu_probe(GpuProbe::default());
     let report = collector.collect(None, None, &CancelToken::new()).unwrap();
+    #[cfg(target_os = "linux")]
+    assert!(game.wait_with_output().unwrap().status.success());
     assert!(report.game_running);
     assert_eq!(report.system_info["Game running"], "yes");
     assert_eq!(report.nams_health.steam_running, Some(true));

@@ -63,6 +63,7 @@ impl Harness {
             DocsConfig {
                 docs_dir: docs_dir(),
                 editable: false,
+                use_embedded: false,
             },
             cx,
         );
@@ -168,6 +169,30 @@ fn init_registers_the_tools_tab_and_the_docs_overlay(cx: &mut TestAppContext) {
         assert!(!cx.registry().tabs.contains(TabId::Docs));
         assert!(!cx.global::<DocsConfig>().editable);
     });
+}
+
+#[gpui::test]
+fn startup_leaves_embedded_docs_on_demand(cx: &mut TestAppContext) {
+    let harness = Harness::new();
+    cx.update(|cx| {
+        yp_ui::init_for_tests(cx);
+        yp_state::init_with(harness.env.clone(), cx);
+        crate::init(cx);
+    });
+    let docs = harness.env.paths.docs_dir();
+    let old_cache = harness.env.paths.data_dir.join("embedded_docs");
+    assert!(!docs.exists());
+    assert!(!old_cache.exists());
+
+    let requested = yp_core::consts::THIRD_PARTY_DOC_PATH;
+    let (stage, cx) = open_stage(cx);
+    let overlay = open_docs(&stage, cx, Some(requested));
+    let embedded = yp_ui::Assets::exists(requested);
+    overlay.read_with(cx, |overlay, cx| {
+        assert_eq!(overlay.model().read(cx).current().is_some(), embedded);
+    });
+    assert_eq!(harness.env.paths.assets_dir.join(requested).is_file(), embedded);
+    assert!(!old_cache.exists());
 }
 
 #[gpui::test]
@@ -407,6 +432,7 @@ fn single_page_mode_and_a_missing_docs_folder_render(cx: &mut TestAppContext) {
         cx.set_global(DocsConfig {
             docs_dir: PathBuf::from("Z:/no/such/docs"),
             editable: true,
+            use_embedded: false,
         });
     });
     let missing = show(&stage, cx, |window, cx| DocsOverlay::new(None, false, window, cx));
@@ -429,6 +455,7 @@ fn editing_is_offered_only_for_an_editable_library_and_saves_the_page(cx: &mut T
         DocsConfig {
             docs_dir: docs.clone(),
             editable: true,
+            use_embedded: false,
         },
         cx,
     );
