@@ -1,6 +1,8 @@
+use std::borrow::Cow;
 use std::cmp::Ordering;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::io::{self, Write};
+use std::path::{Component, Path, PathBuf};
 
 use crate::error::{DocsError, Result};
 use crate::links;
@@ -97,6 +99,7 @@ pub struct DocsLibrary {
     editable: bool,
     pages: Option<Vec<DocPage>>,
     contents: HashMap<String, String>,
+    embedded: HashMap<String, Cow<'static, [u8]>>,
 }
 
 impl DocsLibrary {
@@ -106,12 +109,25 @@ impl DocsLibrary {
             editable: false,
             pages: None,
             contents: HashMap::new(),
+            embedded: HashMap::new(),
         }
     }
 
     pub fn editable(mut self, editable: bool) -> Self {
         self.editable = editable;
         self
+    }
+
+    pub fn with_embedded(
+        mut self,
+        files: impl IntoIterator<Item = (String, Cow<'static, [u8]>)>,
+    ) -> Self {
+        self.embedded.extend(files);
+        self
+    }
+
+    pub fn embedded_bytes(&self, path: &str) -> Option<&[u8]> {
+        self.embedded.get(path).map(AsRef::as_ref)
     }
 
     pub fn docs_dir(&self) -> &Path {
@@ -126,12 +142,46 @@ impl DocsLibrary {
         let relative = relative_of(asset_path)?;
         let mut file = self.docs_dir.clone();
         for part in relative.split('/').filter(|part| !part.is_empty()) {
-            if part == ".." || part == "." {
+            if part.contains('\\')
+                || !matches!(
+                    Path::new(part).components().next(),
+                    Some(Component::Normal(_))
+                )
+            {
                 return None;
             }
             file.push(part);
         }
         Some(file)
+    }
+
+    pub fn materialize(&self, asset_path: &str) -> Option<PathBuf> {
+        let file = self.file_for(asset_path)?;
+        if file.is_file() {
+            return Some(file);
+        }
+        let bytes = self.embedded_bytes(asset_path)?;
+        let parent = file.parent()?;
+        let save = || -> io::Result<()> {
+            std::fs::create_dir_all(parent)?;
+            let mut temp = tempfile::NamedTempFile::new_in(parent)?;
+            temp.write_all(bytes)?;
+            temp.persist_noclobber(&file).map_err(|error| error.error)?;
+            Ok(())
+        };
+        match save() {
+            Ok(()) => Some(file),
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists && file.is_file() => {
+                Some(file)
+            }
+            Err(error) => {
+                log::warn!(
+                    "Could not save embedded document asset {}: {error}",
+                    file.display()
+                );
+                None
+            }
+        }
     }
 
     pub fn source_file_for(&self, asset_path: &str) -> Option<PathBuf> {
@@ -162,17 +212,23 @@ impl DocsLibrary {
     }
 
     fn markdown_paths(&self) -> Vec<String> {
-        let mut paths: Vec<String> = walkdir::WalkDir::new(&self.docs_dir)
+        let on_disk = walkdir::WalkDir::new(&self.docs_dir)
             .follow_links(true)
             .into_iter()
             .filter_map(|entry| entry.ok())
             .filter(|entry| entry.file_type().is_file())
             .filter_map(|entry| yp_core::fs::rel_slash(&self.docs_dir, entry.path()))
-            .filter(|relative| relative.ends_with(MARKDOWN_EXTENSION))
-            .filter(|relative| relative.split('/').next() != Some(IMAGES_DIR))
-            .map(|relative| asset_path(&relative))
+            .map(|relative| asset_path(&relative));
+        let mut paths: Vec<_> = on_disk
+            .chain(self.embedded.keys().cloned())
+            .filter(|path| path.ends_with(MARKDOWN_EXTENSION))
+            .filter(|path| {
+                relative_of(path).and_then(|relative| relative.split('/').next())
+                    != Some(IMAGES_DIR)
+            })
             .collect();
         paths.sort_by(|a, b| compare_paths(a, b));
+        paths.dedup();
         paths
     }
 
@@ -210,13 +266,29 @@ impl DocsLibrary {
             .ok_or_else(|| DocsError::NotADocPath {
                 path: asset_path.to_owned(),
             })?;
-        let text = std::fs::read_to_string(&file).map_err(|source| yp_core::Error::Io {
+        let read = std::fs::read_to_string(&file).or_else(|error| {
+            if !file.is_file()
+                && let Some(bytes) = self.embedded_bytes(asset_path)
+            {
+                return std::str::from_utf8(bytes)
+                    .map(str::to_owned)
+                    .map_err(io::Error::other);
+            }
+            Err(error)
+        });
+        let text = read.map_err(|source| yp_core::Error::Io {
             op: yp_core::IoOp::Read,
             path: file.clone(),
             source,
         })?;
         self.contents.insert(asset_path.to_owned(), text.clone());
         Ok(text)
+    }
+
+    pub fn open_content(&mut self, asset_path: &str) -> Result<String> {
+        self.materialize(asset_path);
+        self.contents.remove(asset_path);
+        self.content(asset_path)
     }
 
     pub fn resolve_link(&self, from_path: &str, href: &str) -> Option<String> {

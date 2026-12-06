@@ -746,6 +746,7 @@ fn main() {
         cx.set_global(DocsConfig {
             docs_dir: fixture.docs_dir.clone(),
             editable: options.editable,
+            use_embedded: false,
         });
         yp_docs_ui::init(cx);
         cx.on_window_closed(|cx, _| {

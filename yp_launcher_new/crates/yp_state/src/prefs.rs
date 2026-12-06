@@ -242,7 +242,7 @@ fn saved_theme_id(prefs: &Prefs) -> ThemeId {
     prefs
         .saved_theme()
         .and_then(|code| ThemeId::from_code(&code))
-        .unwrap_or(ThemeId::NierNew)
+        .unwrap_or_default()
 }
 
 pub(crate) fn bind_ui(host: &HostEnv, cx: &mut gpui::App) {

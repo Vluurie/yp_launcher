@@ -507,10 +507,10 @@ fn prefs_read_their_own_writes_and_persist_in_order(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
-fn launcher_uses_new_nier_theme_without_a_saved_choice(cx: &mut TestAppContext) {
+fn launcher_uses_default_theme_without_a_saved_choice(cx: &mut TestAppContext) {
     let harness = Harness::new();
     harness.init(cx);
-    assert_eq!(cx.update(|cx| yp_ui::theme::active_theme_id(cx)), ThemeId::NierNew);
+    assert_eq!(cx.update(|cx| yp_ui::theme::active_theme_id(cx)), ThemeId::Dark);
     assert!(!harness.env.settings.contains(&APP_THEME));
 }
 

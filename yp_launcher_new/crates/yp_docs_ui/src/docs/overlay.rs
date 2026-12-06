@@ -1114,6 +1114,7 @@ mod tests {
             cx.set_global(DocsConfig {
                 docs_dir: crate::markdown::tests::docs_dir(),
                 editable: false,
+                use_embedded: false,
             });
         });
         let request = OverlayRequest::Docs {
@@ -1145,6 +1146,7 @@ mod tests {
             cx.set_global(DocsConfig {
                 docs_dir: crate::markdown::tests::docs_dir(),
                 editable: false,
+                use_embedded: false,
             });
         });
         let (overlay, cx) = cx.add_window_view(|window, cx| DocsOverlay::new(None, false, window, cx));
