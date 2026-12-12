@@ -7,6 +7,14 @@ You don't need the script files. NAMS reads the source back from the
 loaded script, applies your edits, checks that the result compiles, and
 gives the script the patched source.
 
+If you want Lua-style standalone scripting — Ruby hooks, event signal
+handlers (`ON_*`), hotkeys, damage modifiers, and live hot-reload on
+save without patching an existing ScriptAction — use `[[mod_script]]`
+under `entities/scripting/*.toml` instead. NieR:Automata already embeds
+**mruby** natively, so standalone Ruby scripts run in the built-in VM
+with zero extra runtime overhead and easy-to-read syntax; see
+[How to write mod scripts in Ruby](49_mruby_scripts.md).
+
 ## The file
 
 Put a `rubypatches.toml` in your mod. The filename must not start with

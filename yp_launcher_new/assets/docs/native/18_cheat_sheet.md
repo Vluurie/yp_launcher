@@ -58,6 +58,7 @@ List-file kinds:
 | `localized_string` | restart | - |
 | `map` | restart | [custom maps](32_custom_maps.md) |
 | `mesh_visibility` | read again | [mesh visibility](28_mesh_visibility.md) |
+| `mod_script` | read again | [mruby scripts](49_mruby_scripts.md) |
 | `music` | read again | [custom music](27_custom_music.md) |
 | `phase` | restart | [phases](25_phases.md) |
 | `player_camera_settings` | read again | - |
@@ -152,6 +153,17 @@ force = "hide"
 An `[effect.<name>]` table in an item, weapon, weapon patch, outfit or
 accessory file with `path`, `op` (`mul`, `add` or `set`), and either
 `value` or `levels`, see [How to make special effects](11_special_effects.md).
+
+## Mod script
+
+File: `entities\scripting\regen.toml` (hot-reloads on `.toml` or `.rb`
+save, see [How to write mod scripts in Ruby](49_mruby_scripts.md)):
+
+```toml
+[[mod_script]]
+name = "regen"
+file = "scripts/regen.rb"
+```
 
 ## Disable a mod
 

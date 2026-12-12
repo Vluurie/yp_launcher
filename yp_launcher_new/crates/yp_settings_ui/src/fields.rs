@@ -559,8 +559,8 @@ mod tests {
             control_for(&bloom),
             Control::Slider { min: 0.0, max: 4320.0, step: 20.0, zero_below: Some(360.0) }
         );
-        let scale = setting(json!({ "id": "lodmod.render_scale", "type": "float", "default": 1.0, "range": { "min": 0.5, "max": 4.0 }, "ui": { "step": 0.25 } }));
-        assert_eq!(control_for(&scale), Control::Slider { min: 0.5, max: 4.0, step: 0.25, zero_below: None });
+        let scale = setting(json!({ "id": "lodmod.render_scale", "type": "float", "default": 1.0, "range": { "min": 0.5, "max": 4.0 }, "ui": { "step": 0.05 } }));
+        assert_eq!(control_for(&scale), Control::Slider { min: 0.5, max: 4.0, step: 0.05, zero_below: None });
     }
 
     #[test]

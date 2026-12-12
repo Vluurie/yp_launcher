@@ -1,4 +1,4 @@
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -23,12 +23,12 @@ use super::model::{
     CATEGORY_NATIVE, CATEGORY_SCRIPTING, DocsConfig, DocsEvent, DocsFailure, DocsModel,
     LinkTarget, NavEntry, NavGroup, OpenPage, nav_entries,
 };
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 use super::tool_panel::ToolPanel;
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 use crate::builders::ToolKind;
 use crate::dialogs::markdown_editor::{MarkdownEditorOptions, edit_markdown};
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 use crate::markdown::ToolMarker;
 use crate::markdown::{AnchorBounds, Figure, MarkdownContext, render_document};
 use crate::util::path_text;
@@ -172,7 +172,7 @@ pub struct DocsOverlay {
     outline_scroll: ScrollHandle,
     anchors: AnchorBounds,
     pending_anchor: Option<(String, u8)>,
-    #[cfg(feature = "tools")]
+    #[cfg(feature = "builders")]
     tools: HashMap<String, Entity<ToolPanel>>,
     scroll_task: Option<Task<()>>,
     edit_task: Option<Task<()>>,
@@ -214,7 +214,7 @@ impl DocsOverlay {
             outline_scroll: ScrollHandle::new(),
             anchors: AnchorBounds::default(),
             pending_anchor: None,
-            #[cfg(feature = "tools")]
+            #[cfg(feature = "builders")]
             tools: HashMap::new(),
             scroll_task: None,
             edit_task: None,
@@ -263,7 +263,7 @@ impl DocsOverlay {
             .update(cx, |model, cx| model.set_query(query, cx));
     }
 
-    #[cfg(feature = "tools")]
+    #[cfg(feature = "builders")]
     pub fn tool(&self, kind: ToolKind) -> Option<&Entity<ToolPanel>> {
         self.tools.get(kind.marker_id())
     }
@@ -280,7 +280,7 @@ impl DocsOverlay {
                 self.compact_panel = None;
                 self.scroll_task = None;
                 self.anchors.borrow_mut().clear();
-                #[cfg(feature = "tools")]
+                #[cfg(feature = "builders")]
                 self.tools.clear();
                 self.content_scroll.set_offset(gpui::point(px(0.), px(0.)));
                 self.pending_anchor = anchor.clone().map(|anchor| (anchor, ANCHOR_RETRIES));
@@ -290,7 +290,7 @@ impl DocsOverlay {
             DocsEvent::WentHome => {
                 self.compact_panel = None;
                 self.scroll_task = None;
-                #[cfg(feature = "tools")]
+                #[cfg(feature = "builders")]
                 self.tools.clear();
                 self.anchors.borrow_mut().clear();
                 self.pending_anchor = None;
@@ -433,7 +433,7 @@ impl DocsOverlay {
         }));
     }
 
-    #[cfg(feature = "tools")]
+    #[cfg(feature = "builders")]
     fn ensure_tools(&mut self, open: &OpenPage, window: &mut Window, cx: &mut Context<Self>) {
         for marker in open.document.tools() {
             let Some(kind) = ToolKind::from_marker(&marker.id) else {
@@ -790,7 +790,7 @@ impl DocsOverlay {
         let sizes = window.sizes(cx);
         let single_page = self.model.read(cx).is_single_page();
         let generation = self.model.read(cx).generation();
-        #[cfg(feature = "tools")]
+        #[cfg(feature = "builders")]
         self.ensure_tools(open, window, cx);
         let figures = open.figures.clone();
         let entity = cx.entity();
@@ -801,7 +801,7 @@ impl DocsOverlay {
                 entity.update(cx, |this, cx| this.follow_link(&href, cx));
             })
             .figures(move |source| -> Option<Figure> { figures.get(source).cloned() });
-        #[cfg(feature = "tools")]
+        #[cfg(feature = "builders")]
         let context = {
             let tools: Rc<HashMap<String, Entity<ToolPanel>>> = Rc::new(self.tools.clone());
             context.tools(move |marker: &ToolMarker, _, _| {

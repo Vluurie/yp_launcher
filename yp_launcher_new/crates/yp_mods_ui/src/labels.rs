@@ -2,7 +2,8 @@ use yp_mods::camera::CameraField;
 use yp_mods::defaults::DefaultKind;
 use yp_mods::grouping::ModGroupKind;
 use yp_mods::{
-    DataCategory, DropRejection, InstallFailure, ModKind, ModsError, OutfitChoice, ProfileRejection,
+    DataCategory, DropRejection, EntityFileProblem, EntityProblemKind, InstallFailure,
+    ManifestProblem, ModKind, ModsError, OutfitChoice, ProfileRejection,
 };
 use yp_core::ArchiveFailure;
 use yp_state::archive_failure_key;
@@ -207,6 +208,12 @@ pub fn install_failure_reason(failure: &InstallFailure, strings: &Strings) -> St
         }
         InstallFailure::VariantMissing => strings.mods_ui_reason_variant_missing().to_owned(),
         InstallFailure::Exists { id } => strings.mod_install_exists_pick_another(id),
+        InstallFailure::InUse { id } => strings.mods_ui_reason_in_use(id),
+        InstallFailure::AlreadyInstalled { id } => strings.mods_ui_reason_already_installed(id),
+        InstallFailure::UpToDate { id, version } => strings.mods_ui_reason_up_to_date(id, version),
+        InstallFailure::NewerInstalled { id, version } => {
+            strings.mods_ui_reason_newer_installed(id, version)
+        }
         InstallFailure::NativeEmpty => strings.mod_install_reason_native_empty().to_owned(),
         InstallFailure::DataEmpty => strings.mod_install_reason_data_empty().to_owned(),
         InstallFailure::MoveFailed { .. } => strings.mod_install_reason_move_failed().to_owned(),
@@ -236,42 +243,101 @@ pub fn profile_error_key(error: Option<&ModsError>) -> MsgKey {
     }
 }
 
-const KIND_DOC_PAGES: [(&str, &str); 22] = [
-    ("item", "03_item.md"),
-    ("weapon", "04_weapon.md"),
+pub fn manifest_problem_text(problem: &ManifestProblem, strings: &Strings) -> String {
+    match problem {
+        ManifestProblem::Unreadable => strings.mods_ui_manifest_unreadable().to_owned(),
+        ManifestProblem::MissingId => strings.mods_ui_manifest_missing_id().to_owned(),
+        ManifestProblem::NestedTable => strings.mods_ui_manifest_nested().to_owned(),
+        ManifestProblem::UnknownKey(key) => strings.mods_ui_manifest_unknown_key(key),
+        ManifestProblem::WrongType(key) => strings.mods_ui_manifest_wrong_type(key),
+    }
+}
+
+pub fn entity_problem_text(problem: &EntityFileProblem, strings: &Strings) -> String {
+    let file = &problem.file;
+    match &problem.kind {
+        EntityProblemKind::Unreadable => strings.mods_ui_entity_unreadable(file),
+        EntityProblemKind::IgnoredExtension => strings.mods_ui_entity_extension(file),
+        EntityProblemKind::NoKind => strings.mods_ui_entity_no_kind(file),
+        EntityProblemKind::NotAKind(keys) => {
+            strings.mods_ui_entity_not_a_kind(file, &keys.join(", "))
+        }
+    }
+}
+
+const KIND_DOC_PAGES: [(&str, &str); 35] = [
     ("weapon_patch", "30_weapon_patch.md"),
-    ("outfit", "05_outfit.md"),
-    ("accessory", "06_accessory.md"),
-    ("quest", "07_quest.md"),
-    ("mail", "08_mail.md"),
-    ("reward", "09_reward.md"),
     ("voice_bank", "10_voice_lines.md"),
+    ("voice_clip", "10_voice_lines.md"),
+    ("char_name", "07_quest.md"),
+    ("archive", "41_archive.md"),
+    ("ambient", "39_ambient_sounds.md"),
+    ("ambient_mute", "39_ambient_sounds.md"),
+    ("music", "27_custom_music.md"),
+    ("sound", "44_sound_effects.md"),
+    ("auto_give", "03_item.md"),
+    ("player_camera_settings", "48_camera_settings.md"),
+    ("entity", "34_custom_entities.md"),
+    ("effect_area", "29_effect_areas.md"),
+    ("effect_area_mute", "29_effect_areas.md"),
+    ("effect_override", "46_effect_override.md"),
+    ("effect_type_mute", "38_effect_type_mute.md"),
+    ("global_effect", "36_global_effect.md"),
+    ("graphic_adjust", "26_graphic_adjust.md"),
+    ("mesh_visibility", "28_mesh_visibility.md"),
     ("hairspray", "19_hairspray.md"),
+    ("hap_group", "31_hap_groups.md"),
+    ("hap_overlay", "47_hap_overlay.md"),
+    ("hap_patch", "47_hap_overlay.md"),
+    ("localized_string", "12_translate.md"),
+    ("layout", "37_layout.md"),
+    ("map", "32_custom_maps.md"),
+    ("novel", "40_novel.md"),
+    ("phase", "25_phases.md"),
+    ("scenario_flag", "23_scenario_variables.md"),
+    ("scenario_variable", "23_scenario_variables.md"),
+    ("ruby_patch", "24_ruby_patches.md"),
+    ("mod_script", "49_mruby_scripts.md"),
     ("shop", "03_item.md"),
     ("shop_item", "03_item.md"),
-    ("ruby_patch", "24_ruby_patches.md"),
-    ("char_name", "12_translate.md"),
-    ("effect_area", "29_effect_areas.md"),
-    ("mesh_visibility", "28_mesh_visibility.md"),
-    ("music", "27_custom_music.md"),
-    ("scenario_variables", "23_scenario_variables.md"),
-    ("phase", "25_phases.md"),
-    ("graphic_adjust", "26_graphic_adjust.md"),
-    ("hap_group", "31_hap_groups.md"),
-    ("custom_map", "32_custom_maps.md"),
+    ("ui_override", "45_ui_override.md"),
+];
+
+const KIND_FAMILY_PAGES: [(&str, &str); 7] = [
+    ("accessory", "06_accessory.md"),
+    ("item", "03_item.md"),
+    ("mail", "08_mail.md"),
+    ("outfit", "05_outfit.md"),
+    ("quest", "07_quest.md"),
+    ("reward", "09_reward.md"),
+    ("weapon", "04_weapon.md"),
 ];
 
 const NATIVE_DOCS_DIR: &str = "docs/native";
+
+pub const MANIFEST_DOC_PAGE: &str = "docs/native/02_mod_folder_layout.md";
+
+fn in_family(kind: &str, family: &str) -> bool {
+    kind.strip_prefix(family)
+        .is_some_and(|rest| rest.is_empty() || rest.starts_with('_'))
+}
 
 pub fn kind_doc_page(kind: &str) -> Option<String> {
     KIND_DOC_PAGES
         .iter()
         .find(|(name, _)| *name == kind)
+        .or_else(|| {
+            KIND_FAMILY_PAGES
+                .iter()
+                .find(|(family, _)| in_family(kind, family))
+        })
         .map(|(_, page)| format!("{NATIVE_DOCS_DIR}/{page}"))
 }
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
     use super::*;
     use yp_ui::Locale;
 
@@ -304,6 +370,20 @@ mod tests {
                 kind: std::io::ErrorKind::PermissionDenied,
             },
             InstallFailure::Cancelled,
+            InstallFailure::InUse {
+                id: "kimono".to_owned(),
+            },
+            InstallFailure::AlreadyInstalled {
+                id: "kimono".to_owned(),
+            },
+            InstallFailure::UpToDate {
+                id: "kimono".to_owned(),
+                version: "1.0".to_owned(),
+            },
+            InstallFailure::NewerInstalled {
+                id: "kimono".to_owned(),
+                version: "1.0".to_owned(),
+            },
         ];
         for failure in failures {
             assert!(
@@ -375,6 +455,48 @@ mod tests {
             Some("docs/native/04_weapon.md")
         );
         assert_eq!(kind_doc_page("unknown_kind"), None);
+        assert_eq!(
+            kind_doc_page("weapon_patch").as_deref(),
+            Some("docs/native/30_weapon_patch.md")
+        );
+        assert_eq!(
+            kind_doc_page("quest_stage_condition").as_deref(),
+            Some("docs/native/07_quest.md")
+        );
+        assert_eq!(
+            kind_doc_page("hap_overlay").as_deref(),
+            Some("docs/native/47_hap_overlay.md")
+        );
+        assert_eq!(kind_doc_page("questline"), None);
+    }
+
+    #[test]
+    fn every_doc_page_exists() {
+        let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets");
+        for (_, page) in KIND_DOC_PAGES.iter().chain(KIND_FAMILY_PAGES.iter()) {
+            assert!(docs.join(NATIVE_DOCS_DIR).join(page).is_file(), "{page}");
+        }
+        assert!(docs.join(MANIFEST_DOC_PAGE).is_file());
+    }
+
+    #[test]
+    fn load_problems_read_as_sentences() {
+        let problems = [
+            ManifestProblem::Unreadable,
+            ManifestProblem::MissingId,
+            ManifestProblem::NestedTable,
+            ManifestProblem::UnknownKey("description".to_owned()),
+            ManifestProblem::WrongType("version".to_owned()),
+        ];
+        for problem in problems {
+            assert!(!manifest_problem_text(&problem, strings()).is_empty());
+        }
+        let skipped = EntityFileProblem {
+            file: "quests/a.toml".to_owned(),
+            kind: EntityProblemKind::NotAKind(vec!["kind".to_owned(), "name".to_owned()]),
+        };
+        let text = entity_problem_text(&skipped, strings());
+        assert!(text.contains("quests/a.toml") && text.contains("kind, name"), "{text}");
     }
 
     #[test]

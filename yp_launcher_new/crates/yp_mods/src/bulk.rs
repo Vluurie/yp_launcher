@@ -54,7 +54,10 @@ pub fn install_auto_named(
     let mut name = base_name.to_owned();
     let mut taken = String::new();
     for attempt in FIRST_NAME_SUFFIX..NAME_SUFFIX_LIMIT {
-        let request = InstallRequest::named(name);
+        let request = InstallRequest {
+            update_if_newer: true,
+            ..InstallRequest::named(name)
+        };
         match install(staging, game, source, &request, progress, cancel) {
             Err(InstallFailure::Exists { id }) => taken = id,
             other => return other,
@@ -83,6 +86,7 @@ pub fn install_archive(
             Ok(installed) => {
                 return Ok(Installed {
                     id: installed.id,
+                    replaced: installed.replaced,
                     ..Installed::default()
                 });
             }

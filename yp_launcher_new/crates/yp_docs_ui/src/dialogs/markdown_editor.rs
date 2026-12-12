@@ -262,7 +262,7 @@ pub fn edit_markdown(
     cx.spawn(async move |_| receiver.await.ok().flatten())
 }
 
-#[cfg(all(test, feature = "tools"))]
+#[cfg(all(test, feature = "builders"))]
 pub(crate) fn open_for_test(
     options: MarkdownEditorOptions,
     window: &mut Window,

@@ -169,5 +169,171 @@
         "type": "String"
       }
     }
+  },
+  "modsUiModId": "Mod-ID",
+  "modsUiPlugin": "Plugin",
+  "modsUiNotFound": "nicht gefunden",
+  "modsUiPluginMissingTooltip": "mod.toml nennt ein Plugin, das keine Datei im Ordner dieses Mods ist. NAMS lädt es deshalb nicht.",
+  "modsUiNamsMin": "Benötigt NAMS",
+  "modsUiNamsTooOld": "NAMS zu alt",
+  "modsUiNamsTooOldTooltip": "Installiert ist NAMS {version}. NAMS lädt das Plugin dieses Mods deshalb nicht. Aktualisiere NAMS.",
+  "@modsUiNamsTooOldTooltip": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiIssues": "Fehler melden",
+  "modsUiSupport": "Support",
+  "modsUiReplacesLabel": "Ersetzt",
+  "modsUiStillOn": "noch an",
+  "modsUiReplacesActiveTooltip": "Dieser Mod soll {id} ersetzen, und beide sind an. Schalte {id} aus.",
+  "@modsUiReplacesActiveTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiRequiredPluginTooltip": "Kein Plugin mit diesem Namen liegt bei den Plugins des Launchers oder in einem aktiven Mod. Ohne das Plugin überspringt NAMS die Entitäten und Daten dieses Mods.",
+  "modsUiManifestSkipped": "NAMS überspringt diesen Mod",
+  "modsUiManifestUnreadable": "mod.toml ist kein gültiges TOML.",
+  "modsUiManifestMissingId": "mod.toml hat keine id.",
+  "modsUiManifestNested": "mod.toml legt die Felder unter [mod] ab. NAMS liest sie nur auf oberster Ebene der Datei.",
+  "modsUiManifestUnknownKey": "mod.toml enthält ein Feld, das NAMS nicht kennt: {key}.",
+  "@modsUiManifestUnknownKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestWrongType": "In mod.toml hat {key} den falschen Typ.",
+  "@modsUiManifestWrongType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestDocs": "mod.toml-Felder",
+  "modsUiEntities": "Entitäten",
+  "modsUiEntitiesSkipped": "Von NAMS nicht geladen",
+  "modsUiEntityUnreadable": "{file}: kein gültiges TOML oder JSON",
+  "@modsUiEntityUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityExtension": "{file}: NAMS liest nur kleingeschriebene .toml- und .json-Endungen",
+  "@modsUiEntityExtension": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNoKind": "{file}: kein \"kind\"-Feld",
+  "@modsUiEntityNoKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKind": "{file}: keine Entitätstabellen: {keys}",
+  "@modsUiEntityNotAKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKindTooltip": "Einträge auf oberster Ebene müssen Tabellen mit dem Namen einer NAMS-Art sein, z. B. [[quest]] oder [music].",
+  "modsUiUpdateTitle": "{name} aktualisieren?",
+  "@modsUiUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiInstalledTitle": "{name} ist bereits installiert",
+  "@modsUiInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNewerInstalledTitle": "Eine neuere Version von {name} ist installiert",
+  "@modsUiNewerInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManyInstalledTitle": "Einige davon sind bereits installiert",
+  "modsUiInstalledVersion": "Installiert",
+  "modsUiIncomingVersion": "Neu",
+  "modsUiNoVersion": "keine Version",
+  "modsUiUpdateKeeps": "An/Aus, Ladereihenfolge, Standard-Outfits und der eigene Name bleiben. Alles, was im Mod-Ordner geändert wurde, etwa Kamera-Anpassungen, wird ersetzt.",
+  "modsUiUpdateAction": "Aktualisieren",
+  "modsUiReinstallAction": "Neu installieren",
+  "modsUiDowngradeAction": "Ältere installieren",
+  "modsUiReplaceAction": "Ersetzen",
+  "modsUiInstallCopyAction": "Als Kopie installieren",
+  "modsUiUpdated": "Aktualisiert: {id}",
+  "@modsUiUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonInUse": "\"{id}\" konnte nicht ersetzt werden, weil seine Dateien benutzt werden. Schließe das Spiel und alles, was Dateien des Mods geöffnet hat, und versuche es erneut.",
+  "@modsUiReasonInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonUpToDate": "\"{id}\" {version} ist bereits installiert.",
+  "@modsUiReasonUpToDate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonNewerInstalled": "Eine neuere Version von \"{id}\" ({version}) ist bereits installiert.",
+  "@modsUiReasonNewerInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonAlreadyInstalled": "\"{id}\" ist bereits installiert. Installiere es einzeln, um es zu ersetzen.",
+  "@modsUiReasonAlreadyInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -221,6 +221,12 @@ def update()
 end
 ```
 
+## ON_FEAR_BEAT
+
+Sent to the global group by NAMS on every heartbeat while fear level 1–4 is active (`Pl0000.setFearLv1` through `Pl0000.setFearLv4`: 70, 85, 100, or 120 BPM). Stops when `Pl0000.clearFear` is called.
+
+Listen from a `ScriptAction` via `event_trigger(..., "global", "ON_FEAR_BEAT")`, a [ConditionBlock](ConditionBlock.md) watching the global group, or a mod script via `Nams.on_signal("ON_FEAR_BEAT") { ... }`.
+
 ---
 
 Back to [Scripts](04_scripts.md).

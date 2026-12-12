@@ -16,5 +16,5 @@ pub use render::{
 };
 pub use rich_text::{LinkHandler, LinkRange, RichBlock, link_index_at, restyle_range, runs_cover};
 
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 pub(crate) use render::{Look, code_runs, code_scroller};

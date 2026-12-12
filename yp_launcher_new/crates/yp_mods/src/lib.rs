@@ -5,6 +5,7 @@ pub mod defaults;
 pub mod detect;
 pub mod disabled;
 pub mod drop_gate;
+pub mod entities;
 pub mod error;
 pub mod grouping;
 pub mod inspector_presets;
@@ -24,7 +25,9 @@ pub mod state;
 pub mod tables;
 pub mod textures;
 pub mod uninstall;
+pub mod update;
 pub mod variants;
+pub mod version;
 
 mod fsx;
 mod normalize;
@@ -38,9 +41,9 @@ pub use error::{ModsError, ProfileRejection, ProfileStep, Result};
 pub use install::InstallRequest;
 pub use model::{
     DataArchivePair, DataCategory, DataDirEntry, DataSummary, DetectedDrop, DropRejection,
-    InstallFailure, InstallResult, Installed, InstalledMod, ManifestInfo, ModConflict,
-    ModConflictKind, ModKind, ModVariant, NativeSummary, OutfitChoice, PlayerModelEntry,
-    TexturePack, VariantInstallRequest,
+    EntityFileProblem, EntityProblemKind, InstallFailure, InstallResult, Installed, InstalledMod,
+    ManifestInfo, ManifestProblem, ModConflict, ModConflictKind, ModKind, ModVariant,
+    NativeSummary, OutfitChoice, PlayerModelEntry, TexturePack, VariantInstallRequest,
 };
 pub use profiles::{ModProfile, ModProfileState, ModProfiles, ProfileFs, RealProfileFs};
 pub use staging::DropStaging;

@@ -5,7 +5,7 @@ use yp_core::{AppPaths, IoOp, IoResultExt, Os};
 use yp_host::game_probe::KNOWN_BUILDS;
 use yp_host::nams_cli::NamsTexturePack;
 use yp_host::nams_log::LogEntry;
-use yp_mods::{InstalledMod, ModConflictKind, ModKind};
+use yp_mods::{EntityProblemKind, InstalledMod, ManifestProblem, ModConflictKind, ModKind};
 use yp_thirdparty::{GameModEntry, MigotoHunting, MigotoMarking, RuntimeStatus};
 
 use super::findings::pack_disabled_by;
@@ -742,6 +742,25 @@ fn disabled_by_prefix(report: &DiagnosticsReport, installed: &InstalledMod) -> b
     )
 }
 
+fn manifest_problem_label(problem: &ManifestProblem) -> String {
+    match problem {
+        ManifestProblem::Unreadable => "not valid TOML".to_owned(),
+        ManifestProblem::MissingId => "no id".to_owned(),
+        ManifestProblem::NestedTable => "fields under [mod]".to_owned(),
+        ManifestProblem::UnknownKey(key) => format!("unknown key \"{key}\""),
+        ManifestProblem::WrongType(key) => format!("\"{key}\" has the wrong type"),
+    }
+}
+
+fn entity_problem_label(problem: &EntityProblemKind) -> String {
+    match problem {
+        EntityProblemKind::Unreadable => "not valid TOML/JSON".to_owned(),
+        EntityProblemKind::IgnoredExtension => "upper-case extension".to_owned(),
+        EntityProblemKind::NoKind => "no \"kind\" field".to_owned(),
+        EntityProblemKind::NotAKind(keys) => format!("not entity tables: {}", keys.join(", ")),
+    }
+}
+
 fn write_mod_details(out: &mut Lines, installed: &InstalledMod) {
     if !installed.display_name.is_empty() && installed.display_name != installed.id {
         out.line(format!("    name:     {}", installed.display_name));
@@ -753,6 +772,14 @@ fn write_mod_details(out: &mut Lines, installed: &InstalledMod) {
     if let Some(manifest) = &installed.manifest {
         if let Some(author) = &manifest.author {
             out.line(format!("    author:   {author}"));
+        }
+        if let Some(plugin) = &manifest.plugin {
+            let missing = if installed.plugin_missing {
+                "  !! not a file inside the mod folder"
+            } else {
+                ""
+            };
+            out.line(format!("    plugin:   {plugin}{missing}"));
         }
         if let Some(version) = &manifest.nams_min_version {
             out.line(format!("    NAMS min version: {version}"));
@@ -782,19 +809,36 @@ fn write_mod_details(out: &mut Lines, installed: &InstalledMod) {
             installed.requires_missing.join(", ")
         ));
     }
+    if let Some(problem) = installed.manifest_problem() {
+        out.line(format!(
+            "    !! mod.toml: NAMS skips this mod ({})",
+            manifest_problem_label(problem)
+        ));
+    }
     if let Some(native) = &installed.native
-        && (!native.bundles_by_kind.is_empty() || native.total_entity_files > 0)
+        && (!native.entities_by_kind.is_empty() || native.total_entity_files > 0)
     {
-        let bundles: Vec<String> = native
-            .bundles_by_kind
+        let entities: Vec<String> = native
+            .entities_by_kind
             .iter()
             .map(|(kind, count)| format!("{kind}={count}"))
             .collect();
         out.line(format!(
-            "    native:   bundles=[{}]  entityFiles={}",
-            bundles.join(", "),
+            "    native:   entities=[{}]  entityFiles={}",
+            entities.join(", "),
             native.total_entity_files
         ));
+    }
+    let skipped = installed.entity_problems();
+    if !skipped.is_empty() {
+        out.line(format!("    !! entity files NAMS skips ({}):", skipped.len()));
+        for problem in skipped {
+            out.line(format!(
+                "      - {}: {}",
+                problem.file,
+                entity_problem_label(&problem.kind)
+            ));
+        }
     }
     if let Some(data) = &installed.data {
         if !data.entries.is_empty() {

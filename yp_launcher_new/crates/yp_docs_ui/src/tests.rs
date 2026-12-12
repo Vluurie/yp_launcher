@@ -24,9 +24,12 @@ use crate::builders::item::ItemBuilder;
 use crate::builders::outfit::OutfitBuilder;
 use crate::builders::tests::{write_model, write_png};
 use crate::builders::weapon::WeaponBuilder;
-use crate::dialogs::{icon_name, markdown_editor, thumbnail as thumbnail_dialog, toml_editor};
+#[cfg(feature = "tools")]
+use crate::dialogs::icon_name;
+use crate::dialogs::{markdown_editor, thumbnail as thumbnail_dialog, toml_editor};
 use crate::docs::{DocsConfig, DocsOverlay};
 use crate::markdown::tests::docs_dir;
+#[cfg(feature = "tools")]
 use crate::tools::{ToolCard, ToolsView, adjust_target};
 
 struct Harness {
@@ -160,11 +163,11 @@ fn has_modal(cx: &mut VisualTestContext) -> bool {
 }
 
 #[gpui::test]
-fn init_registers_the_tools_tab_and_the_docs_overlay(cx: &mut TestAppContext) {
+fn init_registers_docs_and_the_enabled_tabs(cx: &mut TestAppContext) {
     let harness = Harness::new();
     harness.init(cx);
     cx.update(|cx| {
-        assert!(cx.registry().tabs.contains(TabId::Tools));
+        assert_eq!(cx.registry().tabs.contains(TabId::Tools), cfg!(feature = "tools"));
         assert!(cx.registry().overlays.contains(OverlayId::Docs));
         assert!(!cx.registry().tabs.contains(TabId::Docs));
         assert!(!cx.global::<DocsConfig>().editable);
@@ -582,6 +585,7 @@ async fn a_fixed_size_thumbnail_cannot_be_resized_and_escape_cancels(cx: &mut Te
     assert!(!has_modal(cx));
 }
 
+#[cfg(feature = "tools")]
 #[gpui::test]
 async fn the_icon_name_dialog_needs_a_mod_and_a_clean_texture_name(cx: &mut TestAppContext) {
     let harness = Harness::new();
@@ -613,6 +617,7 @@ async fn the_icon_name_dialog_needs_a_mod_and_a_clean_texture_name(cx: &mut Test
     assert_eq!(cancelled.await, None);
 }
 
+#[cfg(feature = "tools")]
 #[gpui::test]
 fn mod_folders_are_listed_sorted_and_the_icon_file_label_names_both_files(cx: &mut TestAppContext) {
     let harness = Harness::new();
@@ -870,6 +875,7 @@ fn the_weapon_builder_accepts_a_model_and_writes_the_weapon(cx: &mut TestAppCont
     assert!(toml.contains("[effect."));
 }
 
+#[cfg(feature = "tools")]
 #[gpui::test]
 fn weapon_previews_go_through_the_registered_model_preview_flow(cx: &mut TestAppContext) {
     let harness = Harness::new();
@@ -959,6 +965,7 @@ fn the_first_mod_runner_walks_through_its_steps(cx: &mut TestAppContext) {
     assert!(!first_mod::has_folder(&harness.game));
 }
 
+#[cfg(feature = "tools")]
 #[gpui::test]
 fn the_tools_tab_lists_writes_and_converts(cx: &mut TestAppContext) {
     let harness = Harness::new();
@@ -1053,6 +1060,7 @@ fn the_tools_tab_lists_writes_and_converts(cx: &mut TestAppContext) {
     }
 }
 
+#[cfg(feature = "tools")]
 #[gpui::test]
 fn icon_files_are_checked_before_use(cx: &mut TestAppContext) {
     let harness = Harness::new();

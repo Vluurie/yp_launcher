@@ -53,7 +53,7 @@ fn run_case(archive: &CorpusArchive) -> Result<(), String> {
             let request = InstallRequest {
                 requested_name: Some(format!("{}__{}", archive.unique_id(), variant.label)),
                 variant_sub_path: Some(variant.sub_path.clone()),
-                texture_pack_sub_paths: Vec::new(),
+                ..InstallRequest::default()
             };
             let result = install_with(game_dir.path(), &archive.path, &request);
             check_install(game_dir.path(), archive, &result)?;

@@ -5,11 +5,13 @@ use futures::StreamExt;
 use futures::channel::oneshot;
 use gpui::{AsyncWindowContext, Task, WeakEntity};
 use yp_core::{CancelToken, Progress};
+use yp_mods::detect::sanitize_id;
 use yp_mods::drop_gate::{self, DropGate};
 use yp_mods::naming::prettify_mod_id;
+use yp_mods::update::{VersionRelation, find_installed, relation, same_mod};
 use yp_mods::{
     DetectedDrop, DropRejection, DropStaging, InstallFailure, InstallRequest, InstallResult,
-    InstalledMod, ModKind, variants,
+    InstalledMod, ManifestInfo, ModKind, VariantInstallRequest, variants,
 };
 use yp_state::prefs::OUTFIT_GUIDE_SHOWN;
 use yp_state::prelude::*;
@@ -21,7 +23,10 @@ use yp_ui::prelude::*;
 use yp_ui::{Msg, Strings, WindowExt};
 
 use crate::labels::{drop_rejection_reason, install_failure_reason};
-use crate::mods::dialogs::{BusyDialog, NamingRequest, OutfitGuideDialog, prompt_mod_name};
+use crate::mods::dialogs::{
+    BusyDialog, NamingRequest, OutfitGuideDialog, UpdateChoice, UpdatePrompt, ask_update,
+    prompt_mod_name,
+};
 use crate::mods::variant::pick_variants;
 use crate::notify::toast;
 use crate::text::{file_name_of, file_stem_of};
@@ -163,6 +168,44 @@ pub fn bulk_done_severity(installed: usize, total: usize) -> Severity {
     }
 }
 
+pub fn update_prompt_for(
+    existing: &InstalledMod,
+    shown_name: &str,
+    incoming: Option<&ManifestInfo>,
+) -> UpdatePrompt {
+    let same = incoming
+        .and_then(|manifest| manifest.id.as_deref())
+        .is_some_and(|id| same_mod(existing, id));
+    let incoming_version = incoming.and_then(|manifest| manifest.version.clone());
+    let installed_version = existing.version().map(str::to_owned);
+    UpdatePrompt {
+        names: vec![shown_name.to_owned()],
+        relation: if same {
+            relation(incoming_version.as_deref(), installed_version.as_deref())
+        } else {
+            VersionRelation::Unknown
+        },
+        installed_version: installed_version.filter(|_| same),
+        incoming_version: incoming_version.filter(|_| same),
+        allow_copy: !same,
+    }
+}
+
+pub fn taken_variant_names(
+    requests: &[VariantInstallRequest],
+    mods: &[InstalledMod],
+    shown_name: &dyn Fn(&InstalledMod) -> String,
+) -> Vec<String> {
+    requests
+        .iter()
+        .filter_map(|request| {
+            let id = sanitize_id(&request.requested_name);
+            mods.iter().find(|installed| installed.id == id)
+        })
+        .map(shown_name)
+        .collect()
+}
+
 fn failure_from_core(error: yp_core::Error) -> InstallFailure {
     match error {
         yp_core::Error::Cancelled => InstallFailure::Cancelled,
@@ -281,6 +324,55 @@ impl Flow {
                 .collect()
         })
         .unwrap_or_default()
+    }
+
+    fn shown_name(&self, installed: &InstalledMod, cx: &App) -> String {
+        self.stores
+            .mod_names
+            .read(cx)
+            .custom_name_of(&installed.id)
+            .unwrap_or(&installed.display_name)
+            .to_owned()
+    }
+
+    fn update_prompt(
+        &self,
+        detected: &DetectedDrop,
+        name: &str,
+        cx: &mut AsyncWindowContext,
+    ) -> Option<(UpdatePrompt, String)> {
+        let folder_id = sanitize_id(name);
+        cx.update(|_, cx| {
+            let mods = self.stores.mods.read(cx).mods();
+            let manifest_id = detected
+                .manifest
+                .as_ref()
+                .and_then(|manifest| manifest.id.as_deref());
+            let existing = find_installed(mods, manifest_id, &folder_id)?;
+            let prompt = update_prompt_for(
+                existing,
+                &self.shown_name(existing, cx),
+                detected.manifest.as_ref(),
+            );
+            Some((prompt, existing.id.clone()))
+        })
+        .ok()
+        .flatten()
+    }
+
+    async fn confirm_update(
+        &mut self,
+        prompt: UpdatePrompt,
+        cx: &mut AsyncWindowContext,
+    ) -> Option<UpdateChoice> {
+        let asked = match cx.update(|window, cx| ask_update(prompt, window, cx)) {
+            Ok(asking) => asking.await,
+            Err(_) => None,
+        };
+        if asked.is_none() {
+            self.report.cancelled = true;
+        }
+        asked
     }
 
     fn fail(&mut self, source: PathBuf, failure: InstallFailure, cx: &mut AsyncWindowContext) {
@@ -465,14 +557,24 @@ impl Flow {
             }
         };
 
+        let mut replace = None;
+        if let Some((prompt, existing_id)) = self.update_prompt(&detected, &name, cx) {
+            match self.confirm_update(prompt, cx).await {
+                Some(UpdateChoice::Replace) => replace = Some(existing_id),
+                Some(UpdateChoice::Copy) => {}
+                None => return,
+            }
+        }
+
         let result = loop {
             self.busy.show(strings.mod_install_busy(), cx);
             let (sender, updates) = progress_channel();
             let pump = self.busy.pump(updates, extract_message, cx);
             let request = InstallRequest {
                 requested_name: Some(name.clone()),
-                variant_sub_path: None,
                 texture_pack_sub_paths: texture_sub_paths.clone(),
+                replace: replace.clone(),
+                ..InstallRequest::default()
             };
             let mods = self.stores.mods.clone();
             let install_source = source.clone();
@@ -502,14 +604,13 @@ impl Flow {
 
         match result {
             Ok(installed) => {
-                notify(
-                    cx,
-                    "mod_installed",
-                    Msg::ModInstalled {
-                        id: installed.id.clone(),
-                    },
-                    Severity::Success,
-                );
+                let id = installed.id.clone();
+                let msg = if installed.replaced {
+                    Msg::ModsUiUpdated { id }
+                } else {
+                    Msg::ModInstalled { id }
+                };
+                notify(cx, "mod_installed", msg, Severity::Success);
                 if !installed.side_installed_texture_packs.is_empty() {
                     notify(
                         cx,
@@ -576,7 +677,31 @@ impl Flow {
         let Some(base_name) = self.ask_name(request, cx).await else {
             return;
         };
-        let requests = variants::install_requests(&base_name, &chosen, &detected);
+        let mut requests = variants::install_requests(&base_name, &chosen, &detected);
+        let taken = cx
+            .update(|_, cx| {
+                let mods = self.stores.mods.read(cx).mods();
+                taken_variant_names(&requests, mods, &|installed| self.shown_name(installed, cx))
+            })
+            .unwrap_or_default();
+        if !taken.is_empty() {
+            let prompt = UpdatePrompt {
+                names: taken,
+                installed_version: None,
+                incoming_version: None,
+                relation: VersionRelation::Unknown,
+                allow_copy: true,
+            };
+            match self.confirm_update(prompt, cx).await {
+                Some(UpdateChoice::Replace) => {
+                    for request in &mut requests {
+                        request.replace_existing = true;
+                    }
+                }
+                Some(UpdateChoice::Copy) => {}
+                None => return,
+            }
+        }
 
         self.busy.show(strings.mod_install_busy(), cx);
         let (sender, updates) = progress_channel();
@@ -975,6 +1100,70 @@ mod tests {
                 manifest_name: None
             }
         );
+    }
+
+    fn installed_with(id: &str, manifest_id: Option<&str>, version: Option<&str>) -> InstalledMod {
+        let mut installed = InstalledMod::new(id, PathBuf::from(id), ModKind::Native);
+        installed.manifest = manifest_id.map(|manifest_id| ManifestInfo {
+            id: Some(manifest_id.to_owned()),
+            version: version.map(str::to_owned),
+            ..ManifestInfo::default()
+        });
+        installed
+    }
+
+    fn incoming(id: &str, version: Option<&str>) -> ManifestInfo {
+        ManifestInfo {
+            id: Some(id.to_owned()),
+            version: version.map(str::to_owned),
+            ..ManifestInfo::default()
+        }
+    }
+
+    #[test]
+    fn the_same_mod_is_offered_as_an_update_without_a_copy() {
+        let existing = installed_with("bunker", Some("bunker"), Some("1.0"));
+        let prompt = update_prompt_for(&existing, "Bunker", Some(&incoming("bunker", Some("1.2"))));
+        assert_eq!(
+            prompt,
+            UpdatePrompt {
+                names: vec!["Bunker".to_owned()],
+                installed_version: Some("1.0".to_owned()),
+                incoming_version: Some("1.2".to_owned()),
+                relation: VersionRelation::Newer,
+                allow_copy: false,
+            }
+        );
+        let older = update_prompt_for(&existing, "Bunker", Some(&incoming("bunker", Some("0.1"))));
+        assert_eq!(older.relation, VersionRelation::Older);
+    }
+
+    #[test]
+    fn a_different_mod_with_the_same_folder_name_can_be_copied() {
+        let existing = installed_with("bunker", Some("other_mod"), Some("3.0"));
+        let prompt = update_prompt_for(&existing, "Bunker", Some(&incoming("bunker", Some("1.0"))));
+        assert_eq!(prompt.relation, VersionRelation::Unknown);
+        assert!(prompt.allow_copy);
+        assert_eq!(prompt.installed_version, None);
+        assert_eq!(prompt.incoming_version, None);
+        let plain = update_prompt_for(&installed_with("kimono", None, None), "Kimono", None);
+        assert!(plain.allow_copy);
+        assert_eq!(plain.relation, VersionRelation::Unknown);
+    }
+
+    #[test]
+    fn variant_requests_that_hit_installed_folders_are_named() {
+        let mods = vec![installed_with("dress_red", None, None)];
+        let request = |name: &str| VariantInstallRequest {
+            requested_name: name.to_owned(),
+            ..VariantInstallRequest::default()
+        };
+        let taken = taken_variant_names(
+            &[request("Dress - Red"), request("Dress - Blue")],
+            &mods,
+            &|installed| installed.id.to_uppercase(),
+        );
+        assert_eq!(taken, vec!["DRESS_RED".to_owned()]);
     }
 
     #[test]

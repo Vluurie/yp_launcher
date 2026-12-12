@@ -11,6 +11,8 @@ fn main() {
     let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
     if target_os == "windows" {
         let macros = [
+            format!("YP_VERSION={}", env!("CARGO_PKG_VERSION")),
+            format!("YP_PRERELEASE={}", u8::from(!env!("CARGO_PKG_VERSION_PRE").is_empty())),
             format!("YP_MAJOR={}", version_part("CARGO_PKG_VERSION_MAJOR")),
             format!("YP_MINOR={}", version_part("CARGO_PKG_VERSION_MINOR")),
             format!("YP_PATCH={}", version_part("CARGO_PKG_VERSION_PATCH")),

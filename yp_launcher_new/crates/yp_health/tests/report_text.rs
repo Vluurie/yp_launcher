@@ -24,7 +24,10 @@ use yp_host::launch::record::LaunchRecord;
 use yp_host::nams_cli::NamsTexturePack;
 use yp_host::nams_log::{LogEntry, LogLevel};
 use yp_host::wine::runtime::WineSource;
-use yp_mods::model::{DataDirEntry, DataSummary, ManifestInfo, NativeSummary, PlayerModelEntry};
+use yp_mods::model::{
+    DataDirEntry, DataSummary, EntityFileProblem, EntityProblemKind, ManifestInfo, NativeSummary,
+    PlayerModelEntry,
+};
 use yp_mods::{DataCategory, InstalledMod, ModConflict, ModConflictKind, ModKind};
 use yp_thirdparty::{
     GameModEntry, GameModSettings, GameModsInfo, MigotoConfig, MigotoHunting, MigotoInfo,
@@ -115,13 +118,20 @@ fn alpha_mod() -> InstalledMod {
         author: Some("Vluurie".to_owned()),
         version: Some("1.2.0".to_owned()),
         nams_min_version: Some("0.9".to_owned()),
+        plugin: Some("alpha.dll".to_owned()),
         requires: strings(&["beta"]),
         requires_plugins: strings(&["yorha_protocol"]),
         replaces: strings(&["old_alpha"]),
+        ..ManifestInfo::default()
     });
+    alpha.plugin_missing = true;
     alpha.native = Some(NativeSummary {
-        bundles_by_kind: IndexMap::from([("outfit".to_owned(), 2), ("weapon".to_owned(), 1)]),
-        total_entity_files: 3,
+        entities_by_kind: IndexMap::from([("outfit".to_owned(), 2), ("weapon".to_owned(), 1)]),
+        total_entity_files: 4,
+        problems: vec![EntityFileProblem {
+            file: "quests/broken.toml".to_owned(),
+            kind: EntityProblemKind::Unreadable,
+        }],
     });
     alpha.data = Some(DataSummary {
         entries: vec![
@@ -742,12 +752,15 @@ Hidden \"_\" folders (NAMS still loads them): _parked
     name:     Alpha Mod
     installed: 2026-10-01T12:00:00Z
     author:   Vluurie
+    plugin:   alpha.dll  !! not a file inside the mod folder
     NAMS min version: 0.9
     requires mods:    beta
     requires plugins: yorha_protocol
     replaces:         old_alpha
     !! missing requires: beta
-    native:   bundles=[outfit=2, weapon=1]  entityFiles=3
+    native:   entities=[outfit=2, weapon=1]  entityFiles=4
+    !! entity files NAMS skips (1):
+      - quests/broken.toml: not valid TOML/JSON
     data dirs: pl, wp
     player models:
       - pl000d.dtt  ->  2B (DLC clothes)

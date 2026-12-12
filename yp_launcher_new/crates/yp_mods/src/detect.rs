@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use indexmap::IndexSet;
 use yp_core::{CancelToken, ProgressSink};
 
+use crate::entities::scan_native;
 use crate::fsx;
 use crate::loose_paths::data_dir_for_loose_file;
 use crate::manifest;
@@ -12,7 +13,7 @@ use crate::probe::{
     has_nams_payload, has_unsupported_cpk, is_cpk_file, is_hidden_name, is_mod_payload_dir,
     is_texture_pack_root, is_texture_wrapper, primary_data_category_at, unwrap_single_child,
 };
-use crate::scan::{scan_data_if_present, scan_native};
+use crate::scan::scan_data_if_present;
 use crate::staging::{DropStaging, StagedDrop, source_base_name};
 use crate::tables::{is_data_dir_key, player_model_label};
 use crate::text::{dart_trim, file_extension, is_regex_whitespace, utf16_len};

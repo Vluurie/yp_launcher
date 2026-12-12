@@ -1,6 +1,7 @@
 # Script methods
 
 How a script is put together is on the [Scripts](04_scripts.md) page.
+For the full catalog of all 875 methods (869 built-in + 6 NAMS custom) on players, enemies, entities, state objects, and actions, see [Object and command methods](_methods.md).
 
 ## If this is your first script
 
@@ -246,7 +247,7 @@ For your own quest you do not list them one by one. Registering the quest in
 ```
 
 So `set_scene_state("q899/RUN_2")` works as soon as the quest has a `[run.2]` text. The full
-field list of that file is in the [quest page](../native/07_quest.md)
+field list of that file is in the [quest page](../../../nams/nier_rs/src/nams_loader/content_docs/07_quest.md)
 of the NAMS content docs.
 
 ## reset_scene_state

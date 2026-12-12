@@ -77,6 +77,7 @@ fn install_one_outfit_and_chosen_texture_sets_merges_flat_into_textures() {
             requested_name: Some("multi_tex_mod".to_owned()),
             variant_sub_path: Some(outfit.sub_path.clone()),
             texture_pack_sub_paths: wanted,
+            ..InstallRequest::default()
         },
     )
     .unwrap();
@@ -135,6 +136,7 @@ fn batch_install_one_extract_installs_several_outfits_as_own_mods() {
             requested_name: format!("batch - {}", outfit.label),
             variant_sub_path: outfit.sub_path.clone(),
             texture_pack_sub_paths: all_textures.clone(),
+            ..VariantInstallRequest::default()
         })
         .collect();
 

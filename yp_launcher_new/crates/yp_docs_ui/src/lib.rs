@@ -1,8 +1,8 @@
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 pub mod builders;
 pub mod dialogs;
 pub mod docs;
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 pub mod errors;
 pub mod markdown;
 pub mod syntax;
@@ -10,7 +10,7 @@ pub mod syntax;
 pub mod tools;
 mod util;
 
-#[cfg(all(test, feature = "tools"))]
+#[cfg(all(test, feature = "builders"))]
 mod tests;
 
 use gpui::{App, AppContext as _, Global};

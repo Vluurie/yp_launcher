@@ -8,7 +8,7 @@ exclude = ["patches"]
 image = { path = "patches/image" }
 
 [workspace.package]
-version = "4.0.1"
+version = "5.0.0-pre"
 edition = "2024"
 license = "CC-BY-NC-SA-4.0"
 

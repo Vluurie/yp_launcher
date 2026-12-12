@@ -68,7 +68,9 @@ jobs:
       - name: build
         run: cargo build --workspace --locked
       - name: test
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --features yp_app/tools --locked
+      - name: test docs with in-page builders
+        run: cargo test -p yp_docs_ui --lib --locked
       - name: test docs without library and tools
         run: cargo test -p yp_docs_ui --no-default-features --lib --locked
 
@@ -184,6 +186,7 @@ jobs:
           iconutil -c icns "$iconset" -o "$app/Contents/Resources/AppIcon.icns"
           rm -rf "$iconset"
 
+          bundle_version="${VERSION%%[-+]*}"
           cat > "$app/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -195,8 +198,8 @@ jobs:
             <key>CFBundleExecutable</key><string>$BINARY</string>
             <key>CFBundleIconFile</key><string>AppIcon</string>
             <key>CFBundlePackageType</key><string>APPL</string>
-            <key>CFBundleShortVersionString</key><string>$VERSION</string>
-            <key>CFBundleVersion</key><string>$VERSION</string>
+            <key>CFBundleShortVersionString</key><string>$bundle_version</string>
+            <key>CFBundleVersion</key><string>$bundle_version</string>
             <key>LSMinimumSystemVersion</key><string>11.0</string>
             <key>NSHighResolutionCapable</key><true/>
           </dict>
@@ -280,5 +283,6 @@ jobs:
         with:
           name: YoRHa Protocol Launcher ${{ github.ref_name }}
           draft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
           files: artifacts/*
