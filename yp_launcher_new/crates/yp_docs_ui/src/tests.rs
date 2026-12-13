@@ -489,6 +489,36 @@ fn editing_is_offered_only_for_an_editable_library_and_saves_the_page(cx: &mut T
     assert_eq!(model.read_with(cx, |model, _| model.current().expect("page").page.title.clone()), "From disk");
 }
 
+#[cfg(feature = "library")]
+#[gpui::test]
+fn the_page_header_only_supplies_a_missing_article_title(cx: &mut TestAppContext) {
+    let harness = Harness::new();
+    let docs = harness.path("docs");
+    let native = docs.join("native");
+    std::fs::create_dir_all(&native).unwrap();
+    std::fs::copy(
+        docs_dir().join("native/26_graphic_adjust.md"),
+        native.join("guide.md"),
+    ).unwrap();
+    std::fs::write(native.join("notes.md"), "## Setup\n\nSome notes.").unwrap();
+    harness.init_with_docs(
+        DocsConfig {
+            docs_dir: docs,
+            editable: false,
+            use_embedded: false,
+        },
+        cx,
+    );
+
+    let (stage, cx) = open_stage(cx);
+    open_docs(&stage, cx, Some("guide.md"));
+    assert!(cx.debug_bounds("markdown-heading-How to make a graphic adjust area").is_some());
+    assert!(cx.debug_bounds("page-heading").is_none());
+    open_docs(&stage, cx, Some("notes.md"));
+    assert!(cx.debug_bounds("markdown-heading-Setup").is_some());
+    assert!(cx.debug_bounds("page-heading").is_some());
+}
+
 #[gpui::test]
 fn every_page_with_a_tool_renders_in_both_themes_with_the_panel_open(cx: &mut TestAppContext) {
     let harness = Harness::new();

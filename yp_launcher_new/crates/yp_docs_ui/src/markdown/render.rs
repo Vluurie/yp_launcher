@@ -340,7 +340,13 @@ impl Renderer<'_> {
             .absolute()
             .inset_0()
         });
+        let label = SharedString::from(text.text.clone());
         v_flex()
+            .id(self.id("heading"))
+            .role(gpui::Role::Heading)
+            .aria_level(usize::from(level))
+            .aria_label(label.clone())
+            .debug_selector(move || format!("markdown-heading-{label}"))
             .relative()
             .w_full()
             .pt(self.look.heading_gap(level))

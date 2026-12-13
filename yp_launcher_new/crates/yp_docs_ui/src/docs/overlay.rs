@@ -30,7 +30,7 @@ use crate::builders::ToolKind;
 use crate::dialogs::markdown_editor::{MarkdownEditorOptions, edit_markdown};
 #[cfg(feature = "builders")]
 use crate::markdown::ToolMarker;
-use crate::markdown::{AnchorBounds, Figure, MarkdownContext, render_document};
+use crate::markdown::{AnchorBounds, Block, Figure, MarkdownContext, render_document};
 use crate::util::path_text;
 
 const CONTENT_MAX_WIDTH: f32 = 900.;
@@ -741,7 +741,11 @@ impl DocsOverlay {
         let strings = cx.t();
         let can_edit = self.model.read(cx).can_edit();
         let reload_entity = self.model.clone();
-        PageHeader::new(SharedString::from(open.page.title.clone()))
+        let title = match open.document.blocks.first() {
+            Some(Block::Heading { level: 1, .. }) => SharedString::default(),
+            _ => SharedString::from(open.page.title.clone()),
+        };
+        PageHeader::new(title)
             .start_slot(
                 IconButton::new("docs-page-back", IconName::ArrowBack)
                     .icon_size(IconSize::Medium)
