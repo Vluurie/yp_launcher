@@ -133,6 +133,7 @@ fn plural_categories_match_en_and_the_locale_rules() {
                 }
                 for case in &plural.cases {
                     if let Selector::Category(category) = case.selector
+                        && category != PluralCategory::Other
                         && case.selector.explicit_number().is_none()
                         && !allowed_categories.contains(&category)
                     {

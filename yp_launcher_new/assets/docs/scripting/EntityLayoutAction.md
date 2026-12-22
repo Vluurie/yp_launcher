@@ -102,17 +102,17 @@ the action itself, next to `bForwardState`.
 
 The original game never fills it in.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="EntityLayoutAction">0xda948617</code>
-	<name eng="Object arrangement">オブジェ配置</name>
-	<id>0xcfdb7c41</id>
+	<name>example_entity_layout</name>
+	<id>0x1000000b</id>
 	<attribute>0x8</attribute>
 	<layouts>
 		<normal>
-			<id>0x46f92bd3</id>
+			<id>0x10000301</id>
 			<flags>0x0</flags>
 			<parent>
 				<id>
@@ -125,16 +125,16 @@ The original game never fills it in.
 			<layouts>
 				<size>1</size>
 				<value>
-					<id>0x384c22e</id>
+					<id>0x10000310</id>
 					<location/>
-					<objId>et002a</objId>
+					<objId>em0000</objId>
 					<setType>1</setType>
 					<setFlag>0x4</setFlag>
 				</value>
 			</layouts>
 		</normal>
 		<hard>
-			<id>0xc5424dbc</id>
+			<id>0x10000302</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>
@@ -149,7 +149,7 @@ The original game never fills it in.
 			</layouts>
 		</hard>
 		<extream>
-			<id>0x300dd4df</id>
+			<id>0x10000303</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>

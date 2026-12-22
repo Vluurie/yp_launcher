@@ -1,0 +1,104 @@
+{
+  "uiConfirm": "確定",
+  "uiOk": "OK",
+  "uiSearch": "検索",
+  "uiNoMatches": "一致する項目がありません",
+  "uiClearInput": "クリア",
+  "uiDismiss": "閉じる",
+  "uiLoading": "読み込み中…",
+  "uiIncrease": "増やす",
+  "uiDecrease": "減らす",
+  "uiImageUnavailable": "画像を表示できません",
+  "uiOpenFullscreen": "全画面で表示",
+  "uiClickToClose": "画面のどこをクリックしても閉じられます",
+  "uiTourStep": "{current} / {total}",
+  "@uiTourStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiNothingHere": "まだ項目がありません",
+  "uiKeyCaptureClear": "割り当てを解除",
+  "uiSelectedCount": "{count} 件選択中",
+  "@uiSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiInputTooLong": "{max} 文字以内で入力してください",
+  "@uiInputTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDragToReorder": "ドラッグして並べ替え",
+  "uiBrowseFiles": "ファイルを参照",
+  "uiDropToAdd": "ドロップして追加",
+  "uiViewportLoading": "プレビューを描画中…",
+  "uiCollapse": "折りたたむ",
+  "uiExpand": "展開",
+  "uiRequiredField": "入力が必要です",
+  "uiGalleryTitle": "コンポーネントギャラリー",
+  "uiGalleryBreakpointAuto": "ウィンドウに合わせる",
+  "uiGalleryBreakpointCompact": "コンパクト",
+  "uiGalleryBreakpointMedium": "標準",
+  "uiGalleryBreakpointWide": "ワイド",
+  "uiGallerySample": "アンドロイドは廃墟に立ち、星を数えた。",
+  "uiGalleryToast": "これは通知です。ポインターを重ねている間は表示されたままになります。",
+  "uiGalleryOpenModal": "ダイアログを開く",
+  "uiGalleryOpenSheet": "シートを開く",
+  "uiGalleryOpenConfirm": "確認を求める",
+  "uiGalleryOpenPrompt": "名前の入力を求める",
+  "uiGalleryOpenPick": "ひとつ選択",
+  "uiGalleryOpenPickMany": "複数選択",
+  "uiGalleryStartTour": "ツアーを開始",
+  "uiGalleryShowToast": "通知を表示",
+  "uiGalleryResult": "結果：{value}",
+  "@uiGalleryResult": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGalleryRow": "{index} 行目",
+  "@uiGalleryRow": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGalleryTourIntro": "ツアーでは、画面上の各項目を指し示して案内します。",
+  "uiGalleryTourSecond": "各ステップは、対象の項目が表示されるまで 1 フレーム待ちます。",
+  "uiGalleryPlaceholder": "入力してください",
+  "uiGalleryMultiline": "複数行のテキストです。\n範囲選択、クリップボード、IME を使えます。",
+  "uiGalleryLongText": "アンドロイドは廃墟に立ち、星を数えた。念のため、もう一度数えた。その数を書き留めて前の晩の記録と見比べると、星がひとつ消えていた。",
+  "uiGalleryLongName": "2B_YoRHa_Official_Uniform_Recolor_4K_Textures_Complete_Edition_v2.1_final.zip",
+  "uiCut": "切り取り",
+  "uiPaste": "貼り付け",
+  "uiSelectAll": "すべて選択",
+  "uiKeyCtrl": "Ctrl",
+  "uiKeyCmd": "Cmd",
+  "uiShortcut": "{modifier}+{key}",
+  "@uiShortcut": {
+    "placeholders": {
+      "modifier": {
+        "type": "String"
+      },
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "uiAppearanceNewDesign": "外観 — 新しいデザインが利用可能"
+}

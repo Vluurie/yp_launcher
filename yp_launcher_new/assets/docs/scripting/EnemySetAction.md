@@ -119,23 +119,23 @@ standing.
 Named settings for the action as a whole, in the same form as the ones inside a layout, which
 are described under [layouts](_layouts.md).
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="EnemySetAction">0xfb085793</code>
-	<name eng="enemy set">敵セット</name>
-	<id>0x1619457e</id>
+	<name>example_enemy_set</name>
+	<id>0x10000009</id>
 	<attribute>0x1</attribute>
 	<layouts>
 		<normal>
-			<id>0x93ac5ea2</id>
+			<id>0x10000101</id>
 			<flags>0x0</flags>
 			<parent>
 				<id>
 					<id>
 						<code str="app::EntityLayout">0xd8efbb45</code>
-						<id>0xba9d8bba</id>
+						<id>0x10000020</id>
 					</id>
 				</id>
 			</parent>
@@ -144,7 +144,7 @@ are described under [layouts](_layouts.md).
 			</layouts>
 		</normal>
 		<hard>
-			<id>0x9d6642be</id>
+			<id>0x10000102</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>
@@ -159,7 +159,7 @@ are described under [layouts](_layouts.md).
 			</layouts>
 		</hard>
 		<extream>
-			<id>0x163ca671</id>
+			<id>0x10000103</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>

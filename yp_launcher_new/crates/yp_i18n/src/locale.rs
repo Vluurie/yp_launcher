@@ -11,10 +11,19 @@ pub enum Locale {
     De,
     Zh,
     Th,
+    Ja,
+    Pl,
 }
 
 impl Locale {
-    pub const ALL: [Locale; 4] = [Locale::En, Locale::De, Locale::Zh, Locale::Th];
+    pub const ALL: [Locale; 6] = [
+        Locale::En,
+        Locale::De,
+        Locale::Zh,
+        Locale::Th,
+        Locale::Ja,
+        Locale::Pl,
+    ];
     pub const FALLBACK: Locale = Locale::En;
 
     pub fn code(self) -> &'static str {
@@ -23,6 +32,8 @@ impl Locale {
             Locale::De => "de",
             Locale::Zh => "zh",
             Locale::Th => "th",
+            Locale::Ja => "ja",
+            Locale::Pl => "pl",
         }
     }
 
@@ -32,6 +43,8 @@ impl Locale {
             Locale::De => "Deutsch",
             Locale::Zh => "简体中文",
             Locale::Th => "ไทย",
+            Locale::Ja => "日本語",
+            Locale::Pl => "Polski",
         }
     }
 

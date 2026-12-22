@@ -15,13 +15,15 @@ and standalone Ruby scripts.
 
 ## How NAMS, the Launcher, and the SDK fit together
 
-- **`NAMS.exe`** is the virtual filesystem (VFS) and mod loader. At
-  startup it loads `NieRAutomata.exe` as a library (`game.bin`, leaving
-  `NieRAutomata.exe` untouched), mounts each mod's files, registers
-  `entities\`, and loads plugin DLLs.
+- **NAMS (`nams.dll` / `NAMS.exe`)** is the virtual filesystem (VFS)
+  and mod loader. It runs either as a drop-in proxy DLL (`nams.dll`
+  loaded by `NieRAutomata.exe` as `dinput8.dll`, `dxgi.dll`, or
+  `d3d11.dll`) or as a standalone host (`NAMS.exe`), mounting each mod's
+  files, registering `entities\`, and loading plugin DLLs without
+  modifying `NieRAutomata.exe`.
 - **Versioned ABI and multi-build resolution:** plugins negotiate every
   host service by `ServiceId` and version with layout-checked
-  `#[derive(Abi)]` descriptors, and NAMS resolves 1,300+ `nierbindings`
+  `#[derive(Abi)]` descriptors, and NAMS resolves 1,900+ `nierbindings`
   function and global addresses at load time across NieR:Automata
   builds (2021 and 2026 patches without recompiling plugins).
 - **Automatic elastic heaps:** NAMS provides elastic memory heaps that grow on demand and return unused
@@ -146,7 +148,7 @@ Register callbacks inside `plugin_config!`:
 | **Per-frame & input** | `set_pre_update`, `set_on_input`, `set_on_character_input`, `set_on_after_handle_buttons`, `set_on_before_behavior_pre_update`, `set_on_after_behavior_pre_update`, `set_on_post_behavior_update`, `set_on_after_behavior_post_update`, `set_on_post_scene_tick`, `set_on_loading_screen_tick`, `set_on_frame`, `set_on_audio` |
 | **Camera** | `set_on_camera_tick`, `set_on_camera_tick_after` (for data-only camera tweaks see [camera settings](48_camera_settings.md)) |
 | **Combat & entities** | `set_on_entity_spawned`, `set_on_before_terminate`, pre-hit `set_on_player_damage` / `set_on_enemy_damage` (return modified damage before HP drops), post-hit `set_on_hit_received` / `set_on_damage_dealt` (reports final `applied` HP lost, `requested`, `health_before`, `health_after`, `KILLING_BLOW`), `set_on_death`, `set_on_footstep` |
-| **Player & equipment** | `set_on_vawake_before`, `set_on_vawake_after`, `set_on_post_assemble_meshes`, `set_on_controlled_character_changed`, `set_on_weapon_equipped` / `set_on_weapon_unequipped`, `set_on_accessory_equipped` / `set_on_accessory_unequipped`, `set_on_item_used`, `set_on_item_drop_gotten`, `set_on_player_exp`, `set_on_enemy_hijacked`, `set_on_control_hack_ended` |
+| **Player & equipment** | `set_on_vawake_before`, `set_on_vawake_after`, `set_on_post_assemble_meshes`, `set_on_controlled_character_changed`, `set_on_weapon_equipped` / `set_on_weapon_unequipped`, `set_on_accessory_equipped` / `set_on_accessory_unequipped`, `set_on_item_used`, `set_on_item_acquired`, `set_on_item_drop_gotten`, `set_on_money_changed`, `set_on_shop_transaction`, `set_on_player_exp`, `set_on_enemy_hijacked`, `set_on_control_hack_ended` |
 | **Rendering & window** | `set_on_render_tick`, `set_on_after_present_draw` (D3D11 and D3D12 backbuffer access for overlays), `set_on_draw`, `set_on_swapchain_resize_pre` / `set_on_swapchain_resize_post`, `set_on_vram_exhausted`, `set_on_shader_create` (inspect or override vertex/pixel/compute bytecode), `set_on_message` (`WndprocEvent` with `prevent_default`) |
 | **Scene, files, audio & saves** | `set_on_scene_state_changed`, `set_on_scene_cleanup`, `set_on_subphase_changed`, `set_on_grid_loaded`, `set_on_room_unload`, `set_on_file_read_end` / `set_on_file_release` / `set_on_file_not_found`, `set_on_background_music`, `set_on_mruby_script_loaded`, `set_on_title_menu_transition_out`, `set_on_save_write`, `set_on_save_loaded` |
 
@@ -159,13 +161,14 @@ Register callbacks inside `plugin_config!`:
 | `native_menu_settings` | Add localized settings pages (toggles, lists, sliders, subpages) to the Options menu. |
 | `mod_menu` | Register live-adjustable cards in the native Mod Menu. |
 | `render` | Submit custom draw commands at a `FrameStage` (`PassAt::Before` / `PassAt::After` / `PassAt::Slot`). |
-| `save` | Read, write, and delete named, versioned plugin records per save slot (stored in [the NAMS save file](43_nams_save_file.md)). |
+| `save` | Read, write, and delete named, versioned plugin records per save slot and switch isolated save profiles (`set_profile`, stored in [the NAMS save file](43_nams_save_file.md)). |
 | `script` | Register Rust functions callable from mruby scripts (`register_module_function`). |
 | `hap_commands` | Register object commands declared with `hap_command!` for HAP scripts and `SendCommand`. |
 | `effects` | Read TOML-declared effect flags, numbers, and saved resources. |
 | `tasks` | Queue closures from background threads onto the main thread (`add_task`) or render thread (`add_render_task`). |
 | `time` / `fps` | Control time scale (`time_manager()`) and frame-rate limits (`fps_manager()`). |
 | `messaging` | Send synchronous typed byte messages between plugins. |
+| `signals` | Subscribe to built-in typed signals, HAP signals, or custom cross-plugin topics (`on`, `on_hap_signal`, `emit_typed`). |
 | `custom_fst` | Mount or swap loose folders over `data\` dynamically at runtime. |
 
 Runtime environment helpers live in `nams_sdk::abi`: `mod_info()`
@@ -175,9 +178,9 @@ Runtime environment helpers live in `nams_sdk::abi`: `mod_info()`
 
 ### High-level gameplay API (`nierbindings::gameext`)
 
-`nierbindings` is more than raw bindings. Alongside 1,300+ generated
+`nierbindings` is more than raw bindings. Alongside 1,900+ generated
 struct and function bindings under `nierbindings::bindings`,
-`nierbindings::gameext` provides **5,400+ high-level Rust APIs across
+`nierbindings::gameext` provides **8,200+ high-level Rust APIs across
 37 subject modules**, covering `player`, `damagesys`, `enemy`,
 `entity`, `object`, `world`, `camera`, `audio`, `input`, `inventory`,
 `ui`, `effects`, `light_manager`, `animations`, `physics`, `progress`,
@@ -241,6 +244,7 @@ repository.
   (custom behaviors, player states, act events, custom HAP actions, HAP
   commands, Ruby module functions, plugin messaging).
 - **Logs:** NAMS writes startup, ABI version checks, and `[CustomEntity]`
-  diagnostics to `logs\nams.log` next to `NAMS.exe`, and each plugin's
-  `tracing` output to `logs\<plugin_name>.log`. See
+  diagnostics to `<install folder>\nams\logs\nams.log` (with `nams.dll`)
+  or `logs\nams.log` next to `NAMS.exe`, and each plugin's `tracing`
+  output to `<plugin_name>.log` in the same folder. See
   [How to debug when something goes wrong](17_debugging.md).

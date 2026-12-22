@@ -1,0 +1,10 @@
+{
+  "platformNameWindows": "Windows",
+  "platformNameLinux": "Linux",
+  "platformNameMacos": "macOS",
+  "archivePasswordProtected": "Archiwum jest zabezpieczone hasłem. Rozpakuj je samodzielnie i upuść tutaj rozpakowany folder.",
+  "archiveDamaged": "Archiwum jest uszkodzone lub niekompletne. Pobierz je ponownie.",
+  "archiveUnsupportedMethod": "Program uruchamiający nie obsługuje metody kompresji tego archiwum. Rozpakuj je innym narzędziem i upuść tutaj rozpakowany folder.",
+  "archivePartMissing": "Brakuje jednej z części archiwum wieloczęściowego. Umieść wszystkie części w tym samym folderze i upuść tutaj pierwszą z nich.",
+  "archiveHoldsNoFiles": "Archiwum nie zawiera żadnych plików."
+}

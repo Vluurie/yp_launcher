@@ -99,6 +99,12 @@ pub(crate) fn wire(stores: &Stores, cx: &mut App) {
                     .update(cx, |store, cx| store.set_show_launch_warnings(true, cx));
             }
         }
+        SessionEvent::Stopped(_) => {
+            all.upscalers.update(cx, |store, cx| {
+                store.clear_restart_required(cx);
+                store.refresh(cx);
+            });
+        }
         _ => {}
     })
     .detach();

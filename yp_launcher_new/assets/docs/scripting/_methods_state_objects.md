@@ -2,7 +2,7 @@
 
 Part of the [Object and command methods](_methods.md) reference (91 methods across 12 classes).
 
-Methods on singleton state objects (`@MISC`, `@SCENE`, `@SceneState`, `@FastTravel`, `@Quest`, `@SAVE`, `@INPUT`, `@TalkMan`, `@EnemySet`, `@Continue`, `@pf30`). Reach any state object in Ruby with `Nams.state_object("@NAME")`. Entries marked `send_command` are not in the direct `method_missing` table and are called with `target.send_command(...)` or `Nams.call_command(target, ...)`.
+Methods on singleton state objects (`@MISC`, `@SCENE`, `@SceneState`, `@FastTravel`, `@Quest`, `@SAVE`, `@INPUT`, `@TalkMan`, `@EnemySet`, `@Continue`, `@pf30`, `@ScenePos`). Reach any state object in Ruby with `Nams.state_object("@NAME")`. Entries marked `send_command` are not in the direct `method_missing` table and are called with `target.send_command(...)` or `Nams.call_command(target, ...)`.
 
 ## Classes on this page
 
@@ -17,7 +17,7 @@ Methods on singleton state objects (`@MISC`, `@SCENE`, `@SceneState`, `@FastTrav
 - [InputState](#inputstate) (2) — `Nams.state_object("@INPUT")`
 - [TalkMan](#talkman) (2) — `Nams.state_object("@TalkMan")`
 - [ContinueState](#continuestate) (1) — `Nams.state_object("@Continue")`
-- [StateObject](#stateobject) (1) — Any `@StateObject` receiver
+- [StateObject](#stateobject) (1) - `Nams.state_object("@ScenePos")` or any `@StateObject` receiver
 
 ## MiscState
 
@@ -57,7 +57,7 @@ RTTI type: `hap::MiscState` · Methods: 34 · Receiver: `Nams.state_object("@MIS
 | `STP_OFF(STP_FLAG) -> void` | direct / `send_command` | `flag` (`STP_FLAG`): bit index of the flag to clear | void | Clears the specified bit in the global `STP_FLAG` bitset using MSB-first 32-bit word indexing. |
 | `STP_ON(STP_FLAG) -> void` | direct / `send_command` | `flag` (`STP_FLAG`): bit index of the flag to set | void | Sets the specified bit in the global `STP_FLAG` bitset using MSB-first 32-bit word indexing. |
 | `suspendLayout(HashedString, bool) -> void` | direct / `send_command` | `name` (`HashedString`): layout name string; `suspend` (`bool`): boolean flag forwarded to `suspendLayout` | void | Calls global `suspendLayout` with the hashed string's text (or an empty string if unset) and the boolean flag. |
-| `transportByEvent(bool, Hw::cVec4) -> void` | direct / `send_command` | bool flag: boolean option stored on g_LoopElevatorManager; Hw::cVec4 vec: vector copied into g_LoopElevatorManager. | void | Queues an event transport request on `g_LoopElevatorManager` by enabling its pending flag, storing the boolean parameter, resetting its state field to `0`, and copying the provided `Hw::cVec4` vector. |
+| `transportByEvent(bool, Hw::cVec4) -> void` | direct / `send_command` | `flag` (`bool`): boolean option stored on the loop elevator manager; `vec` (`Hw::cVec4`): vector copied into the loop elevator manager. | void | Queues an event transport request on the loop elevator manager by enabling its pending flag, storing the boolean parameter, resetting its state field to `0`, and copying the provided `Hw::cVec4` vector. |
 | `unlockAchievement(unsigned int) -> void` | direct / `send_command` | `achievement_id` (`unsigned int`): non-zero achievement identifier formatted in hex and parsed as base 10; `0` does nothing | void | If `achievement_id` is non-zero, formats it as hexadecimal, interns it, parses it back in base 10, and subtracts `Vestiges of Prosperity`. If the adjusted ID is below `Treacherous Blade` and non-negative, calls `Achievement::set` for each ID from `Resuscitated Body` through that ID in steps of `Vestiges of Prosperity`; otherwise calls `Achievement::set` once for that ID. |
 
 ## ScrollMap
@@ -91,7 +91,7 @@ RTTI type: `hap::ScrollMap` · Methods: 31 · Receiver: `Nams.state_object("@SCE
 | `setObjYInter_Plus(float, float, float) -> void` | direct / `send_command` | arg1 (float), arg2 (float), arg3 (float): interpolation parameters forwarded to set_obj_interpolation | void | Configures object Y-axis interpolation on the global ScrollMapManager in PLUS mode via set_obj_interpolation. |
 | `setPause(int) -> void` | direct / `send_command` | pause (int): integer argument forwarded to the scroll-map manager's setPause | void | Calls setPause on the global ScrollMapManager, forwarding the given integer argument along with a fixed third argument of 1. |
 | `setStart() -> void` | direct / `send_command` | none | void | Sets the global `SCROLL_MAP_ACTIVE` flag to `true`. |
-| `setWorldSpd(float, float) -> void` | direct / `send_command` | `abs_speed` (`float`): float stored into `scroll_speed_interp_factor` in the decompiled C (exact register mapping with `target_scroll_speed` is obscured); `speed_` (`float`): second float argument (exact register mapping is obscured in the decompiled C) | void | Writes the negative absolute value (`-\|x\|`) of a float input to the scroll map manager's `target_scroll_speed` field and writes `abs_speed` to `scroll_speed_interp_factor`. Exact argument-to-register mapping of the two floats is obscured in the decompiled C. |
+| `setWorldSpd(float, float) -> void` | direct / `send_command` | `speed` (`float`): target scroll speed (stored negated as `-\|speed\|` into `target_scroll_speed`); `interp_factor` (`float`): interpolation factor stored into `scroll_speed_interp_factor` | void | Writes `-\|speed\|` to the scroll map manager's `target_scroll_speed` field and writes `interp_factor` to `scroll_speed_interp_factor`. |
 | `setWorldYInter_Ess(float, float, float) -> void` | direct / `send_command` | arg1 (float), arg2 (float), arg3 (float): interpolation parameters forwarded to set_interpolation | void | Configures world Y-axis interpolation on the global ScrollMapManager in ESS mode via set_interpolation. |
 | `setWorldYInter_Minus(float, float, float) -> void` | direct / `send_command` | arg1 (float), arg2 (float), arg3 (float): interpolation parameters forwarded to set_interpolation | void | Configures world Y-axis interpolation on the global ScrollMapManager in MINUS mode via set_interpolation. |
 | `setWorldYInter_Norm(float, float) -> void` | direct / `send_command` | arg1 (float), arg2 (float): interpolation parameters forwarded to set_interpolation | void | Configures world Y-axis interpolation on the global ScrollMapManager in NORM mode via set_interpolation, passing 0.0 for the third float parameter. |
@@ -188,7 +188,7 @@ RTTI type: `hap::ContinueState` · Methods: 1 · Receiver: `Nams.state_object("@
 
 ## StateObject
 
-RTTI type: `hap::StateObject` · Methods: 1 · Receiver: Any `@StateObject` receiver
+RTTI type: `hap::StateObject` · Methods: 1 · Receiver: `Nams.state_object("@ScenePos")` or any `@StateObject` receiver
 
 | Method | Call | Arguments | Returns | Behavior |
 | --- | --- | --- | --- | --- |

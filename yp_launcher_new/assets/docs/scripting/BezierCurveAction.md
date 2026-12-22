@@ -95,32 +95,32 @@ node's value.
 
 Each node has room for one more reference. Nothing in the game fills it in.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="BezierCurveAction">0x5874fcd9</code>
-	<name eng="Bézier Curve - Small Flying Appearance (3)">ベジエカーブ-小型飛行出現(3)</name>
-	<id>0xef525c43</id>
+	<name>example_bezier_curve</name>
+	<id>0x10000003</id>
 	<attribute>0x0</attribute>
 	<curve>
-		<attribute>0x637be90</attribute>
+		<attribute>0x0</attribute>
 		<controls>
 			<size>2</size>
 			<value>
-				<cp>-652.386108 -2.210246 308.553284 -652.47406 1.188534 308.500244</cp>
+				<cp>100 2 200 100 6 200</cp>
 			</value>
 			<value>
-				<cp>-648.177368 -0.549903 314.141754 -648.177368 -0.549903 314.141754</cp>
+				<cp>110 4 210 110 4 210</cp>
 			</value>
 		</controls>
 		<nodes>
 			<size>2</size>
 			<value>
-				<point>-651.523376 -11.154499 308.732605</point>
+				<point>100 0 200</point>
 			</value>
 			<value>
-				<point>-648.177368 -0.549903 314.141754</point>
+				<point>110 4 210</point>
 			</value>
 		</nodes>
 	</curve>

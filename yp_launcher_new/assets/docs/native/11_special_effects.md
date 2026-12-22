@@ -118,6 +118,7 @@ A mesh override that does nothing is covered under
 | Path | Controls |
 |---|---|
 | `player.gold_gain` | Gold multiplier |
+| `player.exp_gain` | Experience multiplier (read by plugins via `host_services().effects`) |
 | `player.move_speed` | Movement speed |
 | `player.melee_out` | Melee damage you deal |
 | `player.ranged_out` | Ranged damage you deal |
@@ -146,18 +147,28 @@ The three dodge paths act on the character you control.
 | `player.a2_wig_show` | A2's wig part acts as if the wig accessory were worn |
 | `player.block_exp` | Blocks experience gain |
 | `player.taunt_active` | Taunts enemies within 400 units of the player |
+| `player.berserk_mode` | Enables A2's Berserk mode on 2B via L3+R3 instead of Self-Destruct |
 | `hud.minimap_hidden` | Sets the mini-map HUD chip of the player and the buddy to level `0` while on |
+| `hud.menu_disabled` | Activates the `PauseMask` scene state while no phase change is pending |
 | `player.dodge.perfect_evade_disabled` | A dodge at the last moment does not start the Perfect Evade slow motion |
 | `player.shortcut.vanilla_hidden` | The quick item menu shows only healing items from mods; base healing items stay hidden even when owned |
 
 `player.eyemask_hidden` needs NAMS to assemble the model, like a mesh
 override, see [Mesh overrides](#mesh-overrides-mesh_override).
 
-## Special
+## Special and plugin-read paths
 
 | Path | Op | Notes |
 |---|---|---|
 | `player.dodge.particles.forward` | `set` | Particle id shown in addition on a forward dodge of the character you control |
+| `player.flashlight.needs_charge` | `set` | Switch read by plugins via `host_services().effects`: flashlight requires charge |
+| `player.flashlight.low_charge` | `set` | Number read by plugins via `host_services().effects`: low-charge threshold |
+| `player.flashlight.min_brightness` | `set` | Number read by plugins via `host_services().effects`: minimum brightness multiplier at low charge |
+| `player.flashlight.blink_chance` | `set` | Number read by plugins via `host_services().effects`: low-charge flicker/blink probability |
+
+See [Effect registry paths](resources/effect_paths.md) for the complete
+table of all 28 rule paths and the `player.flashlight.charge` kept
+resource path.
 
 ## Per-level (weapons only)
 

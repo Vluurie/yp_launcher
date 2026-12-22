@@ -42,7 +42,7 @@ something real.
 
 The name is yours to choose, and the script has to spell it the same way. Nothing checks that.
 
-Two kinds of target get extra treatment, and the vanilla names give them away.
+Two kinds of target get extra treatment depending on the action type they point to.
 
 A variable named like `area1` usually points at an [AreaAction](AreaAction.md), which is a
 condition: it answers whether the player is inside. The script action re-checks it every
@@ -56,7 +56,7 @@ one gets reset together with the script action, so its commands go out again on 
 A script signals with one of its variables as the sender, and other actions wait for it.
 
 ```ruby
-self.signal(:pascal_talk1_end, self.this())
+self.signal(:example_talk_end, self.this())
 ```
 
 ## Switching off mid-script
@@ -67,28 +67,27 @@ The script is thrown away and starts from the top next time.
 ## Surviving a save
 
 [Attribute](02_action.md) `0x10` writes the action's state into the save file. A conversation
-that has to stay finished after loading needs it; one that may run again does not. The
-original game uses both.
+that has to stay finished after loading needs it; one that may run again does not.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="ScriptAction">0xbeaf915f</code>
-	<name>..M1040_S0900_GM</name>
-	<id>0x54ff9faf</id>
+	<name>example_script</name>
+	<id>0x10000019</id>
 	<attribute>0x10</attribute>
 	<script>
-		<id>0xb99094bd</id>
+		<id>0x10000501</id>
 	</script>
 	<variables>
 		<size>1</size>
 		<value>
-			<id>0x63089d5f</id>
+			<id>0x10000510</id>
 			<name>this</name>
 			<value>
 				<code str="hap::Action">0xa6aaf7a4</code>
-				<value>0x54ff9faf</value>
+				<value>0x10000019</value>
 			</value>
 		</value>
 	</variables>

@@ -4,12 +4,13 @@ use gpui::{
 use yp_core::consts::{DISCORD_URL, GITHUB_URL, GUIDE_URL};
 use yp_core::Os;
 use yp_i18n::{Msg, Strings};
+use yp_state::prefs::APPEARANCE_HINT_SEEN;
 use yp_state::prelude::*;
 use yp_state::{GameError, LaunchStatus, NoticeKind, NoticeSeverity, PlayState, TabId};
 use yp_ui::prelude::*;
 use yp_ui::{
     ButtonSize, ButtonStyle, Callout, Checkbox, IconSize, LabelSize, LanguageSelector, Link,
-    NierBackground, Popover, Severity, ThemeToggle, TintColor, ToggleState, Tooltip,
+    NierBackground, Popover, Severity, ThemeToggle, TintColor, ToggleState, Tooltip, WindowExt,
 };
 
 use crate::detection_strip::DetectionStrip;
@@ -137,6 +138,19 @@ impl LauncherTab {
         }));
     }
 
+    pub(super) fn theme_toggle(&self, cx: &App) -> ThemeToggle {
+        let highlight = cx.theme().id != ThemeId::NierNew && !cx.prefs().get(&APPEARANCE_HINT_SEEN);
+        ThemeToggle::new()
+            .id("shell-theme-toggle")
+            .highlight(highlight)
+            .on_open(|window, cx| {
+                if !cx.prefs().get(&APPEARANCE_HINT_SEEN) {
+                    cx.prefs().set(&APPEARANCE_HINT_SEEN, &true);
+                    window.refresh();
+                }
+            })
+    }
+
     fn link_bar(&self, window: &Window, cx: &App) -> impl IntoElement + use<> {
         let strings = cx.t();
         let theme = cx.theme().clone();
@@ -149,6 +163,11 @@ impl LauncherTab {
                 .tooltip(Tooltip::text(tooltip))
                 .on_click(move |_, _, cx| folders::open_link(url, cx))
         };
+        let inline_history = (!cx.stores().session.read(cx).is_directory_selected()).then(|| {
+            window
+                .toast_stack(cx)
+                .and_then(|stack| stack.read(cx).history_button(stack.downgrade(), cx, false))
+        });
         h_flex()
             .flex_none()
             .gap(sizes.spacing_sm)
@@ -176,8 +195,19 @@ impl LauncherTab {
                 strings.tooltip_discord(),
                 DISCORD_URL,
             ))
-            .child(ThemeToggle::new().id("shell-theme-toggle"))
-            .child(LanguageSelector::new().id("shell-language"))
+            .child(
+                div()
+                    .flex_none()
+                    .debug_selector(|| "shell-theme-toggle".to_owned())
+                    .child(self.theme_toggle(cx)),
+            )
+            .child(
+                div()
+                    .flex_none()
+                    .debug_selector(|| "shell-language".to_owned())
+                    .child(LanguageSelector::new().id("shell-language")),
+            )
+            .children(inline_history.flatten())
     }
 
     fn status_line(&self, window: &Window, cx: &App) -> impl IntoElement + use<> {

@@ -63,13 +63,13 @@ it stays in force until they end.
 | 0 | the subtitle line is hidden when the restrictions begin |
 | 1 | the subtitle is left alone |
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="PlayerCombatLimitAction">0x676cbe32</code>
-	<name eng="Movement restrictions (2)">行動制限(2)</name>
-	<id>0x1534f138</id>
+	<name>example_combat_limit</name>
+	<id>0x10000018</id>
 	<attribute>0x10</attribute>
 	<on>1</on>
 	<attack_>1</attack_>
@@ -81,33 +81,17 @@ it stays in force until they end.
 	<suicide_>1</suicide_>
 	<walk_>0</walk_>
 	<area_>
-		<size>2</size>
+		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>2.258001 -46.575272 -4.794243</position>
-			<rotation>1.846033 1.557229 1.872432</rotation>
-			<scale>2.527436 4.708451 3.79578</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>6 5 6</scale>
 			<parent>
 				<id>
 					<id>
 						<code str="app::EntityLayout">0xd8efbb45</code>
-						<id>0x188344c3</id>
-					</id>
-				</id>
-			</parent>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>13.647703 -45.63707 -4.761192</position>
-			<rotation>1.749926 -1.551538 -1.493572</rotation>
-			<scale>2.527436 6.169755 3.79578</scale>
-			<parent>
-				<id>
-					<id>
-						<code str="app::EntityLayout">0xd8efbb45</code>
-						<id>0x188344c3</id>
+						<id>0x10000021</id>
 					</id>
 				</id>
 			</parent>

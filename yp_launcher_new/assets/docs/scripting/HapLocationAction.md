@@ -25,17 +25,17 @@ The action has no update, no start, no end. It sits there and waits to be looked
 The hacking minigame is one thing that does this: it takes the position and rotation from one
 of these to aim its camera.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="HapLocationAction">0x43173c6f</code>
-	<name eng="Location - for positioning">ロケーション-位置確認用</name>
-	<id>0x647554ba</id>
+	<name>example_location</name>
+	<id>0x1000000f</id>
 	<attribute>0x1</attribute>
 	<location>
-		<position>-647.98291 0.008633 443.070374</position>
-		<rotation>0 3.089233 0</rotation>
+		<position>100 0 200</position>
+		<rotation>0 1.57 0</rotation>
 	</location>
 </action>
 ```

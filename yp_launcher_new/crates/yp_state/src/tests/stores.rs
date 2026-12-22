@@ -15,8 +15,8 @@ use super::{Harness, settle};
 use crate::inspector::{ModelEvent, ModelSession};
 use crate::logs::{LOG_POLL_INTERVAL, LogLevel, LogTab};
 use crate::prefs::{
-    APP_LOCALE, APP_THEME, DETECTED_NOTIFICATIONS_DIR, MINIMIZE_ON_LAUNCH, ONBOARDING_COMPLETE,
-    PREFER_DEDICATED_GPU, SIDEBAR_SECTION_COLLAPSED,
+    APP_LOCALE, APP_THEME, APPEARANCE_HINT_SEEN, DETECTED_NOTIFICATIONS_DIR, MINIMIZE_ON_LAUNCH,
+    ONBOARDING_COMPLETE, PREFER_DEDICATED_GPU, SIDEBAR_SECTION_COLLAPSED,
 };
 use crate::registry::{ModInstallReport, ModInstallRequest, OverlayRequest};
 use crate::{
@@ -512,6 +512,21 @@ fn launcher_uses_default_theme_without_a_saved_choice(cx: &mut TestAppContext) {
     harness.init(cx);
     assert_eq!(cx.update(|cx| yp_ui::theme::active_theme_id(cx)), ThemeId::Dark);
     assert!(!harness.env.settings.contains(&APP_THEME));
+    assert!(!cx.update(|cx| cx.prefs().get(&APPEARANCE_HINT_SEEN)));
+}
+
+#[gpui::test]
+fn switching_to_new_nier_theme_marks_appearance_hint_seen(cx: &mut TestAppContext) {
+    let harness = Harness::new();
+    harness.init(cx);
+
+    cx.update(|cx| yp_ui::theme::set_theme(ThemeId::NierNew, cx));
+    cx.run_until_parked();
+    let flushed = cx.update(|cx| cx.prefs().flush());
+    cx.run_until_parked();
+    cx.foreground_executor().block_test(flushed).unwrap();
+
+    assert!(harness.env.settings.get(&APPEARANCE_HINT_SEEN));
 }
 
 #[gpui::test]
@@ -826,4 +841,93 @@ fn the_log_view_follows_a_picked_nams_dll_into_the_game_folder(cx: &mut TestAppC
         .update(cx, |options, cx| options.set_nams_dll(None, cx));
     cx.run_until_parked();
     assert_eq!(log_file(&stores, cx), launcher_log);
+}
+
+#[gpui::test]
+fn upscaler_store_installs_removes_and_reports_errors(cx: &mut TestAppContext) {
+    use std::io::Cursor;
+    use std::sync::Arc;
+    use yp_host::upscalers::{FetchResponse, UpscalerError, UpscalerKind, download_with};
+
+    let harness = Harness::new();
+    let stores = harness.init(cx);
+    let target = harness.env.paths.runtime_dir.clone();
+
+    assert!(!stores.upscalers.read_with(cx, |u, _| u.is_installed(UpscalerKind::Dlss)));
+    assert!(!stores.upscalers.read_with(cx, |u, _| u.is_installed(UpscalerKind::Fsr)));
+
+    stores.upscalers.update(cx, |store, _| {
+        store.set_downloader(Arc::new(|kind, dir, cancel, mut progress| {
+            download_with(
+                kind,
+                dir,
+                cancel,
+                move |p| progress(p),
+                |_, _| {
+                    let mut pe = vec![0u8; 4096];
+                    pe[0] = b'M';
+                    pe[1] = b'Z';
+                    Ok(FetchResponse {
+                        status: 200,
+                        content_length: Some(pe.len() as u64),
+                        body: Box::new(Cursor::new(pe)),
+                    })
+                },
+            )
+        }));
+    });
+
+    stores
+        .upscalers
+        .update(cx, |store, cx| store.install(UpscalerKind::Fsr, cx));
+    cx.run_until_parked();
+
+    assert!(stores.upscalers.read_with(cx, |u, _| u.is_installed(UpscalerKind::Fsr)));
+    assert!(target.join("amd_fidelityfx_loader_dx12.dll").is_file());
+    assert!(target.join("amd_fidelityfx_upscaler_dx12.dll").is_file());
+    assert!(!stores.busy.read_with(cx, |b, _| b.is_busy()));
+
+    stores
+        .upscalers
+        .update(cx, |store, cx| store.remove(UpscalerKind::Fsr, cx));
+    cx.run_until_parked();
+
+    assert!(!stores.upscalers.read_with(cx, |u, _| u.is_installed(UpscalerKind::Fsr)));
+    assert!(!target.join("amd_fidelityfx_loader_dx12.dll").exists());
+    assert!(!target.join("amd_fidelityfx_upscaler_dx12.dll").exists());
+
+    // Simulate a non-200 failure and verify error state is preserved cleanly.
+    stores.upscalers.update(cx, |store, _| {
+        store.set_downloader(Arc::new(|kind, dir, cancel, mut progress| {
+            download_with(
+                kind,
+                dir,
+                cancel,
+                move |p| progress(p),
+                |_, _| {
+                    Ok(FetchResponse {
+                        status: 500,
+                        content_length: None,
+                        body: Box::new(Cursor::new(Vec::new())),
+                    })
+                },
+            )
+        }));
+    });
+    stores
+        .upscalers
+        .update(cx, |store, cx| store.install(UpscalerKind::Dlss, cx));
+    cx.run_until_parked();
+
+    stores.upscalers.read_with(cx, |u, _| {
+        let dlss = u.state(UpscalerKind::Dlss);
+        assert!(!dlss.installed);
+        assert_eq!(
+            dlss.error,
+            Some(UpscalerError::HttpStatus {
+                file: "nvngx_dlss.dll".to_owned(),
+                status: 500,
+            })
+        );
+    });
 }

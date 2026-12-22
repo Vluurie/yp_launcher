@@ -243,13 +243,13 @@ for it, so it is always zero.
 
 It is not the acceleration type described above, which is a real setting.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="CameraAction">0xad895807</code>
-	<name eng="Camera parameter specification area">カメラパラメータ指定エリア</name>
-	<id>0x2b8463d9</id>
+	<name>example_camera_action</name>
+	<id>0x10000004</id>
 	<attribute>0x0</attribute>
 	<area>
 		<size>0</size>
@@ -260,10 +260,10 @@ It is not the acceleration type described above, which is a real setting.
 	<Fovy>50</Fovy>
 	<Distance>4</Distance>
 	<pos>
-		<position>-104.029778 156.603104 -6.887785</position>
+		<position>100 10 200</position>
 	</pos>
 	<tar>
-		<position>-110.866959 153.14949 6.007416</position>
+		<position>100 6 212</position>
 	</tar>
 	<usePos>1</usePos>
 	<useTarget>1</useTarget>
@@ -291,7 +291,7 @@ It is not the acceleration type described above, which is a real setting.
 	<moveOffsetInterp_>0.05</moveOffsetInterp_>
 	<moveOffsetInterpStop_>0.01</moveOffsetInterpStop_>
 	<useHold>0</useHold>
-	<holdDistanceX_>9.9</holdDistanceX_>
+	<holdDistanceX_>10</holdDistanceX_>
 	<holdDistanceZ_>4</holdDistanceZ_>
 	<useHandOffInterp_>0</useHandOffInterp_>
 	<handOffInterpRate_>0.01</handOffInterpRate_>

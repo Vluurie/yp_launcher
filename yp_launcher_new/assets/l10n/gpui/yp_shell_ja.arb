@@ -1,0 +1,223 @@
+{
+  "shellTitleShort": "YP",
+  "shellSandboxBadge": "サンドボックス",
+  "shellSandboxTooltip": "サンドボックスモードです。設定、データ、実行用ファイルは {dir} に保存されます。通常のインストール環境には影響しません。",
+  "@shellSandboxTooltip": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNamsExitedWithCode": "NAMS は終了コード {code} で終了しました",
+  "@shellNamsExitedWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "shellInternalLauncherError": "ランチャーの内部エラー",
+  "shellMissingFilesDetail": "{dir} に次の必須ファイルがありません：\n{files}",
+  "@shellMissingFilesDetail": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "shellExeNotFoundDetail": "次の場所に NieRAutomata.exe が見つかりません：\n{path}\n\nランチャーに保存したゲームのインストール先が正しいか、ドライブ文字が変わっていないか確認してください。",
+  "@shellExeNotFoundDetail": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellTabUnavailableTitle": "このビルドでは利用できません",
+  "shellTabUnavailableBody": "このランチャーのビルドには、この画面が含まれていません。",
+  "shellOverlayUnavailable": "このビルドではこの機能を利用できません。",
+  "shellRuntimeSetupFailed": "同梱のランタイムを準備できませんでした：{reason}",
+  "@shellRuntimeSetupFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSettingsRecovered": "ランチャーの設定ファイルが破損していたため、初期化しました。元のファイルは {path} に保存しました。",
+  "@shellSettingsRecovered": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDataFolderUnavailable": "ランチャーのデータフォルダーを開けませんでした（{reason}）。今回のセッションでは設定を保存できません。",
+  "@shellDataFolderUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagnosticsFailed": "診断情報を収集できませんでした：{reason}",
+  "@shellDiagnosticsFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagDedicatedGpu": "専用 GPU",
+  "shellDiagGameBin": "game.bin",
+  "shellDiagSteam": "Steam",
+  "shellDiagSteamBuild": "Steam {build}",
+  "@shellDiagSteamBuild": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagDisabledPrefixes": "{count, plural, other{disabled_mods.toml で無効にした接頭辞：{count} 件}}",
+  "@shellDiagDisabledPrefixes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagPresets": "プリセット：{count}",
+  "@shellDiagPresets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagShaders": "シェーダー：{count}",
+  "@shellDiagShaders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagLoader": "ローダー",
+  "shellDiagNamsList": "NAMS リスト：{count}",
+  "@shellDiagNamsList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagNamsInject": "nams/inject：{count}",
+  "@shellDiagNamsInject": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagSkRes": "SK_Res：{count}",
+  "@shellDiagSkRes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagWax": "WAX：{count}",
+  "@shellDiagWax": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagHd": "HD",
+  "shellDiagH264": "H264",
+  "shellDiagMovieOverrides": "data/movie の上書き：{count} 件",
+  "@shellDiagMovieOverrides": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagWaxMods": "wax/mods/",
+  "shellDiagSkResPacks": "SK_Res パック",
+  "shellDiagReshadeDir": "reshade/",
+  "shellDiagDirEntry": "{name}/",
+  "@shellDiagDirEntry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagBullet": "• {name}",
+  "@shellDiagBullet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagHeaderLine": "{version}  ·  {time}",
+  "@shellDiagHeaderLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSummaryLabel": "{label}：",
+  "@shellSummaryLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNamsDllMissing": "NAMS DLL が見つかりません",
+  "shellNamsDllMissingDetail": "NAMS 画面で選択した DLL が見つかりません：\n{path}\n\nNAMS 画面で DLL を選び直すか、NAMS.exe に戻してください。",
+  "@shellNamsDllMissingDetail": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNamsDllCopyFailed": "NAMS DLL をゲームフォルダーにコピーできませんでした",
+  "shellNamsDllCopyFailedDetail": "コピー元：{from}\nコピー先：{to}\n\n{error}\n\nゲームが起動している場合は終了してから、もう一度お試しください。",
+  "@shellNamsDllCopyFailedDetail": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shellPlayWithNamsDll": "NAMS DLL（{file}）で起動します",
+  "@shellPlayWithNamsDll": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
+}

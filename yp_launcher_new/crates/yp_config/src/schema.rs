@@ -130,6 +130,8 @@ pub struct TableField {
     pub description: String,
     #[serde(default)]
     pub choices: Vec<Choice>,
+    #[serde(default)]
+    pub length: Option<usize>,
 }
 
 #[derive(Debug, Clone, PartialEq)]

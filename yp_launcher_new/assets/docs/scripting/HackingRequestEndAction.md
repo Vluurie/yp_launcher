@@ -50,13 +50,13 @@ Filling in only one of the two does nothing.
 | 0 | no fade |
 | 1 | the screen fades, to black or to white |
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="HackingRequestEndAction">0x2662e9b7</code>
-	<name eng="termination request">終了リクエスト</name>
-	<id>0xda9a2a7f</id>
+	<name>example_hacking_end</name>
+	<id>0x1000000d</id>
 	<attribute>0x2</attribute>
 	<useSelect>0</useSelect>
 	<endSkip>1</endSkip>

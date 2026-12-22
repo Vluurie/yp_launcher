@@ -3,9 +3,8 @@
 A flight path for an enemy in the shooting sections, with its movement and shooting written
 along the way.
 
-The original name is 敵パスカーブ, "enemy path curve". It belongs to the parts of the game
-that turn into a shoot-em-up: an enemy follows the curve this action describes, and the
-settings decide how it moves and fires while doing so.
+This action is used in shoot-em-up sections: an enemy follows the curve this action describes,
+and the settings decide how it moves and fires while doing so.
 
 It is by far the largest action in the game.
 
@@ -165,7 +164,7 @@ starting in the other direction.
 
 ## Shooting
 
-`shotType_` picks the pattern. The names come from the game's own editor labels:
+`shotType_` picks the firing pattern:
 
 ```
    1  one way          2  three way        3  six way
@@ -248,28 +247,26 @@ So one enemy can carry a fast forward gun and a slow scattering one at the same 
           └──────────── time ──────────►
 ```
 
-The values mean the same as the shooting settings above, and the developers' labels survive in
-the game: 射撃開始 (fire starts), 射撃終了 (fire ends), 射撃時間 (fire duration), 射撃間隔
-(gap between shots), 横ブレ (sideways wobble), 角度ブレ (angle wobble), 強弾割合 (share of
-strong shots).
+The values mean the same as the shooting settings above: fire starts, fire ends, fire duration,
+gap between shots, sideways wobble, angle wobble, and share of strong shots.
 
 A `-1` means the same as everywhere else: not set.
 
 ## debug_
 
-Switches on a path visualiser. **It draws nothing in the retail game**: the drawing code was
-removed.
+Switches on a path visualiser. **It draws nothing at runtime**: the drawing code is not
+present.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="ShootingEnemyCurveAction">0x4d5c2719</code>
-	<name eng="&quot; enemy pass curve enclosure &quot;">"敵パスカーブ 囲み"</name>
-	<id>0x88873d1c</id>
+	<name>example_shooting_curve</name>
+	<id>0x1000001e</id>
 	<attribute>0x0</attribute>
 	<bezier_>
-		<attribute>0xc630ad6f</attribute>
+		<attribute>0x0</attribute>
 		<controls>
 			<size>0</size>
 		</controls>
@@ -279,22 +276,22 @@ removed.
 	</bezier_>
 	<bezierCreatedCenter_>0 0 0</bezierCreatedCenter_>
 	<bezierCreatedFront_>0 0 1</bezierCreatedFront_>
-	<bezierCreatedUp_>0.494995 0.868896 0</bezierCreatedUp_>
+	<bezierCreatedUp_>0 1 0</bezierCreatedUp_>
 	<locationStart_>
-		<position>50 0 -17.087637</position>
-		<rotation>0 4.303186 0</rotation>
+		<position>50 0 -20</position>
+		<rotation>0 0 0</rotation>
 	</locationStart_>
 	<locationLoop_>
-		<position>16 0 -7.087637</position>
-		<rotation>0 4.303186 0</rotation>
+		<position>20 0 -10</position>
+		<rotation>0 0 0</rotation>
 	</locationLoop_>
 	<locationEnd_>
-		<position>50 0 -7.087637</position>
-		<rotation>0 4.303186 0</rotation>
+		<position>50 0 -10</position>
+		<rotation>0 0 0</rotation>
 	</locationEnd_>
-	<offsetStart_>50 0 -17.087637</offsetStart_>
-	<offsetLoop_>16 0 -7.087637</offsetLoop_>
-	<offsetEnd_>50 0 -7.087637</offsetEnd_>
+	<offsetStart_>50 0 -20</offsetStart_>
+	<offsetLoop_>20 0 -10</offsetLoop_>
+	<offsetEnd_>50 0 -10</offsetEnd_>
 	<loopNum_>0</loopNum_>
 	<reverse_>0</reverse_>
 	<startAttack_>0</startAttack_>

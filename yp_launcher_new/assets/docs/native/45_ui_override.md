@@ -39,7 +39,7 @@ To add the other languages, see [How to translate your mod](12_translate.md).
 | `name` | A unique name for the row. The editor writes the mod id, a dot, `ui` and the four hex digits of `part`. |
 | `ui` | The archive the part belongs to, without `ui_`, the language code and `.dat`: `core` for `ui_core.dat`. |
 | `part` | The part's number: the four hex digits in its file name. `core0371.uid` is part `0x371`, which the editor writes as `881`. |
-| `file` | The `.uid` in your mod folder, as a path from the mod folder. It has to stay inside the folder. |
+| `file` | A binary `.uid` or text `.uid.xml` in your mod folder, as a path from the mod folder. It has to stay inside the folder. If `file` ends in `.uid.xml` and a `.uid` sibling exists next to it, NAMS loads the `.uid` file; if `file` ends in `.uid` and is missing, NAMS falls back to `<file>.xml` when present. |
 
 All four are required.
 
@@ -62,9 +62,9 @@ When two rows replace the same part, the first registered row that fits
 is used. While the UI editor edits a part on screen, its version wins
 over every row.
 
-Saving the `.toml` again while you play reloads the row and its `.uid`;
-saving only the `.uid` does not. `ui_overrides = false` in the
-`[content]` table of `nams.toml` turns every override off, see
+Saving the `.toml` again while you play reloads the row and its `.uid`
+or `.uid.xml`; saving only the UI file does not. `ui_overrides = false`
+in the `[content]` table of `nams.toml` turns every override off, see
 [How to configure NAMS](13_nams_toml.md).
 
 ## Why does my part not change?

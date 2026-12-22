@@ -76,10 +76,9 @@ Then check the log for this line:
 [Native] my_first_mod: staged 1 entities
 ```
 
-The log is `logs\nams.log` in the folder of `NAMS.exe`. With the
-launcher on Windows that is
-`data\flutter_assets\assets\bins\logs\nams.log` inside the launcher
-folder - or press **LOGS** in the launcher to open the log viewer. If
+The log is `<install folder>\nams\logs\nams.log` when running with
+`nams.dll`, or `logs\nams.log` next to `NAMS.exe` in standalone mode
+(or press **LOGS** in the launcher to open the log viewer). If
 the number is 0 or the line is missing, the file was not accepted; the
 `[Native]` lines right above say why. More in
 [how to debug](17_debugging.md).

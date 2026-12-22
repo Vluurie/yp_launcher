@@ -227,12 +227,12 @@ YoRHa Protocol Script Editor.
 
 ### NAMS event signals
 
-| Signal               | Fires when                  |
-| -------------------- | --------------------------- |
-| `ON_ITEM_USED`       | The player uses an item.    |
-| `ON_WEAPON_EQUIPPED` | The player equips a weapon. |
-| `ON_ENEMY_DEATH`     | An enemy dies.                                                                            |
-| `ON_PLAYER_DEATH`    | A player character dies.                                                                  |
+| Signal               | Fires when                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| `ON_ITEM_USED`       | The player uses an item.                                                                     |
+| `ON_WEAPON_EQUIPPED` | The player equips a weapon.                                                                  |
+| `ON_ENEMY_DEATH`     | An enemy dies.                                                                               |
+| `ON_PLAYER_DEATH`    | A player character dies.                                                                     |
 | `ON_FEAR_BEAT`       | Sent to the global group on each heartbeat while `Pl0000.setFearLv1`–`setFearLv4` is active. |
 
 ## Native Mod Menu (`Nams.mod_menu`)
@@ -298,17 +298,17 @@ Nams.mod_menu(
 end
 ```
 
-| Method | Description |
-| --- | --- |
-| `Nams.mod_menu(title, subtitle = "") { \|m\| ... }` | Registers or replaces this script's card in the native Mod Menu. |
-| `m.switch(label, initial_or_get = false, info = "") { \|on\| ... }` | On/Off toggle. |
-| `m.slider(label, min, max, step, initial_or_get = min, unit = "", info = "") { \|v\| ... }` | Continuous or stepped slider from `min` to `max`. |
-| `m.stepper(label, steps, initial_or_get = steps[0], unit = "", info = "") { \|v\| ... }` | Cycles through an array of numeric `steps`. |
-| `m.choice(label, options, initial_or_get = 0, info = "") { \|idx\| ... }` | Cycles through an array of string `options` (callback receives 0-based index). |
-| `m.button(label, info = "") { ... }` | Action button that runs the block when confirmed. |
-| `Nams.toggle_mod_menu` | Opens or closes the native Mod Menu. |
-| `Nams.mod_menu_open?` | Returns `true` while the Mod Menu is open. |
-| `Nams.mod_menu_cards` | Returns an `Array` of active Mod Menu card titles. |
+| Method                                                                                      | Description                                                                    |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `Nams.mod_menu(title, subtitle = "") { \|m\| ... }`                                         | Registers or replaces this script's card in the native Mod Menu.               |
+| `m.switch(label, initial_or_get = false, info = "") { \|on\| ... }`                         | On/Off toggle.                                                                 |
+| `m.slider(label, min, max, step, initial_or_get = min, unit = "", info = "") { \|v\| ... }` | Continuous or stepped slider from `min` to `max`.                              |
+| `m.stepper(label, steps, initial_or_get = steps[0], unit = "", info = "") { \|v\| ... }`    | Cycles through an array of numeric `steps`.                                    |
+| `m.choice(label, options, initial_or_get = 0, info = "") { \|idx\| ... }`                   | Cycles through an array of string `options` (callback receives 0-based index). |
+| `m.button(label, info = "") { ... }`                                                        | Action button that runs the block when confirmed.                              |
+| `Nams.toggle_mod_menu`                                                                      | Opens or closes the native Mod Menu.                                           |
+| `Nams.mod_menu_open?`                                                                       | Returns `true` while the Mod Menu is open.                                     |
+| `Nams.mod_menu_cards`                                                                       | Returns an `Array` of active Mod Menu card titles.                             |
 
 ## Damage modifiers
 
@@ -336,17 +336,17 @@ direct access to all `Pl0000`, `BehaviorAppBase`, `Behavior`, and
 `EntityPuid` methods (see
 [Player and flight unit methods](../scripting/_methods_player.md)).
 
-| Method                     | Description                                                        |
-| -------------------------- | ------------------------------------------------------------------ |
-| `player.hp`                | Current HP (`Integer`).                                            |
-| `player.max_hp`            | Maximum HP (`Integer`).                                            |
-| `player.hp = val`          | Sets current HP.                                                   |
-| `player.heal(amount)`      | Adds HP up to `max_hp`.                                            |
-| `player.pos`               | Returns `[x, y, z]` world coordinates.                             |
-| `player.teleport(x, y, z)` | Moves the player to `(x, y, z)`.                                   |
-| `player.level`             | Current player level (`Integer`).                                  |
-| `player.puid`              | Returns the live player's `Puid` (or `nil`).                       |
-| `player.<Pl0000_method>`   | Calls any registered `Pl0000` / `Behavior` method directly.        |
+| Method                     | Description                                                 |
+| -------------------------- | ----------------------------------------------------------- |
+| `player.hp`                | Current HP (`Integer`).                                     |
+| `player.max_hp`            | Maximum HP (`Integer`).                                     |
+| `player.hp = val`          | Sets current HP.                                            |
+| `player.heal(amount)`      | Adds HP up to `max_hp`.                                     |
+| `player.pos`               | Returns `[x, y, z]` world coordinates.                      |
+| `player.teleport(x, y, z)` | Moves the player to `(x, y, z)`.                            |
+| `player.level`             | Current player level (`Integer`).                           |
+| `player.puid`              | Returns the live player's `Puid` (or `nil`).                |
+| `player.<Pl0000_method>`   | Calls any registered `Pl0000` / `Behavior` method directly. |
 
 ### Inventory and currency
 
@@ -360,51 +360,51 @@ direct access to all `Pl0000`, `BehaviorAppBase`, `Behavior`, and
 
 ### World, camera, time scale, enemies and scene objects
 
-| Method                                            | Description                                                                                                              |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `Nams.spawn(obj_name, x, y, z)`                   | Non-blocking asset load and spawn of `obj_name` (e.g. `"em0000"`) at `(x, y, z)`.                                        |
-| `Nams.spawn_at_look(obj_name)`                    | Non-blocking spawn of `obj_name` where the camera is aiming.                                                             |
-| `Nams.slow_motion(scale, frames)`                 | Slows time to `scale` for `frames` frames.                                                                               |
-| `Nams.time_scale(group = "scene")`                | Current own time scale for `"scene"`, `"player"`, `"enemy"`, or `"etc"`.                                                 |
-| `Nams.set_time_scale(scale, group = "scene")`     | Sets own time scale (`1.0` = normal, `0.5` = half, `2.0` = double) for `"scene"`, `"player"`, `"enemy"`, or `"etc"`.     |
-| `Nams.camera_pos`                                 | Current camera eye position `[x, y, z]`.                                                                                 |
-| `Nams.camera_target`                              | Current camera look-at target `[x, y, z]`.                                                                               |
-| `Nams.camera_fov`                                 | Current vertical camera field of view in degrees (`Float`, or `nil`).                                                    |
-| `Nams.set_camera_fov(deg, seconds = 1.0)`         | Overrides vertical FOV in degrees for `seconds` seconds (call inside `on_update` for a persistent slider).               |
-| `Nams.set_camera_distance(dist, seconds = 1.0)`   | Overrides follow camera orbit distance for `seconds` seconds.                                                            |
-| `Nams.set_camera_pos(x, y, z, seconds = 1.0)`     | Overrides camera eye position for `seconds` seconds.                                                                     |
-| `Nams.set_camera_target(x, y, z, seconds = 1.0)`  | Overrides camera look-at point for `seconds` seconds.                                                                    |
-| `Nams.reset_camera`                               | Resets the camera behind the followed character.                                                                         |
-| `Nams.enemy_count`                                | Number of living enemies currently in the scene (`Integer`).                                                             |
-| `Nams.enemies`                                    | Array of living enemies sorted by distance: `{ :name, :hp, :max_hp, :x, :y, :z, :dist }`.                                |
-| `Nams.phase`                                      | Returns the active phase group number (`Integer`).                                                                       |
-| `Nams.subphase_id`                                | Returns the active subphase id (`Integer`).                                                                              |
-| `Nams.load_jump(phase, subphase_id)`              | Jumps to the matching `(phase, subphase_id)`.                                                                            |
-| `Nams.entity(hex_id)`                             | Looks up a placed scene entity by hex scene id and returns an `EntityPuid` (or `nil`).                                   |
-| `Nams.action(hex_id)`                             | Looks up a quest/event action by hex id and returns an `Action` (or `nil`).                                              |
-| `Nams.player_entity`                              | Returns the live player's `EntityPuid` (or `nil`), supporting all `Pl0000` / `Behavior` methods directly.                |
-| `Nams.scene_entity(alias)`                        | Resolves a named scene entity alias (`"player"`, `"buddy"`, `"partner"`, `"buddy_9S"`, etc.) to an `EntityPuid` or `nil`.|
-| `Nams.state_object(name)`                         | Resolves a singleton state object (`"@MISC"`, `"@SCENE"`, `"@SceneState"`, `"@FastTravel"`, `"@Quest"`, `"@SAVE"`, `"@INPUT"`, `"@TalkMan"`, `"@EnemySet"`, `"@Continue"`, `"@pf30"`) to a `Puid` or `nil`. |
-| `Nams.global`                                     | Returns the global group `Puid`.                                                                                         |
-| `target.send_command(cmd, *args)`                 | Invokes any registered `Class.method` command, short method name, or state label (`"ENABLE"`, `"DISABLE"`, `"RESET"`) on an `EntityPuid`, `Action`, `Puid`, or `Nams.player`. Returns `Integer` on success or `nil` on failure. |
-| `Nams.call_command(target, cmd, *args)`           | Module-level equivalent of `target.send_command(cmd, *args)`.                                                            |
+| Method                                           | Description                                                                                                                                                                                                                     |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Nams.spawn(obj_name, x, y, z)`                  | Non-blocking asset load and spawn of `obj_name` (e.g. `"em0000"`) at `(x, y, z)`.                                                                                                                                               |
+| `Nams.spawn_at_look(obj_name)`                   | Non-blocking spawn of `obj_name` where the camera is aiming.                                                                                                                                                                    |
+| `Nams.slow_motion(scale, frames)`                | Slows time to `scale` for `frames` frames.                                                                                                                                                                                      |
+| `Nams.time_scale(group = "scene")`               | Current own time scale for `"scene"`, `"player"`, `"enemy"`, or `"etc"`.                                                                                                                                                        |
+| `Nams.set_time_scale(scale, group = "scene")`    | Sets own time scale (`1.0` = normal, `0.5` = half, `2.0` = double) for `"scene"`, `"player"`, `"enemy"`, or `"etc"`.                                                                                                            |
+| `Nams.camera_pos`                                | Current camera eye position `[x, y, z]`.                                                                                                                                                                                        |
+| `Nams.camera_target`                             | Current camera look-at target `[x, y, z]`.                                                                                                                                                                                      |
+| `Nams.camera_fov`                                | Current vertical camera field of view in degrees (`Float`, or `nil`).                                                                                                                                                           |
+| `Nams.set_camera_fov(deg, seconds = 1.0)`        | Overrides vertical FOV in degrees for `seconds` seconds (call inside `on_update` for a persistent slider).                                                                                                                      |
+| `Nams.set_camera_distance(dist, seconds = 1.0)`  | Overrides follow camera orbit distance for `seconds` seconds.                                                                                                                                                                   |
+| `Nams.set_camera_pos(x, y, z, seconds = 1.0)`    | Overrides camera eye position for `seconds` seconds.                                                                                                                                                                            |
+| `Nams.set_camera_target(x, y, z, seconds = 1.0)` | Overrides camera look-at point for `seconds` seconds.                                                                                                                                                                           |
+| `Nams.reset_camera`                              | Resets the camera behind the followed character.                                                                                                                                                                                |
+| `Nams.enemy_count`                               | Number of living enemies currently in the scene (`Integer`).                                                                                                                                                                    |
+| `Nams.enemies`                                   | Array of living enemies sorted by distance: `{ :name, :hp, :max_hp, :x, :y, :z, :dist }`.                                                                                                                                       |
+| `Nams.phase`                                     | Returns the active phase group number (`Integer`).                                                                                                                                                                              |
+| `Nams.subphase_id`                               | Returns the active subphase id (`Integer`).                                                                                                                                                                                     |
+| `Nams.load_jump(phase, subphase_id)`             | Jumps to the matching `(phase, subphase_id)`.                                                                                                                                                                                   |
+| `Nams.entity(hex_id)`                            | Looks up a placed scene entity by hex scene id and returns an `EntityPuid` (or `nil`).                                                                                                                                          |
+| `Nams.action(hex_id)`                            | Looks up a quest/event action by hex id and returns an `Action` (or `nil`).                                                                                                                                                     |
+| `Nams.player_entity`                             | Returns the live player's `EntityPuid` (or `nil`), supporting all `Pl0000` / `Behavior` methods directly.                                                                                                                       |
+| `Nams.scene_entity(alias)`                       | Resolves a named scene entity alias (`"player"`, `"buddy"`, `"partner"`, `"buddy_9S"`, etc.) to an `EntityPuid` or `nil`.                                                                                                       |
+| `Nams.state_object(name)`                        | Resolves a singleton state object (`"@MISC"`, `"@SCENE"`, `"@SceneState"`, `"@FastTravel"`, `"@Quest"`, `"@SAVE"`, `"@INPUT"`, `"@TalkMan"`, `"@EnemySet"`, `"@Continue"`, `"@pf30"`, `"@ScenePos"`) to a `Puid` or `nil`.        |
+| `Nams.global`                                    | Returns the global group `Puid`.                                                                                                                                                                                                |
+| `target.send_command(cmd, *args)`                | Invokes any registered `Class.method` command, short method name, or state label (`"ENABLE"`, `"DISABLE"`, `"RESET"`) on an `EntityPuid`, `Action`, `Puid`, or `Nams.player`. Returns `Integer` on success or `nil` on failure. |
+| `Nams.call_command(target, cmd, *args)`          | Module-level equivalent of `target.send_command(cmd, *args)`.                                                                                                                                                                   |
 
-All **869** registered methods across **118** classes are documented with signatures, argument formats, and verified behavior in [Object and command methods](../scripting/_methods.md).
+All **875** registered methods (869 built-in + 6 NAMS custom) across **118** classes are documented with signatures, argument formats, and verified behavior in [Object and command methods](../scripting/_methods.md).
 
 ### HUD, logging, audio and input
 
-| Method                                        | Description                                                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `Nams.log(msg)`                               | Writes `msg` to `logs\nams.log`.                                                                        |
-| `Nams.show_log(text, frames = 240, icon = 0)` | Shows a HUD log notification for `frames` frames with optional `icon` id.                               |
-| `Nams.play_se(name)`                          | Plays sound effect `name`.                                                                              |
-| `Nams.key_down?(vk)`                          | Returns `true` while Windows virtual-key code `vk` is held down.                                        |
-| `Nams.button_down?(name)`                     | Returns `true` while gameplay button `name` is held (keyboard, mouse, or controller).                   |
-| `Nams.press_button(name)`                     | Triggers a 1-frame gameplay button press (works for both keyboard/mouse and controller play).           |
-| `Nams.hold_button(name, on = true)`           | Continuously holds (`true`) or releases (`false`) gameplay button `name` until released or reloaded.    |
-| `Nams.block_button(name, on = true)`          | Blocks (`true`) or unblocks (`false`) gameplay button `name` until unblocked or reloaded.               |
-| `Nams.clear_buttons`                          | Clears all active script button holds and blocks.                                                       |
-| `Nams.loaded_scripts`                         | Returns an `Array` of active `<mod_id>/<name>` script identifiers.                                      |
+| Method                                        | Description                                                                                          |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Nams.log(msg)`                               | Writes `msg` to `logs\nams.log`.                                                                     |
+| `Nams.show_log(text, frames = 240, icon = 0)` | Shows a HUD log notification for `frames` frames with optional `icon` id.                            |
+| `Nams.play_se(name)`                          | Plays sound effect `name`.                                                                           |
+| `Nams.key_down?(vk)`                          | Returns `true` while Windows virtual-key code `vk` is held down.                                     |
+| `Nams.button_down?(name)`                     | Returns `true` while gameplay button `name` is held (keyboard, mouse, or controller).                |
+| `Nams.press_button(name)`                     | Triggers a 1-frame gameplay button press (works for both keyboard/mouse and controller play).        |
+| `Nams.hold_button(name, on = true)`           | Continuously holds (`true`) or releases (`false`) gameplay button `name` until released or reloaded. |
+| `Nams.block_button(name, on = true)`          | Blocks (`true`) or unblocks (`false`) gameplay button `name` until unblocked or reloaded.            |
+| `Nams.clear_buttons`                          | Clears all active script button holds and blocks.                                                    |
+| `Nams.loaded_scripts`                         | Returns an `Array` of active `<mod_id>/<name>` script identifiers.                                   |
 
 Supported gameplay button names (case-insensitive): `"light"` (`"light_attack"`),
 `"heavy"` (`"heavy_attack"`), `"jump"`, `"interact"` (`"use"`), `"pod"` (`"pod_program"`),
@@ -424,8 +424,9 @@ reset automatically when scripts reload or unload.
 
 ## Troubleshooting and log lines
 
-All loader and script messages go to `logs\nams.log` next to `NAMS.exe`
-(see [How to debug when something goes wrong](17_debugging.md)).
+All loader and script messages go to `<install folder>\nams\logs\nams.log`
+(with `nams.dll`) or `logs\nams.log` next to `NAMS.exe` (see
+[How to debug when something goes wrong](17_debugging.md)).
 
 - **Check that the script loaded:** Inspect `logs\nams.log` for the hot
   register line after saving:
@@ -448,7 +449,6 @@ All loader and script messages go to `logs\nams.log` next to `NAMS.exe`
     `ruby_patches = false` under `[content]` disable mod scripts
     (changing either requires a restart; see
     [nams.toml](13_nams_toml.md)).
-  - Confirm you are not in a multiplayer round.
   - Ensure the TOML filename does not start with an entity bundle prefix
     like `item_` or `quest_`.
   - Guard `Nams.player` against `nil` (`p = Nams.player; next unless p`)

@@ -51,5 +51,6 @@
   "uiSelectAll": "全选",
   "uiKeyCtrl": "Ctrl",
   "uiKeyCmd": "Cmd",
-  "uiShortcut": "{modifier}+{key}"
+  "uiShortcut": "{modifier}+{key}",
+  "uiAppearanceNewDesign": "外观 — 全新主题设计已上线"
 }

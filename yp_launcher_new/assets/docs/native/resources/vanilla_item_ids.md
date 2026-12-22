@@ -1,7 +1,8 @@
 # Vanilla item ids
 
 These are item ids that already belong to the base game. Don't reuse
-them for your own items - pick an id ≥ 8000 instead.
+them for your own items - pick an id in the range 8042-1020009 instead
+(999990 is reserved for NAMS's Default Outfit item).
 
 The names come from the in-overlay editor's name table.
 

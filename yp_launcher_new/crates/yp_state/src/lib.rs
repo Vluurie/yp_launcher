@@ -23,6 +23,7 @@ pub mod registry;
 pub mod session;
 pub mod tabs;
 pub mod thirdparty;
+pub mod upscalers;
 
 use gpui::AppContext as _;
 use gpui::{App, Entity, Global, Task};
@@ -61,6 +62,7 @@ pub use session::{
 };
 pub use tabs::{OverlayId, SidebarSection, TabId};
 pub use thirdparty::{ThirdPartyError, ThirdPartyEvent, ThirdPartyNotice, ThirdPartyStore};
+pub use upscalers::{UpscalerActivity, UpscalerDownloader, UpscalerEvent, UpscalerState, UpscalerStore};
 
 pub mod prelude {
     pub use crate::actions::*;
@@ -84,6 +86,7 @@ pub struct Stores {
     pub mod_names: Entity<ModNamesStore>,
     pub logs: Entity<LogStore>,
     pub thirdparty: Entity<ThirdPartyStore>,
+    pub upscalers: Entity<UpscalerStore>,
     pub inspector: Entity<InspectorService>,
 }
 
@@ -162,7 +165,8 @@ pub fn init_with(env: AppEnv, cx: &mut App) {
         load_order: cx.new(ModLoadOrderStore::new),
         mod_names: cx.new(ModNamesStore::new),
         logs: cx.new(|cx| LogStore::new(&env, cx)),
-        thirdparty: cx.new(|cx| ThirdPartyStore::new(env, cx)),
+        thirdparty: cx.new(|cx| ThirdPartyStore::new(env.clone(), cx)),
+        upscalers: cx.new(|cx| UpscalerStore::new(env, cx)),
         inspector: cx.new(InspectorService::new),
     };
     wiring::wire(&stores, cx);
@@ -172,12 +176,14 @@ pub fn init_with(env: AppEnv, cx: &mut App) {
 pub fn startup(cx: &mut App) -> Task<yp_core::Result<RuntimeStatus>> {
     let env = cx.env().clone();
     let session = cx.stores().session.clone();
+    let upscalers = cx.stores().upscalers.clone();
     let setup = cx.background_spawn(async move { env.ensure_runtime() });
     cx.spawn(async move |cx| {
         let status = setup.await;
         if let Err(err) = &status {
             log::error!("could not prepare the bundled runtime: {err}");
         }
+        upscalers.update(cx, |store, cx| store.refresh(cx));
         session.update(cx, |session, cx| session.restore(cx));
         status
     })

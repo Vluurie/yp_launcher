@@ -136,17 +136,17 @@ A parameter for the function being called, and it only means anything for a Func
 
 ```
    label   SceneStateSystem.has
-   args    q120/DONE
+   args    q990/DONE
                                   asks whether that scene state is set
 ```
 
 That pairing, `SceneStateSystem.has` with a scene state name, is the usual way a quest asks
 how far the story has got.
 
-## Real ones from the game
+## Examples
 
-One of each kind, taken from the shipped quests. These are single entries out of a condition
-list; the action around them is on its own page.
+One of each kind. These are single entries out of a condition list; the action around them is
+on its own page.
 
 **Hap State** - waiting for another action to finish. No `type` field, because this is the
 default kind:
@@ -155,7 +155,7 @@ default kind:
 <value>
 	<puid>
 		<code str="hap::Action">0xa6aaf7a4</code>
-		<id>0xa12f9e40</id>
+		<id>0x10000010</id>
 	</puid>
 	<condition>
 		<state>
@@ -177,7 +177,7 @@ default kind:
 	</puid>
 	<condition>
 		<state>
-			<label>ACCESS_BAN_BA2016</label>
+			<label>EXAMPLE_SIGNAL</label>
 		</state>
 		<pred>0</pred>
 	</condition>
@@ -200,7 +200,7 @@ scene state being asked about:
 		</state>
 		<pred>0</pred>
 	</condition>
-	<args>Beforename_ane</args>
+	<args>q990/STEP_1</args>
 </value>
 ```
 
@@ -211,7 +211,7 @@ scene state being asked about:
 	<type>4</type>
 	<puid>
 		<code str="app::EntityLayout">0xd8efbb45</code>
-		<id>0xa5fb9a39</id>
+		<id>0x10000020</id>
 	</puid>
 	<condition>
 		<state>
@@ -222,7 +222,7 @@ scene state being asked about:
 </value>
 ```
 
-**Post Signal** has no example. No quest in the game uses it.
+**Post Signal** is reserved and unused.
 
 ### A number comparison
 
@@ -235,7 +235,7 @@ is at 70% health or less. The written number comes first, so `value >= result` r
 	<type>2</type>
 	<puid>
 		<code str="app::EntityLayout">0xd8efbb45</code>
-		<id>0x9d5dd39c</id>
+		<id>0x10000021</id>
 	</puid>
 	<condition>
 		<state>
@@ -256,7 +256,7 @@ however many enemies are left:
 <value>
 	<puid>
 		<code str="hap::Action">0xa6aaf7a4</code>
-		<id>0x58639932</id>
+		<id>0x10000011</id>
 	</puid>
 	<condition>
 		<state>
@@ -274,7 +274,7 @@ however many enemies are left:
 <value>
 	<puid>
 		<code str="hap::Action">0xa6aaf7a4</code>
-		<id>0x1730ac2d</id>
+		<id>0x10000012</id>
 	</puid>
 	<condition>
 		<state>

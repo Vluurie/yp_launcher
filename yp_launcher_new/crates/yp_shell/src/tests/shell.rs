@@ -580,3 +580,85 @@ fn sandbox_never_opens_links(cx: &mut TestAppContext) {
     });
     assert_eq!(cx.opened_url(), None);
 }
+
+#[gpui::test]
+fn appearance_hint_blinks_on_first_start_and_caches_once_opened(cx: &mut TestAppContext) {
+    let harness = Harness::new();
+    harness.start(cx);
+    let opened = open_main(cx);
+    let cx = opened.cx;
+
+    assert!(cx.debug_bounds("appearance-hint-dot").is_some());
+    assert!(!cx.update(|_, cx| cx.prefs().get(&yp_state::prefs::APPEARANCE_HINT_SEEN)));
+
+    let toggle = cx.debug_bounds("shell-theme-toggle").expect("appearance toggle");
+    cx.simulate_click(toggle.center(), gpui::Modifiers::none());
+    cx.run_until_parked();
+    let flushed = cx.update(|_, cx| cx.prefs().flush());
+    cx.run_until_parked();
+    cx.foreground_executor().block_test(flushed).unwrap();
+
+    assert!(harness.env.settings.get(&yp_state::prefs::APPEARANCE_HINT_SEEN));
+    cx.simulate_keystrokes("escape");
+    cx.run_until_parked();
+    assert!(cx.debug_bounds("appearance-hint-dot").is_none());
+}
+
+#[gpui::test]
+fn dark_theme_uses_themed_stop_modal_and_places_toast_history_in_sidebar(cx: &mut TestAppContext) {
+    use std::sync::atomic::Ordering;
+    use gpui::Modifiers;
+
+    let harness = Harness::new();
+    let stores = harness.start(cx);
+    let opened = open_main(cx);
+    let cx = opened.cx;
+
+    // Push a toast so history becomes non-empty, and verify it lives in the sidebar footer
+    // rather than overlapping the top-right link bar icons.
+    let notice = Notice::new(
+        "history-check",
+        Msg::NotifyShortcutCreated,
+        NoticeKind::Shortcut,
+        NoticeSeverity::Success,
+    );
+    stores
+        .notifications
+        .update(cx, |store, cx| store.push(notice, cx));
+    cx.run_until_parked();
+
+    let history = cx
+        .debug_bounds("sidebar-history")
+        .expect("toast history button in sidebar footer");
+    let language = cx
+        .debug_bounds("shell-language")
+        .expect("language button in top-right link bar");
+    assert!(!history.intersects(&language));
+
+    // Stopping a running game in Dark theme opens the themed Modal (not the NieR SystemDialog).
+    harness.platform.running.store(true, Ordering::SeqCst);
+    stores
+        .session
+        .update(cx, |session, cx| session.sync_game_running(cx));
+    cx.run_until_parked();
+
+    cx.update(|w, cx| w.dispatch_action(Box::new(yp_state::Stop), cx));
+    cx.run_until_parked();
+    assert!(has_modal(&opened.root, cx));
+    assert!(cx.debug_bounds("stop-game-modal").is_some());
+    assert!(cx.debug_bounds("system-dialog-yes").is_none());
+
+    let no = cx.debug_bounds("stop-game-no").expect("cancel button").center();
+    cx.simulate_click(no, Modifiers::none());
+    cx.run_until_parked();
+    assert!(!has_modal(&opened.root, cx));
+    assert_eq!(harness.platform.terminations.load(Ordering::SeqCst), 0);
+
+    cx.update(|w, cx| w.dispatch_action(Box::new(yp_state::Stop), cx));
+    cx.run_until_parked();
+    let yes = cx.debug_bounds("stop-game-yes").expect("confirm button").center();
+    cx.simulate_click(yes, Modifiers::none());
+    cx.run_until_parked();
+    assert!(!has_modal(&opened.root, cx));
+    assert_eq!(harness.platform.terminations.load(Ordering::SeqCst), 1);
+}

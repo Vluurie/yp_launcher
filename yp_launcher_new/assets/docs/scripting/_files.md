@@ -31,9 +31,9 @@ A group marked as a loading point (`0x40` on the [groups page](_groups.md)) keep
 in a pak of its own, named after that group's id, and holding nothing but lists:
 
 ```
-   q020_hap.pak                 0.xml, the group tree, and nothing else
-   q020_92a5bc1b_grp.pak        the lists of group 0x92a5bc1b
-   q020_7164bb19_grp.pak        the lists of group 0x7164bb19
+   q899_hap.pak                 0.xml, the group tree, and nothing else
+   q899_10000100_grp.pak        the lists of group 0x10000100
+   q899_10000200_grp.pak        the lists of group 0x10000200
 ```
 
 That is how the game gets to load a part of a quest only when it is needed. A quest without
@@ -49,9 +49,9 @@ follow:
 <root>
 	<count>1</count>
 	<group>
-		<id>0xf58ede6f</id>
-		<name eng="Pause while hacking (7)">ハッキング中停止(7)</name>
-		<parent>0x4f590fa5</parent>
+		<id>0x10000100</id>
+		<name>pause_during_hacking</name>
+		<parent>0x893ea97f</parent>
 		<tokens>
 			<size>1</size>
 			<value>
@@ -83,17 +83,17 @@ One document per list. The list's own values sit at the top, then its actions:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-	<name eng="script (8)">スクリプト(8)</name>
-	<id>0x570f8101</id>
-	<group>0xf58ede6f</group>
+	<name>example_script_list</name>
+	<id>0x10000200</id>
+	<group>0x10000100</group>
 	<priority>7</priority>
 	<size>2</size>
 	<action>
 		<code str="ScriptAction">0xbeaf915f</code>
-		...
+		<!-- action fields -->
 	</action>
 	<action>
-		...
+		<!-- next action -->
 	</action>
 </root>
 ```
@@ -108,42 +108,33 @@ A [ScriptAction](ScriptAction.md) names its script by id:
 
 ```xml
 <script>
-	<id>0xfffadf03</id>
+	<id>0x10000501</id>
 </script>
 ```
 
-That id is the file name. The script is `q005_fffadf03_scp.bin` next to the pak, the compiled
+That id is the file name. The script is `q899_10000501_scp.bin` next to the pak, the compiled
 form of the Ruby from the [Scripts](04_scripts.md) page.
 
 ```
-   q005.dat
-    ├─ q005_hap.pak
-    │   └─ 1.xml    <script><id>0xfffadf03</id></script>
+   q899.dat
+    ├─ q899_hap.pak
+    │   └─ 1.xml    <script><id>0x10000501</id></script>
     │                              │
-    └─ q005_fffadf03_scp.bin   ◄───┘
+    └─ q899_10000501_scp.bin   ◄───┘
 ```
 
-## The readable attributes are not in the game's files
+## Helper attributes in converted XML
 
-Two attributes turn up all over these documents:
+Converted XML documents often include readable attributes beside numeric hashes:
 
 ```xml
 <code str="ScriptAction">0xbeaf915f</code>
-<name eng="script (8)">スクリプト(8)</name>
+<name>q899/CLR</name>
 ```
 
-Neither is in the archive. The game stores the number, and the name; the tool that converts a
-document to readable XML adds `str` and `eng` beside them so you can read what a number stands
-for.
-
-Changing one of those attributes changes nothing. The value next to it is what counts.
-
-Names are yours to write, in any language, and the game keeps whatever it finds. Where the
-original content had nothing to translate it writes the name plainly:
-
-```xml
-<name>q020/CLR</name>
-```
+`str` is not stored inside the binary archive. Only the hex value in the element body is read;
+converter tools attach `str` so a hash is readable as text. Changing `str` has no effect on its
+own. Names are stored as plain text strings in `<name>` and can use any label you choose.
 
 ## Where the numbers come from
 
@@ -161,7 +152,7 @@ the same number.
 
 Two details the game adds:
 
-**Group ids** are that CRC with the top bits trimmed, `crc & 0x0fffffff`.
+**Group ids** are that CRC with bit 28 cleared, `crc & 0xefffffff`.
 
 **Some names are hashed case-insensitively**, folded to lower case first, and the result cut
 to 31 bits with `& 0x7fffffff`. Names of 128 characters or more hash to 0 there.

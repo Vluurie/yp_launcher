@@ -1,0 +1,223 @@
+{
+  "shellTitleShort": "YP",
+  "shellSandboxBadge": "PIASKOWNICA",
+  "shellSandboxTooltip": "Tryb piaskownicy. Ustawienia, dane i pliki środowiska uruchomieniowego są przechowywane w folderze {dir}. Twoja główna instalacja pozostaje bez zmian.",
+  "@shellSandboxTooltip": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNamsExitedWithCode": "NAMS zakończył działanie z kodem {code}",
+  "@shellNamsExitedWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "shellInternalLauncherError": "Wewnętrzny błąd programu uruchamiającego",
+  "shellMissingFilesDetail": "W folderze {dir} brakuje wymaganych plików:\n{files}",
+  "@shellMissingFilesDetail": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "shellExeNotFoundDetail": "Nie znaleziono pliku NieRAutomata.exe w lokalizacji:\n{path}\n\nSprawdź, czy zapisana ścieżka do gry jest poprawna i czy litera dysku się nie zmieniła.",
+  "@shellExeNotFoundDetail": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellTabUnavailableTitle": "Ekran niedostępny w tej wersji",
+  "shellTabUnavailableBody": "Ta kompilacja programu uruchamiającego nie zawiera tego ekranu.",
+  "shellOverlayUnavailable": "Ta funkcja jest niedostępna w tej wersji.",
+  "shellRuntimeSetupFailed": "Nie udało się przygotować dołączonego środowiska uruchomieniowego: {reason}",
+  "@shellRuntimeSetupFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSettingsRecovered": "Plik ustawień programu uruchamiającego był uszkodzony. Przywrócono ustawienia domyślne, a stary plik zachowano jako {path}.",
+  "@shellSettingsRecovered": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDataFolderUnavailable": "Nie udało się otworzyć folderu danych programu uruchamiającego ({reason}). Ustawienia z tej sesji nie zostaną zapisane.",
+  "@shellDataFolderUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagnosticsFailed": "Nie udało się zebrać danych diagnostycznych: {reason}",
+  "@shellDiagnosticsFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagDedicatedGpu": "Dedykowana karta graficzna",
+  "shellDiagGameBin": "game.bin",
+  "shellDiagSteam": "Steam",
+  "shellDiagSteamBuild": "Steam {build}",
+  "@shellDiagSteamBuild": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagDisabledPrefixes": "{count, plural, one{{count} wyłączony prefiks} few{{count} wyłączone prefiksy} many{{count} wyłączonych prefiksów} other{{count} wyłączonego prefiksu}} w disabled_mods.toml",
+  "@shellDiagDisabledPrefixes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagPresets": "profile ustawień: {count}",
+  "@shellDiagPresets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagShaders": "shadery: {count}",
+  "@shellDiagShaders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagLoader": "program ładujący",
+  "shellDiagNamsList": "lista NAMS: {count}",
+  "@shellDiagNamsList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagNamsInject": "nams/inject: {count}",
+  "@shellDiagNamsInject": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagSkRes": "SK_Res: {count}",
+  "@shellDiagSkRes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagWax": "WAX: {count}",
+  "@shellDiagWax": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagHd": "HD",
+  "shellDiagH264": "H264",
+  "shellDiagMovieOverrides": "nadpisane pliki w data/movie: {count}",
+  "@shellDiagMovieOverrides": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDiagWaxMods": "wax/mods/",
+  "shellDiagSkResPacks": "Pakiety SK_Res",
+  "shellDiagReshadeDir": "reshade/",
+  "shellDiagDirEntry": "{name}/",
+  "@shellDiagDirEntry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagBullet": "• {name}",
+  "@shellDiagBullet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDiagHeaderLine": "{version}  ·  {time}",
+  "@shellDiagHeaderLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSummaryLabel": "{label}:",
+  "@shellSummaryLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNamsDllMissing": "Nie znaleziono biblioteki DLL NAMS",
+  "shellNamsDllMissingDetail": "Nie znaleziono biblioteki DLL wybranej na karcie NAMS:\n{path}\n\nWybierz ją ponownie na karcie NAMS lub wróć tam do NAMS.exe.",
+  "@shellNamsDllMissingDetail": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellNamsDllCopyFailed": "Nie udało się skopiować biblioteki DLL NAMS do folderu gry",
+  "shellNamsDllCopyFailedDetail": "Nie udało się skopiować pliku:\n{from}\ndo:\n{to}\n\n{error}\n\nJeśli gra nadal działa, zamknij ją i spróbuj ponownie.",
+  "@shellNamsDllCopyFailedDetail": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shellPlayWithNamsDll": "Uruchamia grę z biblioteką DLL NAMS ({file})",
+  "@shellPlayWithNamsDll": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
+}

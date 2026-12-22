@@ -40,60 +40,28 @@ walks in and off when they leave.
 Described under [areas](_areas.md). The four states of the underlying
 [AreaAction](AreaAction.md) still apply, so other actions can watch this one as well.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="AreaCommand">0x58534a9e</code>
-	<name eng="Area command - turn on the drawing of large trees">エリアコマンド-大木の描画をONにする</name>
-	<id>0x5c3d72c4</id>
+	<name>example_area_command</name>
+	<id>0x10000002</id>
 	<attribute>0x0</attribute>
 	<area>
-		<size>5</size>
+		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>1046.209961 -19.403515 -406.160645</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>2.265525 10.059905 0.5</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>1075.756348 -6.392559 -424.72995</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>2.265524 9.192224 0.5</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>1079.315674 -25.5951 -423.539734</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>0.747884 7.036579 1.672865</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>1079.315674 -4.217354 -423.539734</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>0.747884 29.043217 1.672865</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>1044.756714 -4.258922 -402.696777</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>0.747884 31.386681 2.158055</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>12 8 12</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>
 	</area>
 	<puid>
 		<code str="app::EntityLayout">0xd8efbb45</code>
-		<id>0xdcbcdaf7</id>
+		<id>0x10000010</id>
 	</puid>
 	<hit>
 		<command>

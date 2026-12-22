@@ -36,7 +36,7 @@ misc = Nams.state_object("@MISC")
 misc.addItem(100, 1) if misc
 
 ft = Nams.state_object("@FastTravel")
-ft.unlock("c_camp") if ft
+ft.enableTransporter("c_camp", true) if ft
 
 # Placed layout entities, actions, and the global group
 door = Nams.entity("0x12345678")

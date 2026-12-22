@@ -1,0 +1,2873 @@
+{
+  "@@locale": "ja",
+  "toastHistoryTitle": "最近のメッセージ",
+  "toastHistoryCopy": "メッセージをコピー",
+  "appTitle": "YoRHa Protocol ランチャー",
+  "tooltipLauncherSource": "ランチャーのソースコード",
+  "tooltipGuide": "ガイド",
+  "tooltipDiscord": "Discord",
+  "themeToggleToNierNew": "新しい NieR テーマに切り替える",
+  "motionClip": "アニメーション",
+  "motionPlay": "アニメーションを再生",
+  "motionPause": "アニメーションを一時停止",
+  "clothPlay": "布のシミュレーションを再生",
+  "clothPause": "布のシミュレーションを一時停止",
+  "menuModelControls": "モデル操作",
+  "menuReduceMotion": "画面の動きを抑える",
+  "menuAppearance": "外観",
+  "menuInstalledMods": "インストール済みの MOD",
+  "menuInstallMod": "MOD をインストール",
+  "menuInstallHelp": "インストールガイド",
+  "menuInstallArchive": "MOD アーカイブから…",
+  "menuInstallFolder": "MOD フォルダーから…",
+  "menuOpenModsDirectory": "インストール済み MOD のフォルダーを開く",
+  "menuDropHint": "ここに MOD のアーカイブかフォルダーをドロップするか、「MOD をインストール」を選んでください。",
+  "menuModActions": "MOD の操作",
+  "menuSupport": "サポート",
+  "menuGameInstallation": "ゲームのインストール",
+  "menuGameStatus": "ゲームの状態",
+  "menuFilteredModCount": "全 {total} 件中 {shown} 件",
+  "@menuFilteredModCount": {
+    "placeholders": {
+      "shown": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "statusReShadeDetected": "ReShade を検出",
+  "statusReShadeAbsent": "ReShade なし",
+  "menuGameSettings": "ゲーム設定",
+  "menuGraphics": "グラフィックス",
+  "menuBrowseSections": "セクション一覧",
+  "menuResources": "リソース",
+  "menuTextSize": "文字サイズ",
+  "menuIconActions": "アイコンの操作",
+  "menuModelArchive": "モデルアーカイブ",
+  "menuModels": "モデル",
+  "menuChooseModel": "表示するモデルを選んでください。",
+  "menuSelect": "選択",
+  "menuRotate": "回転",
+  "menuEquipment": "装備変更",
+  "menuEnabled": "有効",
+  "menuChangeInstallation": "ゲームのインストール先を変更",
+  "menuLibrary": "ライブラリ",
+  "lodSearchSettings": "グラフィックス設定を検索…",
+  "lodCategories": "すべてのカテゴリー",
+  "lodNoSettings": "検索条件に一致する設定はありません。",
+  "lodSettingsCount": "{count, plural, =1{設定 1 件} other{設定 {count} 件}}",
+  "@lodSettingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "themeToggleToNier": "NieR テーマに切り替える",
+  "themeToggleToDark": "ダークテーマに切り替える",
+  "tooltipLanguage": "言語",
+  "languageSupportNotice": "翻訳にはコミュニティによる翻訳や自動翻訳が含まれ、不正確な場合があります。開発チームの対応言語は英語です。お問い合わせは英語でお願いします。",
+  "tooltipCopyCommand": "NAMS の起動コマンドをクリップボードにコピーします。ターミナルに貼り付けると、手動でゲームを起動できます。",
+  "notificationCommandCopied": "起動コマンドをコピーしました。ターミナルに貼り付けると、手動でゲームを起動できます。",
+  "notificationCommandNotReady": "ランチャーの実行ファイルの準備ができていないため、起動コマンドを作成できませんでした。",
+  "notificationSteamOptionCopied": "Steam の起動オプションをコピーしました。Steam の NieR:Automata の起動オプションに貼り付けてください。",
+  "textureAutoRecommended": "自動（推奨）",
+  "detectionDlcPresent": "DLC：検出済み",
+  "detectionDlcNotDetected": "DLC：未検出",
+  "detectionDlcPresentTooltip": "DLC の data100.cpk が見つかりました。DLC 専用の衣装ファイル（pl000d、pl010d、pl020d）を含む MOD は、そのままのファイル名でインストールされます。",
+  "detectionDlcNotDetectedTooltip": "DLC が見つかりませんでした。DLC 専用の衣装ファイル（pl000d、pl010d、pl020d）を含む MOD は、ゲーム内に表示されるように通常版のファイル名（pl0000、pl0100、pl0200）でインストールされます。",
+  "detectionExeWolfLimitBreak": "EXE：Wolf Limit Break",
+  "detectionExeOriginal": "EXE：オリジナル版",
+  "detectionExeMissing": "EXE：ファイルなし",
+  "detectionExeUnrecognised": "EXE：不明なビルド",
+  "detectionExeUnrecognisedTooltip": "NieRAutomata.exe は見つかりましたが、ハッシュ値が既知のビルドと一致しません。初めて確認されたビルドですが、NAMS は通常どおり起動します。",
+  "detectionExeWolfLimitBreakTooltip": "Wolf Limit Break 版の NieRAutomata.exe を検出しました。NAMS はこのパッチを必要とせず、動作確認も行っていません。起動できても、パフォーマンスの低下、メモリ関連のクラッシュ、MOD の互換性の問題が発生する場合があります。サポートを受けるには、Steam でゲームファイルの整合性を確認し、元の実行ファイルを復元してください。",
+  "detectionExeLegacyWin7": "EXE：Windows 7 版",
+  "detectionExeLegacyWin7Tooltip": "これは旧 Windows 7/8 版の NieRAutomata.exe です。NAMS は Steam の Windows 10/11 版を必要とするため、このバージョンでは起動できません。Proton/Linux では Steam が Windows 7 版をダウンロードすることがあります。\n\n修正手順：\n1. NieRAutomata のゲームフォルダーにある .exe ファイルをすべて削除します。\n2. Steam でゲームを右クリックし、「プロパティ」→「互換性」で「Proton Experimental」を選びます。\n3. Steam でゲームを右クリックし、「プロパティ」→「インストール済みファイル」→「ゲームファイルの整合性を確認」を選びます。\n4. 正しい実行ファイルが保持されるよう、Steam から一度ゲームを起動してから、再びランチャーを使用してください。",
+  "launchOptionsTitle": "起動オプション",
+  "controllerNavigationTitle": "コントローラー操作",
+  "controllerRequiresKeyboard": "この項目はマウスかキーボードで操作してください。",
+  "controllerNavigationDescription": "方向パッド／左スティック：移動、A／×：決定、B／○：戻る、LB／RB（L1／R1）：タブ切り替え、右スティック：スクロール。ランチャーがアクティブな間のみ操作できます。",
+  "launchWrapperTitle": "起動ラッパー（Linux）",
+  "launchWrapperDesc": "ゲームの起動コマンドの先頭に gamescope や mangohud などを追加できます。ランチャーが Proton 経由でゲームを直接起動するため、ラッパーは Steam の起動オプションではなく、ここに入力してください。空欄のままにすると通常どおり起動します。次回の起動時に反映されます。",
+  "launchWrapperHint": "gamescope -w 2560 -h 1440 -f --",
+  "launchWrapperExample": "例：\ngamescope -w 2560 -h 1440 -f --\nmangohud\ngamemoderun",
+  "steamOverlayTitle": "Steam オーバーレイとプレイ時間（Linux）",
+  "steamOverlayDesc": "Steam は、Steam から起動したゲームに限り、オーバーレイを表示してプレイ時間を記録します。両方を利用するには、以下の行を Steam の「NieR:Automata」→「プロパティ」→「起動オプション」に貼り付け、Steam から NieR:Automata を起動してください。ランチャーが開き、そこからゲームを起動すると Steam オーバーレイが有効になります。",
+  "steamOverlayCopy": "起動オプションをコピー",
+  "steamOverlayActive": "Steam から起動済み · オーバーレイ有効",
+  "tabLauncherSettings": "トラブルシューティング",
+  "troubleWrongExeTitle": "対応していないゲームバージョン",
+  "troubleWrongExeSummary": "これは旧 Windows 7/8 版の NieRAutomata.exe です。NAMS では起動できません。",
+  "troubleMissingFilesTitle": "ランチャーのファイルが不足しています",
+  "troubleMissingFilesSummary": "不足しているファイル：{files}",
+  "@troubleMissingFilesSummary": { "placeholders": { "files": { "type": "String" } } },
+  "troubleMissingFilesDesc": "ポータブル版ランチャーに同梱されているファイルが見つかりません。ウイルス対策ソフト（多くの場合は Windows Defender）に隔離された可能性があります。ランチャーのフォルダーをスキャン対象から除外してファイルを復元するか、ランチャーを再度ダウンロードしてください。",
+  "troubleRecentErrorsTitle": "最近の NAMS エラー",
+  "troubleFoldersTitle": "フォルダーを開く",
+  "troubleFoldersDesc": "開発チームから確認を依頼されることがあるフォルダーを開けます。",
+  "troubleOpenGame": "ゲームフォルダー",
+  "troubleOpenNamsConfig": "NAMS 設定",
+  "troubleOpenLogs": "ログ",
+  "troubleOpenBins": "ランチャーフォルダー",
+  "troubleClearCacheTitle": "キャッシュを消去",
+  "troubleClearCacheDesc": "古くなることのあるログファイル、検出キャッシュ、MOD の NAMS 用 settings.json、ランタイムの展開済みマーカーを削除します。MOD とゲームファイルは保持されます。",
+  "troubleClearCacheButton": "キャッシュを消去",
+  "troubleClearCacheConfirm": "ログ、検出キャッシュ、MOD のゲーム内設定（settings.json）を削除し、次回起動時にランタイムを再展開します。MOD とゲームファイルは保持されます。続けますか？",
+  "troubleClearCacheDone": "キャッシュを消去しました（ログファイル {count} 件を削除）。",
+  "@troubleClearCacheDone": { "placeholders": { "count": { "type": "int" } } },
+  "verifyInstallTitle": "インストールの診断",
+  "verifyInstallDesc": "NAMS の組み込み診断を実行し、ゲームが起動しない原因（Windows 向けビルドの違い、Steam ファイルの不足、アクセス権など）を調べます。",
+  "verifyInstallButton": "インストール状態を確認",
+  "verifyInstallRunning": "確認中…",
+  "verifyInstallOk": "すべてのチェックに合格しました。",
+  "verifyInstallFailed": "一部のチェックに失敗しました。以下の詳細を確認してください。",
+  "verifyNoRuntime": "確認できません。このインストールで使用する Proton または Wine のランタイムが見つかりません。",
+  "verifySteamNotRunning": "確認できません。ゲームを所有するアカウントで Steam にログインし、Steam を起動したままにしてください。",
+  "verifyTimedOut": "確認できません。NAMS が 30 秒以内に応答しませんでした。",
+  "verifyTimedOutLinux": "確認できません。NAMS が 30 秒以内に応答しませんでした。Proton が応答を停止している可能性があります。ゲームが NTFS ドライブにある場合によく起こり、通常は Linux 用にフォーマットしたドライブに移動すると解決します。",
+  "verifyInstallError": "チェックを実行できませんでした。ゲームフォルダーが選択されているか確認してください。",
+  "verifyInstallNoGameDir": "先にゲームフォルダーを選択してください。",
+  "verifyCheckSteamInstall": "Steam のインストール",
+  "verifyCheckNierExe": "ゲームの実行ファイル",
+  "verifyCheckSteamApi64": "Steam API ライブラリ",
+  "verifyCheckRuntimeWritable": "ランタイムへの書き込み",
+  "verifyCheckRuntimeCached": "ランタイムライブラリのキャッシュ",
+  "launchOptionMinimizeOnLaunch": "プレイ中はランチャーを最小化",
+  "launchOptionPreferDedicatedGpu": "専用 GPU を優先",
+  "launchOptionPreferDedicatedGpuTooltip": "ゲームの実行時に省電力 GPU より専用 GPU を優先するようシステムに要求します。ゲーミングノート PC など、GPU を 2 基搭載した PC でのみ効果があります。",
+  "launchOptionVanilla": "バニラで起動（MOD なし、デバッグ用）",
+  "launchOptionVanillaTooltip": "NAMS から MOD ローダーを使わずに NieR を起動します。MOD、プラグイン、追加テクスチャ、オーバーレイを使わない状態でも問題が発生するか確認できます。ランチャーを再起動すると自動的にオフになります。",
+  "failTitlePanic": "NAMS がクラッシュしました",
+  "failTitleUnknown": "ゲームの起動に失敗しました",
+  "failExplanationPanic": "ゲームの起動前に、NAMS で復旧不能なエラーが発生しました。多くの場合は不具合が原因です。以下のレポートを開発チームにお送りください。",
+  "failHintPanicShare": "以下のレポート全文をコピーして開発チームにお送りください。",
+  "failHintPanicReboot": "PC を再起動して、もう一度お試しください。使用中のままになっていたハンドルが解放される場合があります。",
+  "failTitleNamsFailure": "NAMS がエラーを報告しました",
+  "failExplanationNamsFailure": "ゲームの起動前に NAMS のチェックに失敗しました。詳細は以下のレポートを確認してください。",
+  "failHintShareReport": "診断のため、以下のレポート全文をコピーして共有してください。",
+  "failTitleInstallNotFound": "NieR:Automata のインストール先が見つかりません",
+  "failExplanationInstallNotFound": "NAMS は NieR:Automata のインストール先を特定できませんでした。保存したパスが間違っているか、Steam の自動検出に失敗した可能性があります。",
+  "failHintRepickDirectory": "ランチャーでゲームフォルダーを選び直し、保存済みのパスを更新してください。",
+  "failHintVerifyFiles": "Steam でゲームファイルの整合性を確認してください（ライブラリ → NieR:Automata → プロパティ → インストール済みファイル → ゲームファイルの整合性を確認）。",
+  "failTitleFolderCreate": "必要なフォルダーを作成できませんでした",
+  "failExplanationFolderCreate": "NAMS は NAMS.exe と同じ場所にフォルダーを作成できませんでした。インストール先が読み取り専用の可能性があります。",
+  "failHintWritableFolder": "ランチャーのインストール先（NAMS.exe があるフォルダー）に書き込めることを確認してください。",
+  "failHintProgramFiles": "Program Files または OneDrive と同期する場所にある場合はランチャーを通常のフォルダーに移動するか、右クリックして「このデバイス上で常に保持する」を選んでください。",
+  "failTitleRuntimePrep": "ランタイムの準備に失敗しました",
+  "failExplanationRuntimePrep": "NAMS はランタイム（game.bin / steam_api64.dll）を準備できませんでした。多くの場合、書き込み権限かウイルス対策ソフトが原因です。",
+  "failHintAntivirusExclusions": "ランチャーのインストール先とゲームフォルダーの両方をウイルス対策ソフトの除外対象に追加して、もう一度お試しください。",
+  "failHintWritableCache": "ランタイムのキャッシュを作成できるよう、インストール先への書き込み権限を確認してください。",
+  "failTitleHostFailure": "NAMS ホストのエラー",
+  "failExplanationHostFailure": "NAMS はゲームホスト（game.bin）を読み込んで起動できませんでした。多くの場合、実行環境やファイルの破損が原因です。",
+  "failHintReboot": "PC を再起動して、もう一度お試しください。使用中のままになっていたハンドルが解放される場合があります。",
+  "failHintPersistShare": "問題が続く場合は、レポート全文をコピーして開発チームにお送りください。",
+  "failTitleSteamNotRunning": "Steam が起動していないか、ログインしていません",
+  "failExplanationSteamNotRunning": "NAMS はログイン済みの Steam セッションに接続できませんでした。Steam を起動し、ログインしてください。",
+  "failHintStartSteam": "Steam を起動してログインし、もう一度ゲームを起動してください。",
+  "failTitleSteamNotOwned": "この Steam アカウントは NieR:Automata を所有していません",
+  "failExplanationSteamNotOwned": "現在ログイン中の Steam アカウントは NieR:Automata を所有していません。",
+  "failHintSignInOwner": "NieR:Automata を所有する Steam アカウントでログインしてください。",
+  "failTitleSteamCheckFailed": "Steam の確認に失敗しました",
+  "failExplanationSteamCheckFailed": "Steam での所有権を確認中に NAMS の内部エラーが発生しました。",
+  "failHintRestartSteam": "Steam とランチャーを再起動して、もう一度お試しください。",
+  "failTitleInvalidArgs": "起動引数が無効です",
+  "failExplanationInvalidArgs": "ランチャーが NAMS で解析できない引数を渡しました。ランチャーの不具合です。",
+  "failTitleExitedUnexpectedly": "ゲームが予期せず終了しました",
+  "failExplanationExitedUnexpectedly": "NAMS がゲームを起動しましたが、ゲームは 0 以外のコードで終了しました。クラッシュした可能性があります。",
+  "failHintCheckLogViewer": "クラッシュの詳細は、アプリ内のログビューアーで nams.log を確認してください。",
+  "failHeadlinePanicked": "NAMS でパニックが発生しました",
+  "failSectionWhatHappened": "発生した問題",
+  "failSectionReportedByNams": "NAMS の報告",
+  "failSectionTryThis": "対処方法",
+  "failSectionDiagnosticDetail": "診断の詳細",
+  "failSectionLaunchManually": "ターミナルから手動で起動",
+  "failSectionRawOutput": "生の出力",
+  "failManualCommandHint": "ランチャーから起動できない場合は、このコマンドをターミナルに貼り付けて手動でゲームを起動できます。「プレイ」ボタンと同じコマンドです。",
+  "failDetailOs": "OS",
+  "failDetailCause": "原因",
+  "failDetailSuggested": "推奨する対処",
+  "failActionCopyReport": "レポートをコピー",
+  "failActionOpenLogFile": "ログファイルを開く",
+  "logDetailOs": "OS",
+  "logDetailLocale": "ロケール",
+  "logNoModsInstalled": "インストール済みの MOD はありません。",
+  "logSectionSystem": "システム",
+  "logSectionModsNams": "MOD（NAMS）",
+  "logSectionCutscenes": "カットシーン",
+  "logSectionTextures": "テクスチャ",
+  "tooltipOpenInModManager": "MOD マネージャーで開く",
+  "tooltipOpenInCutscenesTab": "「カットシーン」タブで開く",
+  "tooltipOpenInTexturesTab": "{name}\n\n「テクスチャ」タブで開く",
+  "@tooltipOpenInTexturesTab": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCancel": "キャンセル",
+  "tooltipMinimize": "最小化",
+  "tooltipMaximize": "最大化",
+  "tooltipRestore": "元に戻す",
+  "tooltipClose": "閉じる",
+  "infoText": "ゲームを選んで「プレイ」を押してください。",
+  "helpDiscord": "Discord",
+  "helpOnDiscord": "Discord でサポートを受ける",
+  "noFileSelected": "ファイルが選択されていません",
+  "selectButton": "選択",
+  "filePickerTitle": "ゲームの実行ファイルを選択",
+  "playButton": "プレイ",
+  "stopGameConfirmation": "ゲームを終了しますか？ 保存していない変更は失われます。",
+  "stopButton": "停止",
+  "statusReady": "起動できます！",
+  "statusSelectGame": "まずゲームの実行ファイルを選んでください。",
+  "statusPreparing": "ランチャーのファイルを準備中…",
+  "statusLaunching": "ゲームを起動中…",
+  "statusRunning": "ゲームを実行中です。",
+  "statusStopped": "ゲームが停止しました。",
+  "statusStopping": "ゲームを停止中…",
+  "errorInvalidExe": "NieR:Automata の実行ファイルとして認識できません。最新の Steam 版であることを確認してください。",
+  "errorFileNotExist": "選択したファイルが存在しません",
+  "errorSelectFailed": "ファイルを選択できませんでした",
+  "errorStartFailed": "ゲームの起動に失敗しました。",
+  "errorStopFailed": "ゲームの停止に失敗しました。",
+  "errorFilesQuarantined": "ランチャーに必要なファイルがありません：{files}。ウイルス対策ソフトが原因であることがあります。ゲームの実行時に MOD を読み込む一般的な仕組みが、誤検出される場合があります。隔離されたファイルを復元するかランチャーを再度ダウンロードし、ランチャーのインストール先（NAMS.exe があるフォルダー）を除外対象に追加してください。",
+  "@errorFilesQuarantined": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyFilesQuarantined": "ランチャーに必要なファイルが見つかりません。ウイルス対策ソフトが原因であることがあります。ゲームの実行時に MOD を読み込む一般的な仕組みが、誤検出される場合があります。隔離されたファイルを復元するかランチャーを再度ダウンロードし、ランチャーのインストール先（NAMS.exe があるフォルダー）を除外対象に追加してください。",
+  "featureReshade": "ReShade：インストール済みなら YP が自動で検出します。",
+  "featureTextures": "HD テクスチャ：テクスチャを nams/inject/textures/ に入れてください。SK_Res/ にあるものは自動で検出されます。",
+  "featureLodMod": "LOD Mod Ext：影や細部の描写、突然のオブジェクト表示などを改善する組み込み機能です。初期設定はオフです。",
+  "tooltipEditConfigs": "ファイルを直接編集せずにグラフィックス設定を変更",
+  "tooltipOpenLogs": "エクスプローラーでログフォルダーを開く",
+  "tooltipCreateShortcut": "YoRHa Protocol で起動するデスクトップショートカットを作成",
+  "shortcutName": "NieR Automata（YoRHa Protocol）",
+  "shortcutDescription": "YoRHa Protocol で NieR:Automata を起動",
+  "notifyShortcutCreated": "デスクトップにショートカットを作成しました！",
+  "notifyShortcutFailed": "デスクトップショートカットを作成できませんでした。",
+  "notifyLodModMigrated": "以前の LodMod.ini の設定を lodmod.toml にインポートし、LodMod Ext を有効にしました。",
+  "notifyReShadeDetected": "ReShade を検出しました。初期設定では無効です。NAMS には修正済みの被写界深度処理が組み込まれており、ReShade は任意です。NAMS 設定タブで「ReShade の読み込みを無効にする」をオフにすると、いつでも再び有効にできます。",
+  "notifyNaiomMigrated": "以前の NAIOM 設定を naiom.toml にインポートしました。「NAIOM」タブで確認してください。ゲームフォルダー内の古い NAIOM ファイル（dinput8.dll、NAIOM.ini）は削除できます。",
+  "notifyNaiomSkipped": "NAMS が対応していないキーを使う NAIOM の割り当てをスキップしました：{entries}。「NAIOM」タブで割り当て直してください。",
+  "@notifyNaiomSkipped": {
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyThirdPartyMigrated": "サードパーティ製 MOD を {path} に移動しました。今後はランチャーの更新後も保持されます。",
+  "@notifyThirdPartyMigrated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyPlatformUnsupported": "{platform} に Windows 互換レイヤーが見つからないため、ここからゲームを起動できません。MOD、テクスチャ、設定は引き続き利用できます。起動するには CrossOver をインストールし、ボトル内に NieR:Automata をインストールしてください。",
+  "@notifyPlatformUnsupported": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyReShadeIncompatible": "アドオン／ImGui 対応版の ReShade を検出しました。このバージョンには対応していません。アドオン非対応の標準版 ReShade を使用してください。",
+  "notifyTexturesDetected": "{folder} で HD テクスチャが見つかりました。起動時に読み込みます。",
+  "@notifyTexturesDetected": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "errorAppDataNotFound": "環境変数 APPDATA が見つかりません",
+  "errorWinePrefixNotFound": "Wine プレフィックスが見つかりません。環境変数 WINEPREFIX を設定してください。",
+  "errorHomeNotFound": "環境変数 HOME が見つかりません",
+  "errorNoWineUser": "Wine プレフィックス内にユーザーフォルダーが見つかりません",
+  "errorWineUsersNotFound": "{prefix} に Wine の drive_c/users フォルダーが見つかりません",
+  "@errorWineUsersNotFound": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "errorPlatformNotSupported": "プラットフォーム {os} には対応していません",
+  "@errorPlatformNotSupported": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      }
+    }
+  },
+  "errorExeNotFound": "{dir} に NieRAutomata.exe が見つかりません",
+  "@errorExeNotFound": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDirNotWritable": "ランチャーフォルダーが読み取り専用です",
+  "errorDirNotWritableBody": "次の YP ランチャーフォルダーに書き込めません。\n{dir}\n\nNAMS は NAMS.exe と同じ場所にランタイムのキャッシュ、プラグイン、ログを書き込むため、このフォルダーへの書き込み権限が必要です。\n\n修正手順：\n1. ランチャーを閉じます。\n2. 展開した YP Launcher フォルダーを丸ごと、Program Files などの保護された場所から、デスクトップ、ドキュメント、D:\\Games\\YP Launcher などの自分で書き込める場所に移動します。\n3. 移動先からランチャーを起動し直します。\n\n別の方法：ランチャーの .exe を右クリックして「管理者として実行」を選ぶと、現在の場所にも書き込めます。",
+  "@errorDirNotWritableBody": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGameDirNotWritable": "ゲームフォルダーが読み取り専用です",
+  "errorGameDirNotWritableBody": "次のゲームフォルダーに書き込めません。\n{gameDir}\n\nNAMS は次の場所に MOD と設定を書き込みますが、ファイルを作成できません。\n{namsDir}\nNieR が Windows の保護対象である C:\\Program Files (x86)\\Steam にインストールされている可能性があります。\n\n推奨する修正手順（Steam ライブラリを Program Files の外に移動）：\n1. Steam の「設定」→「ストレージ」を開きます。\n2. ドライブの一覧から「ドライブを追加」を選び、別のドライブのフォルダー（例：D:\\SteamLibrary）を指定します。\n3. ライブラリで NieR:Automata を右クリックし、「プロパティ」→「インストール済みファイル」→「インストールフォルダーを移動」で新しいライブラリに移動します。\n4. このランチャーでゲームを選び直し、「プレイ」を押します。\n\n手早く対処するには、ランチャーの .exe を右クリックして「管理者として実行」を選ぶと、Program Files に書き込めます。継続して使用する場合はライブラリの移動をおすすめします。",
+  "@errorGameDirNotWritableBody": {
+    "placeholders": {
+      "gameDir": {
+        "type": "String"
+      },
+      "namsDir": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNoCompatLayer": "CrossOver が見つかりません",
+  "errorNoCompatLayerBody": "このシステムで NieR:Automata を実行するには、macOS で Windows 用ソフトを動かす CrossOver が必要です。/Applications に見つかりませんでした。\n\nゲームは起動できませんが、ランチャーで MOD、テクスチャ、設定を管理することはできます。\n\n修正手順：\n1. codeweavers.com から CrossOver をインストールします。\n2. CrossOver のボトル内に Steam と NieR:Automata をインストールします。\n3. このランチャーでボトル内の NieRAutomata.exe を選びます。",
+  "errorNoCompatLayerLinux": "Proton または Wine が見つかりません",
+  "errorNoCompatLayerLinuxBody": "Linux で NieR:Automata を実行するには Proton（推奨）または Wine が必要ですが、どちらも見つかりませんでした。\n\nゲームは起動できませんが、ランチャーで MOD、テクスチャ、設定を管理することはできます。\n\n修正手順：\n1. Steam で Proton をインストールします（Proton Experimental を推奨）。別のドライブにある場合も、ランチャーはすべての Steam ライブラリを検索します。\n2. Steam ライブラリ内（パスに steamapps/common を含む場所）の NieRAutomata.exe を選んでいることを確認します。\n3. または、ランチャーの起動前に YP_PROTON_PATH に proton の実行ファイルを指定してください。例：YP_PROTON_PATH=\"$HOME/.steam/steam/steamapps/common/Proton - Experimental/proton\"",
+  "errorProtonMissing": "Proton が見つかりません",
+  "errorProtonMissingBody": "設定された Proton ランタイムが次の場所に見つかりません。\n{path}\n\nSteam で Proton を再インストールするか、ランチャーの起動前に YP_PROTON_PATH に有効な proton の実行ファイルを指定してください。",
+  "@errorProtonMissingBody": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNoZDrive": "Wine プレフィックスに Z: ドライブがありません",
+  "errorNoZDriveBody": "Wine は Z: ドライブをホストのファイルシステムに割り当てており、ランチャーはそれを使ってゲームに NAMS.exe を渡します。次のプレフィックスに dosdevices/z: がありません。\n{prefix}\n\nこの割り当ては CrossOver の標準設定のため、ボトルが変更された可能性があります。新しいボトルを作成してゲームを再インストールするのが最も簡単です。",
+  "@errorNoZDriveBody": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "errorExeOutsidePrefix": "実行ファイルがボトルの外にあります",
+  "errorExeOutsidePrefixBody": "このランチャーは CrossOver 経由でゲームを起動するため、{exeName} は CrossOver のボトル内に置く必要があります。現在の場所：\n{path}\n\nゲームをボトル内にインストールし、そこにある実行ファイルを選んでください。",
+  "@errorExeOutsidePrefixBody": {
+    "placeholders": {
+      "exeName": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "headerNams": "NAMS",
+  "headerLodMod": "LOD MOD EXT",
+  "headerTextures": "テクスチャ",
+  "headerYorhaProtocol": "YORHA PROTOCOL",
+  "headerNaiom": "NAIOM",
+  "headerCutscenes": "カットシーン",
+  "tooltipEditsNamsToml": "nams/nams.toml を編集",
+  "tooltipEditsLodmodToml": "nams/lodmod.toml を編集",
+  "tooltipEditsTextureInjectionToml": "nams/texture_injection.toml を編集",
+  "tooltipEditsSettingsJson": "nams\\_internal\\cache\\settings.json を編集",
+  "tooltipEditsNaiom": "nams/naiom.toml を編集します。変更はすぐに保存され、再起動せずにゲームに反映されます。",
+  "tooltipCutscenesLocation": "MOD の場所：nams/cutscenes/<mod_name>/movie/*.usm",
+  "cardGeneral": "一般",
+  "cardLoading": "読み込み",
+  "cardPerformance": "パフォーマンス",
+  "performanceCardNote": "最初の 2 項目は CPU がボトルネックの場合のみ効果があります。CPU の処理が GPU に追いついていない場合、併用するとパフォーマンスが最大 20% 向上します。GPU がボトルネックの場合は変化しません。3 番目の項目はフレームレートではなく、マップ読み込み時のカクつきを改善します。",
+  "cardLevelOfDetail": "詳細度（LOD）",
+  "cardAmbientOcclusion": "アンビエントオクルージョン",
+  "cardPostProcessing": "ポストプロセス",
+  "cardShadows": "影",
+  "cardGlobalIllumination": "グローバルイルミネーション",
+  "cardPreloading": "事前読み込み",
+  "cardTextureConfig": "設定",
+  "cardInstallTextures": "テクスチャのインストール",
+  "cardKeybinds": "キー割り当て",
+  "cardWorkspace": "ワークスペース",
+  "cardCheats": "チート",
+  "cardRandomizer": "ランダマイザー",
+  "cardThirdPersonCamera": "三人称カメラ",
+  "cardPodAiming": "ポッド／照準",
+  "cardMisc": "その他",
+  "cardMovementBindings": "移動操作の割り当て",
+  "cardCombatBindings": "戦闘操作の割り当て",
+  "cardNonStandardBindings": "特殊操作の割り当て",
+  "cardMenuNavigation": "メニュー操作",
+  "buttonSave": "保存",
+  "buttonDiscard": "破棄",
+  "buttonCancel": "キャンセル",
+  "buttonInstall": "インストール",
+  "buttonDelete": "削除",
+  "buttonYes": "はい",
+  "buttonNo": "いいえ",
+  "buttonContinue": "続ける",
+  "buttonBack": "戻る",
+  "buttonGetStarted": "はじめる",
+  "buttonAutoDetect": "自動検出",
+  "buttonSelectManually": "手動で選択",
+  "buttonGoToLauncher": "ランチャーへ移動",
+  "unsavedChangesTitle": "未保存の変更",
+  "unsavedChangesMessage": "保存していない変更があります。破棄しますか？",
+  "stay": "この画面にとどまる",
+  "discard": "破棄",
+  "enterValidNumber": "有効な数値を入力してください",
+  "pressKey": "キーを押してください…",
+  "tabLauncher": "ランチャー",
+  "tabYorhaProtocol": "YP Devkit",
+  "tabNams": "NAMS",
+  "cardChangedCount": "変更 {count} 件",
+  "@cardChangedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "cardChangedTooltipHeader": "初期値から変更した項目：",
+  "tabLodMod": "LOD Mod Ext",
+  "tabNaiom": "NAIOM",
+  "tabTextures": "テクスチャ",
+  "tabMods": "MOD マネージャー",
+  "tabCutscenes": "カットシーン",
+  "tabThirdParty": "サードパーティ",
+  "tabDocs": "MOD 作成",
+  "tabTools": "ツール",
+  "toolsIconsTitle": "アイコン",
+  "toolsIconsDesc": "MOD に含まれる misctex アイコンの一覧です。アイコンを置き換えると、画像やサイズを変更できます。ゲームは名前でアイコンを読み込むため、名前はそのままにしてください。",
+  "toolsIconsHotReload": "再起動は不要です。ゲームの実行中にアイコンを置き換え、インベントリを閉じて開き直すと、新しい画像が表示されます。",
+  "toolsIconsEmpty": "アイコンはまだありません。「MOD 作成」のアイテム・武器作成ツールで作るか、以下から追加してください。",
+  "toolsIconsAdd": "画像からアイコンを追加",
+  "toolsIconsConvert": "画像を変換",
+  "toolsIconsAdjust": "アイコンを調整",
+  "toolsIconsNotMisctex": "アイコンファイルではありません。misctex_*.dat を選んでください。",
+  "toolsIconsPick": "既存のアイコンを選択",
+  "toolsIconsNewTitle": "新しいアイコン",
+  "toolsIconsNewMod": "MOD フォルダー",
+  "toolsIconsNewNoMods": "MOD フォルダーがまだありません。先に MOD を作成してください。",
+  "toolsIconsNewName": "テクスチャ名",
+  "toolsIconsNewNameHint": "item_thumb_8500",
+  "toolsIconsNewHint": "ゲームはこの名前でアイコンを検索します。",
+  "toolsIconsNewCreate": "続ける",
+  "toolsIconsNew": "新しいアイコン",
+  "toolsIconsReplace": "置き換える",
+  "toolsIconsDelete": "削除",
+  "toolsIconsDeleteConfirm": "{name} を削除しますか？ .dat と .dtt ファイルが削除されます。このアイコンを使用しているアイテムには代替画像が表示されます。",
+  "@toolsIconsDeleteConfirm": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "toolsIconsCount": "{count, plural, =1{アイコン 1 件} other{アイコン {count} 件}}",
+  "@toolsIconsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "toolsNeedsGameDir": "先にランチャーでゲームフォルダーを選んでください。",
+  "docsSearchHint": "ドキュメントを検索",
+  "docsNoResults": "見つかりませんでした。",
+  "docsResultCount": "{count, plural, =1{検索結果 1 件} other{検索結果 {count} 件}}",
+  "@docsResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "docsCategoryNative": "MOD 作成ガイド",
+  "docsCategoryScripting": "スクリプト",
+  "docsCategoryResources": "リファレンス表",
+  "docsCategoryAuthoring": "ツール開発",
+  "docsOnThisPage": "このページの目次",
+  "docsHome": "はじめに",
+  "docsHeroTitle": "自分だけの MOD を作る",
+  "docsHeroBody": "新しいアイテム、武器、衣装、クエストから、シーン全体の演出まで作れます。まずはプログラミング不要で始められます。必要なものはこのページにそろっています。",
+  "docsHeroCta": "5 分で作るはじめての MOD",
+  "docsHeroTime": "5 分",
+  "docsPathBeginner": "初めて MOD を作る",
+  "docsPathBeginnerBody": "まずはアイテムを 1 つ追加しながら、MOD フォルダーの構成を学びます。",
+  "docsPathContent": "ゲームにコンテンツを追加する",
+  "docsPathContentBody": "アイテム、武器、衣装、アクセサリー、クエスト、メール、音楽など。",
+  "docsPathScripting": "スクリプトで世界を動かす",
+  "docsPathScriptingBody": "出現、トリガー、カメラ、カットシーンなどを、狙ったタイミングで動かします。",
+  "docsSectionGuides": "ガイド",
+  "docsEnglishOnly": "ドキュメントの本文は英語のみです。",
+  "docsBackToLauncher": "ランチャーに戻る",
+  "docsEdit": "このページを編集",
+  "docsLinkCopied": "ブラウザーを開けなかったため、リンクをコピーしました：{url}",
+  "@docsLinkCopied": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "docsReload": "ディスクから再読み込み",
+  "docsSaveFile": "ファイルに保存",
+  "docsPreview": "プレビューを更新",
+  "thumbnailTitle": "アイコン",
+  "thumbnailDrop": "ここに画像をドロップ",
+  "thumbnailDropHint": "PNG、JPEG、WebP、BMP、TGA に対応しています。自動的に変換されます。",
+  "thumbnailSize": "サイズ",
+  "thumbnailSizeHint": "角をドラッグしてサイズを変更します。形式は DXT5、寸法は 4 の倍数です。",
+  "thumbnailSizeFixed": "この種類の画像はサイズが固定されています。他のサイズではゲーム内で枠からはみ出します。",
+  "thumbnailScaled": "プレビューの表示倍率は {percent}% です。アイコンは実寸で書き込まれます。",
+  "@thumbnailScaled": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "thumbnailCreate": "アイコンを作成",
+  "thumbnailUse": "この画像を使う",
+  "thumbnailPending": "準備完了。アイテムの作成時に書き込まれます。",
+  "thumbnailHotReload": "ゲーム内でインベントリを開き直すと、置き換えたアイコンを確認できます。再起動は不要です。",
+  "thumbnailOpen": "アイコンを設定",
+  "thumbnailChange": "アイコンを変更",
+  "thumbnailReplace": "置き換える",
+  "thumbnailRemove": "削除",
+  "thumbnailDone": "アイテムと同じフォルダーにアイコンを書き込みました。",
+  "thumbnailWorking": "変換中…",
+  "thumbnailNoItem": "先にアイテムを作成してからアイコンを設定してください。",
+  "errTextureUnreadable": "アイコンを読み込めませんでした。ファイルが破損しているか、対応していない形式の可能性があります。",
+  "errImageUnreadable": "画像として読み込めませんでした。PNG、JPEG、WebP、BMP、TGA のいずれかを使用してください。",
+  "errImageSizeOutOfRange": "サイズは 4～4096 ピクセルの範囲で指定してください。",
+  "errImageSizeNotMultipleOfFour": "幅と高さはどちらも 4 の倍数にしてください。",
+  "errArchiveEmpty": "まとめるファイルがありません。",
+  "errArchiveExtensionTooLong": "{name} の拡張子が 3 文字を超えています。",
+  "@errArchiveExtensionTooLong": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "errWeaponNothingToConvert": "この MOD には変換できるモデルやテクスチャがありません。wta を含む .dat と、wmb を含む .dtt が必要です。",
+  "errWeaponClassMismatch": "置き換えられるのは同じ種類の武器だけです。元の武器のアニメーションを使うため、槍を剣に変更することはできません。",
+  "errFileReadFailed": "ファイルを読み込めませんでした：{detail}",
+  "@errFileReadFailed": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "errFileWriteFailed": "ファイルに書き込めませんでした：{detail}",
+  "@errFileWriteFailed": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "errDirectoryCreateFailed": "フォルダーを作成できませんでした：{detail}",
+  "@errDirectoryCreateFailed": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "errUnknownCode": "エラーが発生しました（コード {code}）。{detail}",
+  "@errUnknownCode": {
+    "placeholders": {
+      "code": { "type": "int" },
+      "detail": { "type": "String" }
+    }
+  },
+  "itemBuilderTitle": "アイテムを作ってみる",
+  "itemBuilderBody": "以下に入力すると、ランチャーがファイルを作成します。書き込む内容は下で確認でき、後から手動で編集することもできます。",
+  "itemBuilderName": "メニューに表示する名前",
+  "itemBuilderNameHint": "さびたボルト",
+  "itemBuilderDescription": "説明",
+  "itemBuilderDescriptionHint": "ボルト。ずいぶん年季が入っている。",
+  "itemBuilderModId": "MOD フォルダー",
+  "itemBuilderCarry": "最大所持数",
+  "itemBuilderSellable": "売却可能",
+  "itemBuilderSellPrice": "売却価格",
+  "itemBuilderAutoGive": "プレイヤーに自動で付与",
+  "itemBuilderAutoGiveHint": "自動で付与しない場合は、ショップやクエスト報酬で入手できるようにする必要があります。",
+  "itemBuilderIdLabel": "アイテム ID",
+  "itemBuilderIdHint": "未使用の ID が自動で選ばれます。アイテムごとに固有の ID が必要です。",
+  "itemBuilderPreview": "書き込まれるファイルの内容",
+  "itemBuilderCreate": "アイテムを作成",
+  "itemBuilderCreated": "{path} に書き込みました",
+  "@itemBuilderCreated": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  },
+  "itemBuilderNeedsName": "先に名前を入力してください。",
+  "itemBuilderNeedsGameDir": "先にランチャーでゲームフォルダーを選んでください。",
+  "itemBuilderExists": "この ID はすでに使用されています。別の ID を選んでください。",
+  "itemBuilderOpenFolder": "ファイルを表示",
+  "firstModTitle": "読みながら作ってみる",
+  "firstModBody": "各ステップでゲームフォルダーに実際のファイルを書き込みます。最後まで進めると、ゲームで使える MOD が完成します。",
+  "firstModStep1": "MOD フォルダーを作成",
+  "firstModStep1Detail": "nams\\mods\\my_first_mod\\entities\\",
+  "firstModEdit": "エディターを開く",
+  "firstModExplainManifest": "このファイルには MOD の基本情報を記載します。NAMS は最初にこのファイルを読み込んで MOD を認識します。display_name と author は自由に変更できます。id は他の MOD から参照されるため、小文字でスペースを入れずに指定してください。",
+  "firstModExplainItem": "ファイル名で種類と ID が決まります。item_9999.toml は ID が 9999 のアイテムです。ファイル名を変えると ID も変わります。[text.name] はメニューに表示する名前、[text.help] は説明文です。書き込む前に名前を変えてみましょう。",
+  "tomlEditorValid": "有効な TOML です。NAMS は以下の項目を読み込みます。",
+  "tomlEditorInvalid": "TOML の形式が正しくありません。このままでは NAMS がファイルを読み飛ばします。",
+  "tomlEditorReset": "サンプルに戻す",
+  "tomlEditorWrite": "ファイルを書き込む",
+  "firstModStep2": "mod.toml を書き込む",
+  "firstModStep2Detail": "NAMS が最初に読み込む MOD の基本情報です。",
+  "firstModStep3": "テスト用の小石を追加",
+  "firstModStep3Detail": "entities\\item_9999.toml",
+  "firstModStep4": "NAMS が MOD を検出できるか確認",
+  "firstModStep4Detail": "インストール済みのゲームに対して NAMS の検証を実行します。",
+  "firstModDo": "実行",
+  "firstModDone": "完了",
+  "firstModRedo": "もう一度書き込む",
+  "firstModVerify": "検証",
+  "firstModOpenFolder": "フォルダーを開く",
+  "firstModReset": "作成した MOD を削除",
+  "firstModNoGameDir": "先にランチャーでゲームフォルダーを選んでください。",
+  "firstModFinished": "MOD の準備ができました。ゲームを再起動すると、インベントリにテスト用の小石（Test Pebble）が追加されます。",
+  "firstModFailed": "ファイルを書き込めませんでした：{error}",
+  "@firstModFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "docsCopy": "コピー",
+  "docsCopied": "コピーしました",
+  "docsNativeBlurb": "追加したい内容をテキストファイルに記述すると NAMS が読み込みます。多くの MOD はここから作り始めます。",
+  "docsScriptingBlurb": "出現、トリガー、カメラ、シーン全体の演出など、タイミングを指定して動作させたいときに使用します。",
+  "docsSectionReference": "リファレンス表",
+  "docsReferenceBody": "アイテム、武器、チップ、エフェクト、メッシュの ID を一覧で確認できます。",
+  "docsBrowseAll": "すべてのページを見る",
+  "docsPagesCount": "{count, plural, =1{1 ページ} other{{count} ページ}}",
+  "@docsPagesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "thirdPartyTitle": "サードパーティ製ランタイム",
+  "thirdPartySubtitle": "NAMS が専用フォルダーから ReShade と 3DMigoto を読み込みます。ファイル名を変更する必要がなく、DLL の競合もありません。",
+  "thirdPartyReShadeHeader": "ReShade",
+  "thirdPartyMigotoHeader": "3DMigoto",
+  "thirdPartyReShadeHowto": "通常どおり NieRAutomata フォルダーに ReShade をインストールし、API には dxgi を選んでください。ランチャーがファイルを NAMS に移動し、パスを設定します。",
+  "thirdPartyMigotoHowto": "3DMigoto のシェーダー MOD は、画面上部にアーカイブをドロップしてインストールします。NAMS がフックできるよう、ランチャーがローダーの対象を設定します。",
+  "thirdPartyGameModsHeader": "ゲーム MOD",
+  "thirdPartyGameModsHowto": "スピードランタイマーやトレーナーなど、元のゲーム向けに作られた MOD の DLL は、画面上部にドロップしてインストールします。ランチャーは NAMS で動くように設定しますが、MOD の動作内容までは検証できず、ゲームがクラッシュする可能性があります。信頼できるファイルだけを追加し、不具合が起きたら以下で該当する MOD をオフにしてください。",
+  "thirdPartyGameModsNone": "インストール済みのゲーム MOD はありません",
+  "thirdPartyGameModsCount": "{count, plural, =0{DLL なし} =1{DLL 1 件} other{DLL {count} 件}}",
+  "@thirdPartyGameModsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thirdPartyGameModsDisabledChip": "無効",
+  "thirdPartyGameModsToggleHint": "この MOD を削除せずに無効にします。",
+  "thirdPartyGameModsRemoveOne": "この MOD を削除",
+  "thirdPartyGraphicModsHeader": "グラフィックスプロキシ",
+  "thirdPartyGraphicModsHowto": "ゲームの描画を仲介する Direct3D プロキシ DLL（d3d11.dll、dxgi.dll）です。NAMS は nams/thirdparty/graphic から読み込み、ゲームの Direct3D 呼び出しをこれらの DLL に渡します。ゲームフォルダーにあるコピーは読み込みません。ReShade と 3DMigoto には専用の設定欄があります。画面上部にドロップしてインストールしてください。",
+  "thirdPartyMoveToGraphic": "グラフィックスプロキシに移動（Direct3D ラッパー用）",
+  "thirdPartyMoveToGame": "ゲーム MOD に移動（ゲームのメモリを読み取る MOD 用）",
+  "thirdPartyGameModSettings": "この DLL のローダー設定（game.toml）",
+  "thirdPartyGameModFakeHandle": "game.bin をメインモジュールとして扱う",
+  "thirdPartyGameModFakeHandleHint": "GetModuleHandle(NULL) に対して game.bin を返します。固定オフセットでゲームメモリを読み取る MOD がゲーム本体を見つけるために必要です。意図的に NAMS.exe をフックする MOD を使う場合にのみ、オフにしてください。",
+  "thirdPartyGameModFakeExePath": "NieRAutomata.exe をメインの実行ファイルとして扱う",
+  "thirdPartyGameModFakeExePathHint": "GetModuleFileName(NULL) に対して、インストール済みの NieRAutomata.exe のパスを返します。実行ファイル名やハッシュ値でゲームのバージョンを判定する MOD に必要です。",
+  "thirdPartyGameModSizeOfImage": "MOD が認識するゲームバージョン",
+  "thirdPartyGameModSizeOfImageHint": "メインモジュールのイメージサイズでゲームのバージョンを判定する MOD があります。MOD の対応ビルドを選んでください。2021 年版向けの MOD が 2026 年版に対応していない場合、そのまま使うと誤ったメモリ位置を読み取ります。",
+  "thirdPartyGameModSize2021": "Steam 2021 年版（初期値）",
+  "thirdPartyGameModSize2026": "Steam 2026 年 11 月版",
+  "thirdPartyGameModSizeReal": "game.bin の実際のサイズ",
+  "thirdPartyGameModSizeCustom": "カスタム（{value}）",
+  "@thirdPartyGameModSizeCustom": {
+    "placeholders": {
+      "value": {"type": "int"}
+    }
+  },
+  "thirdPartyGameModReportPatches": "この MOD によるゲームコードの変更をログに記録",
+  "thirdPartyGameModReportPatchesHint": "MOD が書き換えたゲームコードの箇所をすべて nams.log に記録します。トラブルシューティング用です。",
+  "thirdPartyGameModWaitPatch": "MOD がゲームへのパッチ適用を終えるまで待機",
+  "thirdPartyGameModWaitPatchHint": "MOD がゲームコードの書き換えを完了するまで起動を待ちます。完了後に実行ファイルのパスを要求することを合図に、NAMS がパッチ適用後のコードにフックを設定します。「NieRAutomata.exe をメインの実行ファイルとして扱う」が必要なため、併せて有効になります。",
+  "thirdPartyGameModPatchTimeout": "最大待機時間",
+  "thirdPartyGameModPatchTimeoutHint": "この時間内に MOD が応答しなかった場合は、そのままゲームを起動し、NAMS が nams.log に警告を記録します。",
+  "thirdPartyGameModSeconds": "{seconds} 秒",
+  "@thirdPartyGameModSeconds": {
+    "placeholders": {
+      "seconds": {"type": "String"}
+    }
+  },
+  "thirdPartyStatusInstalled": "インストール済み",
+  "thirdPartyStatusNotInstalled": "未インストール",
+  "thirdPartyStatusFoundInGame": "ゲームフォルダーで見つかりました。「インポート」をクリックすると NAMS で使えるようになります。",
+  "thirdPartyEnable": "有効にする",
+  "thirdPartyImport": "NAMS にインポート",
+  "thirdPartyRepair": "修復",
+  "thirdPartyRemove": "削除",
+  "thirdPartyGetReShade": "ReShade を入手",
+  "thirdPartyShadersMissing": "エフェクトがまだインストールされていません。エフェクトを使うにはプリセットまたはシェーダーパックを追加してください。",
+  "thirdPartyOpenFolder": "フォルダーを開く",
+  "thirdPartyPresetsCount": "{count, plural, =0{プリセットなし} =1{プリセット 1 件} other{プリセット {count} 件}}",
+  "@thirdPartyPresetsCount": { "placeholders": { "count": { "type": "int" } } },
+  "thirdPartyInstallCard": "インストール",
+  "thirdPartyDropHere": "ReShade プリセット、3DMigoto MOD、ゲーム MOD の DLL をここにドロップ",
+  "thirdPartyImported": "NAMS にインポートしました",
+  "thirdPartyInstalled": "インストールしました",
+  "thirdPartyInstallFailed": "このファイルをインストールできませんでした",
+  "thirdPartyRedirectMods": "これはゲームデータを変更する MOD です。「MOD マネージャー」タブを使用してください。",
+  "thirdPartyRedirectTextures": "これはテクスチャパックです。「テクスチャ」タブを使用してください。",
+  "thirdPartyUnsupported": "この種類のファイルはここでは使用できません。",
+  "thirdPartyNamsDll": "これは NAMS 本体の DLL です。「NAMS」ページの「NAMS DLL」で選択してください。",
+  "thirdPartyLodModPrompt": "これは LodMod です。NAMS には LodMod Ext が組み込まれています。「LodMod Ext」タブに設定をインポートしますか？",
+  "thirdPartyStatusActive": "有効",
+  "thirdPartyStatusInactive": "インストール済み（「NAMS」タブで無効）",
+  "thirdPartyVersion": "バージョン",
+  "thirdPartyAddonBuild": "アドオン対応版",
+  "thirdPartyPresets": "プリセット",
+  "thirdPartyNonePresets": "インストール済みのプリセットはありません",
+  "thirdPartyShaderRepos": "シェーダー",
+  "thirdPartyNoneShaders": "シェーダーがないため、エフェクトをコンパイルできません",
+  "thirdPartyShaderCount": "{count, plural, =1{エフェクト 1 件} other{エフェクト {count} 件}}",
+  "@thirdPartyShaderCount": { "placeholders": { "count": { "type": "int" } } },
+  "thirdPartyAddons": "アドオン",
+  "thirdPartyFiles": "ファイル",
+  "thirdPartyShaderFixes": "ShaderFixes",
+  "thirdPartyShaderFixCount": "{count, plural, =0{なし} =1{修正 1 件} other{修正 {count} 件}}",
+  "@thirdPartyShaderFixCount": { "placeholders": { "count": { "type": "int" } } },
+  "thirdPartyLoaderTarget": "ローダーの対象",
+  "thirdPartyHunting": "ハンティング",
+  "thirdPartyHuntingOn": "オン",
+  "thirdPartyUpdateTitle": "インストール済みの {name} を置き換えますか？",
+  "@thirdPartyUpdateTitle": { "placeholders": { "name": { "type": "String" } } },
+  "thirdPartyUpdateBody": "{name} はすでにインストールされています。ドロップしたファイルは別のビルドです。現在のビルドを置き換えますか？",
+  "@thirdPartyUpdateBody": { "placeholders": { "name": { "type": "String" } } },
+  "thirdPartyUpdateInstalledLabel": "インストール済み",
+  "thirdPartyUpdateIncomingLabel": "ドロップしたファイル",
+  "thirdPartyUpdateReplace": "置き換える",
+  "thirdPartyUpdateKeep": "現在のバージョンを保持",
+  "thirdPartyUpdateSkipped": "インストール済みのバージョンを保持しました。",
+  "thirdPartyD3dCompilerMissing": "ここに d3dcompiler_47.dll がありません。Wine 上では ReShade が Wine のスタブを使用するため、エフェクトをコンパイルできません。この DLL を同梱する ReShade を再インストールするか、ネイティブ版の d3dcompiler_47.dll をこのフォルダーにドロップしてください。",
+  "thirdPartyBannerTitle": "ReShade、3DMigoto、アドオンは外部の開発者が制作しています",
+  "thirdPartyReadDoc": "NAMS が ReShade、3DMigoto、DLL 形式の MOD を読み込む仕組み",
+  "thirdPartyBanner": "NAMS・YoRHa Protocol チームでは、これらの動作検証や修正を行えません。問題が起きたら、ReShade、3DMigoto、または該当のアドオンの開発者にお問い合わせください。クラッシュを当チームに報告する前に、このタブから追加したものとランチャーフォルダーに自分でコピーした DLL をすべて外して、もう一度お試しください。\n\n通常のゲームでは動いても、NAMS では動かない場合があります。NAMS は NieRAutomata.exe ではなく NAMS.exe のプロセス内でゲームを実行するため、ReShade、3DMigoto、アドオン側で NAMS に対応する必要があります。この対応を行えるのは各ソフトの開発者です。",
+  "thirdPartyConfigSection": "設定",
+  "thirdPartyRestartRequired": "次回のゲーム起動時に反映",
+  "thirdPartyReShadePerformanceMode": "パフォーマンスモード",
+  "thirdPartyReShadePerformanceModeHint": "起動時のエフェクトの再コンパイルを省略します。エフェクトの調整中はオフにしてください。",
+  "thirdPartyReShadeShowFps": "FPS を表示",
+  "thirdPartyReShadeShowFpsHint": "ReShade オーバーレイの隅にフレームレートを表示します。",
+  "thirdPartyReShadeShowClock": "時計を表示",
+  "thirdPartyReShadeShowClockHint": "ReShade オーバーレイの隅に現在時刻を表示します。",
+  "thirdPartyReShadeActivePreset": "使用中のプリセット",
+  "thirdPartyReShadeOverlayKey": "オーバーレイのキー",
+  "thirdPartyReShadeNoKey": "未設定",
+  "thirdPartyMigotoHunting": "ハンティング",
+  "thirdPartyMigotoHuntingOff": "オフ",
+  "thirdPartyMigotoHuntingOn": "オン",
+  "thirdPartyMigotoHuntingNoMarking": "オン（マーキングなし）",
+  "thirdPartyMigotoHuntingHint": "開発者向けモードです。シェーダーを順に切り替えて目的のものを探し、書き出せます。通常のプレイ時はオフにしてください。",
+  "thirdPartyMigotoMarkingMode": "マーキングモード",
+  "thirdPartyMigotoMarkingModeHint": "ハンティング中のシェーダーの表示方法を指定します。スキップ（変更なし）、オリジナル、ピンク、モノクロから選べます。",
+  "thirdPartyMigotoMarkingSkip": "スキップ",
+  "thirdPartyMigotoMarkingOriginal": "オリジナル",
+  "thirdPartyMigotoMarkingPink": "ピンク",
+  "thirdPartyMigotoMarkingMono": "モノクロ",
+  "thirdPartyMigotoVerboseOverlay": "詳細オーバーレイ",
+  "thirdPartyMigotoVerboseOverlayHint": "3DMigoto の詳細な状態を画面に表示します。デバッグ時に便利ですが、通常のプレイ時は表示が多くなります。",
+  "thirdPartyMigotoCacheShaders": "シェーダーをキャッシュ",
+  "thirdPartyMigotoCacheShadersHint": "コンパイル済みシェーダーを次回以降の起動でも再利用します。シェーダー修正のデバッグ時にのみオフにしてください。",
+  "thirdPartyMigotoCheckForegroundWindow": "ゲームが前面にあるときだけフック",
+  "thirdPartyMigotoCheckForegroundWindowHint": "ゲームウィンドウがアクティブな間だけオーバーレイとホットキーを有効にします。",
+  "thirdPartyConfigApplied": "設定を保存しました。",
+  "thirdPartyConfigNoIni": "設定ファイルがまだありません。インストール時に作成されます。",
+  "tabSectionGeneral": "一般",
+  "tabSectionConfig": "設定",
+  "tabSectionMods": "MOD",
+  "tabDividerConfig": "設定",
+  "tabDividerMods": "MOD",
+  "infoBarVersionPrefix": "YP ランチャー ",
+  "infoBarLogs": "ログ",
+  "infoBarFaq": "FAQ",
+  "infoBarWhatsNew": "新着情報",
+  "infoBarShortcut": "ショートカット",
+  "tooltipFaq": "他の MOD も必要ですか？",
+  "chipLodModOn": "LOD MOD EXT オン",
+  "chipLodModOff": "LOD MOD EXT オフ",
+  "chipReShade": "ReShade",
+  "chipNoTextures": "テクスチャなし",
+  "chipNoMods": "MOD なし",
+  "chipNoCutsceneMod": "カットシーン MOD なし",
+  "chipTexturesCount": "テクスチャ（{details}）",
+  "@chipTexturesCount": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "chipModsCount": "{count, plural, other{MOD {count} 件}}",
+  "@chipModsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chipInjectedCount": "{count} 件を注入",
+  "@chipInjectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chipSkRes": "SK_Res",
+  "chipCutsceneMod": "カットシーン MOD（{width}×{height} {codec}）",
+  "@chipCutsceneMod": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "codec": {
+        "type": "String"
+      }
+    }
+  },
+  "warningPluginLoadingDisabled": "プラグインの読み込みが無効なため、YoRHa Protocol のワークスペースは読み込まれません",
+  "warningReShadeDisabled": "ReShade の自動読み込みは無効です",
+  "warningTextureInjectionDisabled": "テクスチャの注入は無効です",
+  "lodModDescription": "NAMS に組み込まれた画質改善パッチです。emoose 氏の Automata-LodMod をもとに多くの機能を拡張したことから「Ext」と名付けられました。LOD の急な切り替わりを抑え、影とアンビエントオクルージョンを鮮明にし、草木を含むすべてのオブジェクトに影を描画します。手動カリングを無効にしてオブジェクトの急な出現・消失を防ぎ、画面周辺の減光も除去します。さらに、カスケードシャドウとカスケード別のぼかし、刷新したブルーム、グローバルイルミネーション、イベント時の保護機能付き FPS 上限解除、FXAA、描画解像度の調整、高解像度のマップグリッドを追加します。",
+  "comparisonResolutionNote": "このタブの比較画像はすべて 2560×1440 で撮影しました。",
+  "namsDescription": "NAMS は NieR:Automata を実行する MOD ローダーです。自身のプロセス内でゲームを起動し、実行時に MOD を読み込み、ここで指定したエンジン設定を適用します。検証、コンテンツ機能、プラグイン・ReShade・3DMigoto の読み込みを設定できます。",
+  "yorhaProtocolDescription": "YP Devkit（YoRHa Protocol）は NAMS が読み込む MOD 制作・開発用プラグインです。F1 で開くゲーム内オーバーレイには、当たり判定・ライト・ボーンの可視化、フリーカメラ、フォトモード、エンティティやアイテムの生成、HAP スクリプトツリーなど、すべてのツールがそろっています。このタブではキー割り当て、ワークスペースの機能、チート、敵ランダマイザーを設定できます。いずれもゲーム内で変更できます。",
+  "dropModelModHere": "モデル MOD のフォルダーかアーカイブをここにドロップ",
+  "dropReleaseHint": "離してドロップ",
+  "dropToInstall": "ドロップしてインストール",
+  "orClickToBrowse": "またはクリックして選択",
+  "mixedModDetected": "複数の種類を含む MOD を検出しました",
+  "noOutfitsInstalled": "衣装はまだインストールされていません",
+  "defaultNoMod": "デフォルト（MOD なし）",
+  "clearAllStartupOutfits": "起動時の衣装設定をすべて解除",
+  "removeOutfitTitle": "衣装を削除しますか？",
+  "noModelFoundError": "モデルが見つかりません。pl000d.dat/.dtt（2B）、pl010d.dat/.dtt（A2）、pl020d.dat/.dtt（9S）のいずれかが必要です。",
+  "unsupportedArchiveFormat": "このアーカイブ形式には対応していません。",
+  "extractingArchive": "アーカイブを展開中…",
+  "extractingArchivePercent": "展開中 · {percent}%",
+  "@extractingArchivePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "extractingArchivePercentFile": "展開中 {percent}% · {file}",
+  "@extractingArchivePercentFile": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneScanningArchive": "アーカイブ内の movie フォルダーを検索中…",
+  "cutsceneCopyingFile": "コピー中 {current}/{total} · {name}",
+  "@cutsceneCopyingFile": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneCopyingFileBytes": "コピー中 {current}/{total} · {name}（{mbDone} / {mbTotal} MB）",
+  "@cutsceneCopyingFileBytes": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "mbDone": {
+        "type": "String"
+      },
+      "mbTotal": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToExtractArchive": "アーカイブの展開に失敗しました。",
+  "extractFailedDiskFull": "一時フォルダーのあるドライブの空き容量が不足しているため、展開できませんでした。空き容量を確保してもう一度お試しください。",
+  "textureDeleteConfirmTitle": "テクスチャパックを削除しますか？",
+  "textureDeleteConfirmBody": "nams/inject/textures/ から {name} を完全に削除しますか？ この操作は取り消せません。",
+  "@textureDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "textureDeleteLabel": "削除",
+  "busyDeletingTexture": "テクスチャパックを削除中…",
+  "busyDeletingCutscene": "カットシーン MOD を削除中…",
+  "busyCloseTitle": "処理中",
+  "busyCloseBody": "ランチャーはファイルのインストール、削除、または展開を行っています。今閉じると、破損したファイルや不完全なファイルが残ることがあります。処理が完了するまで待つか、強制終了を選んでください。",
+  "busyCloseForce": "強制終了",
+  "extractFailedDetail": "展開に失敗しました：{detail}",
+  "@extractFailedDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "noOutfitsInstalledNotif": "インストール済みの衣装はありません。",
+  "dialogSelectModFolder": "モデル MOD のフォルダーを選択",
+  "dialogNameOutfitShown": "衣装を切り替えるときに、ゲーム内にこの名前が表示されます。",
+  "dropTextureHere": "テクスチャのフォルダーかアーカイブをここにドロップ",
+  "installedToTextures": "インストール先：nams/inject/textures/",
+  "texturesPackNameTitle": "パック名を入力",
+  "installingTextures": "テクスチャをインストール中…",
+  "textureDropAnalyzing": "ドロップされたファイルを解析中…",
+  "textureDropNoDds": "ドロップされたファイルに .dds テクスチャが見つかりません。.dds ファイルのみ対応しています。",
+  "cutsceneDropAnalyzing": "ドロップされたファイルを解析中…",
+  "cutsceneDropNoUsm": "ドロップされたファイルに .usm 形式のカットシーンが見つかりません。",
+  "modDropAnalyzing": "ドロップされたファイルを解析中…",
+  "modDropNotAMod": "NAMS MOD として認識できません。entities/、wax/、data/、mod.toml のいずれかを含むフォルダーまたはアーカイブをドロップしてください。",
+  "modDropMisroutedCutscenes": "単体のカットシーン MOD のようです。「カットシーン」タブにドロップしてください。カットシーンを同梱する場合は、entities/ または mod.toml を含む MOD に入れてください。",
+  "modSideInstalledTextures": "同梱のテクスチャパックも nams/inject/textures/ にインストールしました：{names}",
+  "@modSideInstalledTextures": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "modLooseUnpairedWarning": "インストールしましたが、一部のファイルには対になるオリジナルの .dat または .dtt がありません：{names}。MOD が正常に動作しない場合があります。",
+  "@modLooseUnpairedWarning": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "modBundledTexturesLabel": "同梱テクスチャ",
+  "modBundledCutscenesLabel": "同梱カットシーン",
+  "textureBundledWithMod": "同梱元の MOD：{modId}",
+  "@textureBundledWithMod": {
+    "placeholders": {
+      "modId": {
+        "type": "String"
+      }
+    }
+  },
+  "modUninstallAlsoTexturesLabel": "同梱のテクスチャパックも削除する：{names}",
+  "@modUninstallAlsoTexturesLabel": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "noTextures": "テクスチャなし",
+  "noTexturesInstalled": "インストール済みのテクスチャはありません",
+  "textureConflictHint": "両方の MOD が読み込まれますが、一部の変更対象が重複しています。優先したい MOD を上に移動してください。",
+  "noConflictsFound": "競合は見つかりませんでした。各 MOD は独立して読み込まれます。",
+  "selectTextureFiles": "テクスチャファイルまたはアーカイブを選択",
+  "noTextureFilesFound": "テクスチャファイル（.dds、.png、.tga）が見つかりません",
+  "cheatsAppliedNote": "ゲーム起動時に一度だけ適用されます。",
+  "cheatsNeedFirstPlaythroughOff": "初回プレイモードがオフのときだけ適用されます。",
+  "wipLabel": "開発中",
+  "dropCutsceneHere": "カットシーン MOD のフォルダーまたはアーカイブをここにドロップ",
+  "cutsceneMovieHint": "MOD には .usm ファイルの入った movie/ フォルダーが必要です",
+  "cutsceneNamingTitle": "カットシーン MOD の名前を入力",
+  "removeCutsceneModTitle": "カットシーン MOD を削除しますか？",
+  "noCutsceneModsInstalled": "カットシーン MOD はまだインストールされていません",
+  "cutsceneHowItWorks1": "カスタムカットシーンは data/movie/ の代わりに nams/cutscenes/ から読み込まれます。",
+  "cutsceneHowItWorks2": "カスタムファイルが見つからない場合や破損している場合は、元のカットシーンを再生します。",
+  "cutsceneBannerTitle": "カットシーン MOD は元のゲームファイルを変更しません",
+  "cutsceneStructurePath": "nams/cutscenes/<mod_name>/movie/<filename>.usm",
+  "cutsceneFolderNameLimit": "フォルダー名は27文字までです。",
+  "cutsceneMigrationTitle": "data/movie/ でカスタムカットシーンを検出しました",
+  "cutsceneMigrationBody": "data/movie/ 直下にカスタムカットシーンのファイルが {count, plural, =1{1 個} other{{count} 個}} 見つかりました。この方法では元のファイルが恒久的に上書きされます。次回からはこのタブでインストールしてください。カスタムファイルを読み込めなくても、元のカットシーンを再生できます。",
+  "@cutsceneMigrationBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMovieFolderFound": ".usm ファイルの入った movie/ フォルダーが見つかりません。",
+  "noUsmFilesFound": "MOD 内に .usm ファイルが見つかりません。",
+  "onboardingWelcomeTitle": "NAMS と YoRHa Protocol",
+  "onboardingWelcomeSubtitle": "NAMS は NieR:Automata に MOD やプラグインを読み込みます。ランチャーでは MOD プロファイルの管理、衣装の3Dプレビュー、テクスチャやカットシーンの設定ができます。\n\nYoRHa Protocol 開発キットでは、ゲームオブジェクトの調査、エンティティの生成、独自のコンテンツの作成ができます。まずはゲームのインストール先を指定してください。",
+  "onboardingSelectTitle": "NieR:Automata のインストール先を選択",
+  "onboardingSearchingDrives": "すべてのドライブをスキャン中…",
+  "onboardingSearchingNier": "NieR:Automata を検索中…",
+  "onboardingSelectInstallation": "インストール先を選択",
+  "onboardingFirstPlaythroughTitle": "今回が初めてのプレイですか？",
+  "onboardingFirstPlaythroughHint": "初回プレイではネタバレを含む機能を非表示にできます。",
+  "onboardingFirstYes": "はい、ネタバレを含む機能を隠す",
+  "onboardingFirstNo": "いいえ、すべて表示する",
+  "onboardingMigrationAskTitle": "以前に NieR:Automata で MOD を使用しましたか？",
+  "onboardingMigrationAskBody": "以前の設定を自動で検出します。",
+  "onboardingMigrationYes": "はい",
+  "onboardingMigrationNo": "いいえ",
+  "onboardingMigrationResultsTitle": "検出結果",
+  "onboardingMigrationResultsBody": "",
+  "onboardingMigrationNothingFound": "既存の MOD や設定は見つかりませんでした。",
+  "onboardingMigrationActionReshadeKept": "無効にしました。NAMS には被写界深度機能が内蔵されています。必要に応じて NAMS の設定で再度有効にできます。",
+  "onboardingMigrationActionReshadeIncompatible": "アドオン版または ImGui 版です。置き換えるか削除してください。",
+  "onboardingMigrationActionTextures": "自動で読み込まれます。",
+  "onboardingMigrationActionLodMod": "LodMod.ini をインポートしました。",
+  "onboardingMigrationActionSkRes": "自動で検出されます。",
+  "onboardingMigrationActionNaiom": "NAIOM の設定は NAMS に自動でインポートされます。その後、古い NAIOM ファイル（dinput8.dll、NAIOM.ini）は削除できます。",
+  "onboardingMigrationActionCutscenes": "組み込み済みです。",
+  "onboardingMigrationActionExistingMods": "すでにインストールされているので、そのまま使用します。",
+  "onboardingMigrationLabelExistingMods": "nams/mods/ 内の MOD：{count, plural, other{{count} 件}}",
+  "@onboardingMigrationLabelExistingMods": { "placeholders": { "count": { "type": "int" } } },
+  "onboardingModInstallAskTitle": "ゲームの起動前に MOD をインストールしますか？",
+  "onboardingModInstallAskBody": ".zip ファイルやフォルダーからインストールできます。テクスチャパックにも対応しています。\n（カットシーンは後で専用のタブからインストールしてください。）",
+  "onboardingModInstallYes": "はい、今すぐインストールする",
+  "onboardingModInstallSkip": "いいえ、今はスキップする",
+  "onboardingModInstallTitle": "最初の MOD を追加",
+  "onboardingModInstallBody": ".zip、.7z、フォルダーに対応しています。",
+  "onboardingModInstallSubBody": "元のゲームファイルは変更されません。",
+  "onboardingModInstallBusy": "インストール中…",
+  "onboardingModInstallInspecting": "MOD を確認中…",
+  "onboardingModInstallExtractingPercent": "展開中… {percent}%",
+  "@onboardingModInstallExtractingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingModInstallExtractingFile": "展開中 {percent}% — {file}",
+  "@onboardingModInstallExtractingFile": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingModInstallNotAMod": "有効な NAMS MOD として認識できません。mod.toml または対応するデータ構成を含む .zip または .7z ファイルであることを確認してください。",
+  "onboardingTexturePackChip": "{name}（テクスチャパック）",
+  "@onboardingTexturePackChip": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "onboardingModInstallFailed": "インストールに失敗しました：{reason}",
+  "@onboardingModInstallFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitGuideTitle": "新しい衣装の着用方法",
+  "outfitGuideIntro": "「{name}」をインストールしました。次の3つの方法で着替えられます。",
+  "@outfitGuideIntro": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "outfitGuideWardrobeTitle": "YoRHa Protocol のワードローブ",
+  "outfitGuideWardrobeBody": "ゲーム内で {key} を押して YoRHa Protocol を開き、左上のワードローブアイコンをクリックして衣装を選んでください。",
+  "@outfitGuideWardrobeBody": {
+    "placeholders": {
+      "key": {"type": "String"}
+    }
+  },
+  "outfitGuideNpcTitle": "Multi-Outfit NPC",
+  "outfitGuideNpcBody": "レジスタンスキャンプで Multi-Outfit NPC に話しかけ、衣装を選んでください。",
+  "outfitGuideNpcLink": "Multi-Outfit NPC を入手",
+  "outfitGuideDefaultTitle": "ゲーム開始時から着用する",
+  "outfitGuideDefaultBody": "MOD マネージャーで MOD を選び、キャラクターの横にある星をクリックしてください。次回以降、ゲーム開始時からその衣装を着用します。NAMS タブで「デフォルト衣装」を有効にする必要があります。",
+  "outfitGuideCompatNote": "この MOD の衣装はアイテムとしても追加されるため、ショップで購入したり、所持アイテムから装備したりできます。",
+  "outfitGuideDone": "わかりました",
+  "onboardingModInstallNoGameDir": "ゲームフォルダーが選択されていません。前の画面に戻り、インストール先を選択してください。",
+  "onboardingModInstallInstalledHeader": "インストール済み：",
+  "onboardingModInstallSkipButton": "スキップ",
+  "onboardingModInstallDoneButton": "完了",
+  "onboardingModInstallPickerTitle": "MOD（.zip、.7z）を選択するか、フォルダーを開く",
+  "onboardingModInstallFolderPickerTitle": "MOD フォルダーを選択",
+  "onboardingReadyTitle": "準備ができました！",
+  "onboardingCreateShortcut": "デスクトップにショートカットを作成",
+  "onboardingFirstPlaythroughSpoilerFree": "初回プレイ（ネタバレなし）",
+  "onboardingFullAccess": "すべての機能を使用",
+  "detectionReShade": "ReShade",
+  "detectionHDTextures": "HD テクスチャ",
+  "detectionLodMod": "LOD Mod（Automata-LodMod）",
+  "detectionSkRes": "Special K テクスチャ（SK_Res）",
+  "detectionNaiom": "NAIOM",
+  "detectionCutscenes": "カットシーン MOD（nams/cutscenes）",
+  "detectionCustomMovie": "data/movie/ 内のカスタムカットシーン",
+  "detectionDetected": "検出済み",
+  "detectionReShadeIncompatible": "非対応（アドオン版／ImGui 版）",
+  "detectionNotFound": "見つかりません",
+  "detectionNoneFound": "見つかりませんでした",
+  "detectionLodModMigrated": "検出済み（NAMS に移行しました）",
+  "detectionSkResAuto": "検出済み（自動で読み込みます）",
+  "detectionNaiomPending": "検出済み（設定を自動でインポートします）",
+  "detectionNoneInstalled": "インストールされていません",
+  "detectionCustomMovieHint": "検出済み（読み込みに失敗した際に元の映像を再生できるよう、nams/cutscenes/ の使用をおすすめします）",
+  "detectionInstalled": "インストール済み",
+  "detectionCustomFilesDetected": "カスタムファイルを検出",
+  "detectionMigratedIntoNams": "NAMS に移行済み",
+  "detectionLoadedAutomatically": "自動読み込み",
+  "detectionMigrationComingSoon": "設定を自動でインポート",
+  "detectionNotSet": "未設定",
+  "labelGame": "ゲーム",
+  "labelMode": "モード",
+  "labelDlc": "DLC",
+  "labelNoDlc": "DLC なし",
+  "searchingForNier": "NieR:Automata を検索中…",
+  "autoButton": "自動",
+  "nierFound": "NieR:Automata が見つかりました",
+  "selectInstallation": "インストール先を選択してください：",
+  "notYourGame": "お探しのインストール先ではありませんか？",
+  "searchAllDrives": "すべてのドライブを検索",
+  "selectManually": "手動で選択",
+  "notFoundTitle": "見つかりませんでした",
+  "notFoundMessage": "Steam から NieR:Automata が見つかりませんでした。すべてのドライブをスキャンしますか？ 最大30秒かかる場合があります。",
+  "scanDrives": "ドライブをスキャン",
+  "confirmInstallation": "このインストール先でよろしいですか？",
+  "cancelButton": "キャンセル",
+  "noSelectManually": "いいえ、手動で選択します",
+  "yesButton": "はい",
+  "installationsFoundTitle": "NieR:Automata のインストール先が見つかりました",
+  "validInstallations": "有効なインストール先（data フォルダーあり）：",
+  "withoutDataFolder": "data フォルダーなし：",
+  "noLogEntries": "ログの記録はありません",
+  "noLogMatches": "検索条件に一致するログはありません",
+  "logViewerTitle": "ログビューアー",
+  "logSearchPlaceholder": "レベル、モジュール、メッセージを検索…",
+  "logLiveBadge": "ライブ",
+  "logAutoScroll": "最新のログまで自動スクロール",
+  "entriesSuffix": "件",
+  "scrollToBottom": "末尾までスクロール",
+  "openLogsFolder": "ログフォルダーを開く",
+  "diagnosticsButton": "診断レポートを作成",
+  "diagnosticsSubtitle": "ゲームファイル、MOD、ReShade／3DMigoto、設定などの情報を収集し、サポートを求める際に共有できるレポートを作成します。",
+  "copyCommandTitle": "手動起動用のコマンド",
+  "copyCommandDesc": "ランチャーからゲームが起動しない場合は、NAMS のコマンドをコピーしてターミナルで実行してください。NAMS が失敗の理由を表示するので、原因をすばやく特定できます。",
+  "copyCommandButton": "コマンドをコピー",
+  "diagnosticsTitle": "診断結果の概要",
+  "diagnosticsCollecting": "診断情報を収集中…",
+  "diagnosticsCopy": "概要をコピー",
+  "diagnosticsCopied": "概要をクリップボードにコピーしました",
+  "diagnosticsSaveFull": "詳細レポートを保存",
+  "diagnosticsSavedAt": "詳細レポートを {path} に保存しました",
+  "@diagnosticsSavedAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "modsTutorialBack": "戻る",
+  "modsTutorialNext": "次へ",
+  "modsTutorialFinish": "わかりました",
+  "modsTutorialSkip": "スキップ",
+  "modsTutorialMenuInstall": "MOD のインストール方法",
+  "modsTutorialMenuProfiles": "プロファイルの使い方",
+
+
+
+  "modsTutorialHelpTooltip": "チュートリアルとヘルプ",
+
+  "modsTutorialInstallStep1Title": "MOD をここにドロップ",
+  "modsTutorialInstallStep1Body": "ここは**MOD マネージャー**タブです。キャラクターや衣装など、ゲームプレイを変更する MOD をインストールできます。\n\nNexus からダウンロードした `.zip`、`.7z`、`.rar` をここにドロップするか、クリックしてファイルを選んでください。ランチャーがアーカイブを展開し、構成を確認して適切な場所に配置します。自分で展開する必要はありません。\n\n**元のゲームファイルはそのままです。** MOD は別の `nams/` フォルダーに保存されるため、Steam から起動すればいつでも MOD なしで遊べます。",
+  "modsTutorialInstallStep3Title": "インストール済みの MOD",
+  "modsTutorialInstallStep3Body": "インストールしたすべての MOD がここに表示されます。\n\n**右側のスイッチ**で MOD の有効・無効を切り替えます。無効にしても MOD は削除されず、次回の起動時に MOD ローダーが読み込みをスキップします。\n\n**起動時にクラッシュしますか？** MOD を半分ずつ無効にして起動を繰り返すと、原因を絞り込めます。\n\n**警告バッジ**は、同じ衣装を書き換える場合など、MOD 同士の競合を示します。タイトル画面まで進めない場合は、まず競合を確認してください。",
+  "modsTutorialInstallStep4Title": "MOD の詳細",
+  "modsTutorialInstallStep4Body": "一覧で MOD をクリックすると、作者、バージョン、変更内容、他の MOD との競合、**同梱のテクスチャパックやカットシーン**がここに表示されます。\n\nMOD が動かないときに多いのは、*新しいバージョンの NAMS が必要*な場合や、*他の MOD と競合*している場合です。どちらもゲームを**起動する前**に確認できます。\n\n**アンインストール**をクリックすると、同梱コンテンツも含めて MOD を削除できます。",
+  "modsTutorialInstallStep5Title": "単体のテクスチャ MOD は「テクスチャ」タブへ",
+  "modsTutorialInstallStep5Body": "**テクスチャ専用の MOD**（HD アップスケールパックや色替えスキン）には専用のタブがあります。\n\nサイドバーの**テクスチャ**をクリックし、同じように `.zip` をドロップしてください。ランチャーが内容を判別します。\n\n**補足：**キャラクター MOD に*同梱*されているテクスチャは MOD と一緒に自動でインストールされます。「テクスチャ」タブを使うのは**単体のテクスチャパック**だけです。",
+  "modsTutorialInstallStep6Title": "カットシーン MOD は「カットシーン」タブへ",
+  "modsTutorialInstallStep6Body": "**カットシーン MOD**（HD カットシーンや差し替え動画）にも専用のタブがあります。\n\nサイドバーの**カットシーン**をクリックしてインストールしてください。\n\n**テクスチャと同じように**、キャラクター MOD に同梱されているカットシーンは自動でインストールされます。「カットシーン」タブを使うのは**単体のカットシーンパック**だけです。",
+  "modsTutorialInstallStep7Title": "「プレイ」をクリック",
+  "modsTutorialInstallStep7Body": "**ランチャー**タブに戻り、**プレイ**をクリックします。MOD ローダーはゲームを起動するたびに MOD を読み込むので、ランチャーの再起動は不要です。\n\n### ゲームがクラッシュする場合\n\n右下の**ログ**を開きます。通常は MOD ローダーの出力に問題のある MOD の名前が表示されるので、このタブに戻って無効にしてください。\n\n### すべて無効にしても解決しない場合\n\n過去に手動または別の MOD マネージャーで `.dat`／`.dtt` を `<gameDir>/data/` に直接配置していると、ゲームはそれらを引き続き読み込みます。MOD ローダーはこのようなファイルを検出したり無効にしたりできません。このランチャーは各 MOD を `nams/mods/<modId>/` に分けて保存し、元のゲームファイルを上書きしません。\n\n**ログ → 診断**を開き、*元の data/ に追加されたファイル*を確認してください。ここに表示されるのは以前のインストールで残ったファイルです。該当するフォルダーを `data/` の外に移すと、元の状態に戻せます。",
+
+  "modsTutorialProfilesStep1Title": "プロファイルの用途",
+  "modsTutorialProfilesStep1Body": "プロファイルを使うと、複数の MOD の組み合わせを個別に保存できます。\n\nたとえば、次のように使い分けられます。\n\n- **メイン**：普段のプレイで使う MOD を入れる。\n- **テスト**：新しい MOD を試す。\n\n新しく入れた MOD でゲームが動かなくなっても、**メイン**に戻せばすぐに遊べます。それぞれの MOD は混ざりません。\n\n**ポイント：**使用していないプロファイルの MOD は削除されません。元のプロファイルに切り替えると、また使えます。",
+  "modsTutorialProfilesStep2Title": "プロファイルを作成",
+  "modsTutorialProfilesStep2Body": "プロファイルバーの**新規**をクリックし、名前を入力して確定します。\n\n空のプロファイルが作成され、自動で切り替わります。以前のプロファイルの MOD はディスクに保存されたままです。\n\n新しいプロファイルに MOD をインストールしても、他のプロファイルには影響しません。",
+  "modsTutorialProfilesStep3Title": "切り替え・名前の変更・削除",
+  "modsTutorialProfilesStep3Body": "**切り替え**：ドロップダウンからプロファイルを選ぶと、表示される MOD の一覧がすぐに切り替わります。\n\n**名前の変更**：内容を保ったままプロファイル名を変更できます。\n\n**削除**：使用中でないプロファイルを完全に削除します。使用中のプロファイルや、最後に残ったプロファイルは削除できません。\n\n切り替えは一括で行われます。途中で問題が発生した場合は、自動で元の状態に戻ります。",
+  "modsTutorialProfilesStep4Title": "プロファイルごとに変わるものと共有されるもの",
+  "modsTutorialProfilesStep4Body": "**プロファイルごとに保存されるもの**\n\n- インストールした MOD\n- 各 MOD の有効・無効の状態\n- MOD に同梱されていたテクスチャ\n\n**すべてのプロファイルで共有されるもの**\n\n- 「テクスチャ」タブでインストールした単体のテクスチャパック\n- カットシーン MOD\n- プラグイン\n- ランチャーのすべての設定\n\nプロファイルを変更すると、その MOD 構成だけが切り替わります。共通の設定はそのまま使えます。",
+
+  "platformUnsupportedTitle": "このプラットフォームでは起動できません",
+  "platformUnsupportedLinux": "NieR:Automata は Windows 用のゲームです。Linux で実行するには互換レイヤーが必要です。\n\nProton 対応の Steam、または CrossOver／Wine をインストールしてください。NieR:Automata は Proton で動作します。互換環境を用意すると、このランチャーからゲームを起動できます。\n\n互換レイヤーのない Linux 環境では実行できません。",
+  "platformUnsupportedMacos": "NieR:Automata は Windows 用のゲームです。CrossOver／Wine 経由でランチャーを実行してください。過去には動作した例がありますが、最近の環境では再検証していません。互換レイヤーのない macOS 環境ではゲームを実行できません。\n\n別の方法で動作させた場合は、このランチャーを介さずにコマンドラインから直接実行してください。",
+  "playDisabledTooltip": "このプラットフォームでは起動できません",
+  "diagnosticsClose": "閉じる",
+  "diagnosticsSectionDataOverlay": "元の data/ に追加されたファイル（手動配置）",
+  "diagnosticsSectionExternalLegacy": "外部ツール・旧環境",
+  "diagnosticsSectionGameRootExtras": "ゲーム直下の追加ファイル（非標準）",
+  "diagnosticsSectionGameIdentity": "ゲームの識別情報",
+  "diagnosticsSectionNamsHealth": "NAMS の動作状態",
+  "diagnosticsSectionReshade": "ReShade",
+  "diagnosticsSectionMigoto": "3DMigoto",
+  "diagnosticsSectionTexturePacks": "テクスチャパック",
+  "diagnosticsSectionVanillaDrops": "元の data/ に配置されたファイル",
+  "diagnosticsSectionNonDefault": "初期値から変更された設定",
+  "diagnosticsSectionRecentIssues": "最近の NAMS の問題",
+  "diagnosticsSectionFindings": "診断結果",
+  "diagnosticsNoFindings": "問題は見つかりませんでした",
+  "diagnosticsExeVariant": "実行ファイル：{variant}",
+  "@diagnosticsExeVariant": { "placeholders": { "variant": { "type": "String" } } },
+  "diagnosticsExeUnsupported": "非対応のビルド",
+  "diagnosticsDlcPresent": "DLC",
+  "diagnosticsGameRunning": "実行中",
+  "diagnosticsNamsPresent": "NAMS.exe",
+  "diagnosticsMissingFiles": "不足しているファイル：{count, plural, =1{1 個} other{{count} 個}}",
+  "@diagnosticsMissingFiles": { "placeholders": { "count": { "type": "int" } } },
+  "diagnosticsInstalled": "インストール済み",
+  "diagnosticsEnabled": "有効",
+  "diagnosticsShadersMissing": "シェーダーが見つかりません",
+  "diagnosticsTexturePacksUnavailable": "NAMS からテクスチャ情報を取得できません",
+  "diagnosticsExtraFile": "追加",
+  "diagnosticsFileCount": "ファイル {count, plural, =1{1 個} other{{count} 個}}",
+  "@diagnosticsFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticsMoreItems": "…ほか {count} 件",
+  "@diagnosticsMoreItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refreshButton": "更新",
+  "tabModloaderLabel": "NAMS",
+  "tabYorhaLabel": "YoRHa Protocol",
+  "configEditorTitle": "設定エディター",
+  "changelogTitle": "更新情報",
+  "tipDragTextures": "テクスチャ MOD は「テクスチャ」タブに直接ドロップできます",
+  "tipHdCutscenes": "HD カットシーン MOD は自動で検出・設定されます",
+  "tipLodModPreviews": "LOD Mod Ext の設定には変更前後の比較画像があります",
+  "tipFaqButton": "YoRHa Protocol で置き換えられる MOD は「よくある質問」から確認できます",
+  "tipReShadeAuto": "ReShade は自動で検出されるため、手動での設定は不要です",
+  "tipFreecam": "YoRHa Protocol には保存スロット付きのフリーカメラが内蔵されています",
+  "tipCustomQuests": "カスタムクエストは今後のアップデートで追加予定です",
+  "sectionNams": "NAMS",
+  "sectionTextureInjection": "テクスチャ注入",
+  "sectionLodMod": "LOD Mod Ext",
+  "sectionLevelOfDetail": "詳細度（LOD）",
+  "sectionAmbientOcclusion": "アンビエントオクルージョン",
+  "sectionShadows": "シャドウ",
+  "sectionPostProcessing": "ポストプロセス",
+  "labelValidateModelData": "モデルデータを検証",
+  "tooltipValidateModelData": "ゲームは読み込み時にモデルデータを検証します。通常はエラーが発生しても通知されず、破損したデータを使い続けるため、モデルの消失や表示の乱れが起きることがあります。有効にすると、NAMS が検証結果をダイアログに表示し、どのモデルで何が問題だったのかを確認できます。",
+  "labelPreloadMaxDimension": "事前読み込みの最大解像度",
+  "tooltipPreloadMaxDimension": "起動時に RAM に読み込むテクスチャの最大サイズです。2048 が標準、4096 で最大 4K、16384 ですべてを事前に読み込みます。値を上げるとロード時間は長くなりますが、プレイ中のカクつきが減ります。",
+  "labelPreloadAllTextures": "すべてのテクスチャを事前に読み込む",
+  "tooltipPreloadAllTextures": "サイズにかかわらず、すべてのテクスチャを RAM に読み込みます。プレイ中にテクスチャの遅延表示で生じるカクつきを解消できますが、32 GB 以上の RAM が必要で、起動にもかなり時間がかかります。",
+  "labelEnableLodMod": "LodMod Ext を有効にする",
+  "tooltipEnableLodMod": "LodMod Ext による描画関連のパッチと処理の置き換えを一括で切り替えます。",
+  "labelLodMultiplier": "LOD 倍率",
+  "tooltipLodMultiplier": "モデルを簡略版に切り替える距離を調整します。0 は LOD 無効（最高画質、切り替えなし）。0.75 はカメラに近い位置から簡略版を使い、モデルが消える距離は標準のまま GPU 負荷を抑えます。1 は標準。10 は遠くまで精細に描画し、AO のにじみを軽減します。",
+  "lodMultiplierOptionQuality": "0 - 最高画質",
+  "lodMultiplierOptionPerformance": "0.75 - パフォーマンス優先",
+  "lodMultiplierOptionVanilla": "1 - ゲーム標準",
+  "lodMultiplierOptionFar": "10 - 遠方まで高精細",
+  "labelDisableManualCulling": "手動カリングを無効にする",
+  "tooltipDisableManualCulling": "特定の距離やカメラ角度でモデルや地形が突然消える現象を防ぎます。たとえば、橋を渡るとショッピングモールの内部が消えたり、キャンプの外の建物が消えたりする問題を修正します。誤って表示される一部の見栄えの悪い LOD モデルは除外されます。",
+  "labelDisableCameraCulling": "カメラ位置によるカリングを無効にする",
+  "tooltipDisableCameraCulling": "カメラを動かすと草や茂み、小物が消えたり再び現れたりする現象を防ぎます。元のマップでは、特定の位置からは見えないはずの物体を非表示にします。「高解像度マップグリッド」や「オブジェクトの出現距離」で視距離を伸ばすと、それらの物体も視界に入るため、表示の切り替わりが目立ちます。草の多い場所ではフレームレートが下がることがあります。すぐに反映されます。",
+  "labelLayoutSpawnRange": "オブジェクトの出現距離",
+  "tooltipLayoutSpawnRange": "草や茂み、がれきなどの小物がプレイヤーからどのくらいの距離で出現するかを設定します。標準は 100 m です。値を下げるとフレームレートを維持しやすくなりますが、小物は近づくまで現れません。値を上げると遠くの景色が豊かになりますが、草の多い場所ではフレームレートが下がります。変更は未出現の物体に適用されます。出現済みの物体は、そのエリアの読み込みが解除されるまで残ります。",
+  "labelLayoutSpawnEverything": "マップ上のすべてのオブジェクトを出現させる",
+  "tooltipLayoutSpawnEverything": "プレイヤーとの距離にかかわらず、マップの各エリアを読み込んだ時点ですべての草や茂み、小物を配置します。「オブジェクトの出現距離」は無視されます。配置は順番に行われるため、読み込み直後のエリアでは徐々に物体が増えていきます。草の多い場所ではフレームレートが下がります。",
+  "labelAoFullResolution": "フル解像度の AO",
+  "tooltipAoFullResolution": "アンビエントオクルージョン（AO）を半分の解像度からフル解像度に引き上げ、細い物体や細かい輪郭にも陰影を合わせます。GPU 負荷が上がります。ゲームのグラフィック設定でアンビエントオクルージョンを有効にしてください。すぐに反映されます。",
+  "labelShadowResolution": "シャドウ解像度",
+  "tooltipShadowResolution": "シャドウマップのテクスチャサイズです。値を上げると影が鮮明になりますが、GPU 負荷が上がります。2048 が標準、4096 で画質向上、8192 で非常に鮮明になります。2 の累乗で指定してください。影の鮮明さは解像度と描画距離の両方で決まり、同じ解像度では距離を伸ばすほど精細さが下がります。",
+  "labelDistanceMultiplier": "描画距離の倍率",
+  "tooltipDistanceMultiplier": "シーンごとの影の描画距離に掛ける倍率です。2.0 では通常の2倍の距離まで影が見えます。標準は 1.0 です。倍率をそのまま反映するには以下の最小値と最大値を無効にしてください。値を指定すると倍率適用後の範囲を制限できます。",
+  "labelDistanceMinimum": "最小描画距離",
+  "tooltipDistanceMinimum": "影の描画距離の下限です。0 で無効（下限なし）。解像度 8192 で約 70 に設定すると、標準と同程度の画質を保ちながら影の描画距離を大きく伸ばせます。",
+  "labelDistanceMaximum": "最大描画距離",
+  "tooltipDistanceMaximum": "影の描画距離の上限です。0 で無効（上限なし）。ゲーム標準の描画距離でパフォーマンスに問題がある場合に設定してください。",
+  "labelDistancePss": "PSS 距離",
+  "tooltipDistancePss": "PSS による影の分布を有効にし、画質のばらつきを抑えます。0 で無効。エリアによってはきれいに見えますが、ぼやけて見えることもあります。他の距離設定より大幅に大きな値を指定してください（広い屋外では約 1500）。",
+  "labelFilterStrengthBias": "影フィルター強度の補正",
+  "tooltipFilterStrengthBias": "シーンごとの影のぼかし強度を調整します。0 で無効、-1 で影がくっきりし、正の値で柔らかくなります。元の強度はエリアによって異なり、森林では柔らかめです。最小値や最大値を組み合わせて、調整範囲を制限できます。",
+  "labelFilterStrengthMin": "影フィルター強度の最小値",
+  "tooltipFilterStrengthMin": "すべてのエリアに影フィルター強度の下限を設定します。0 で無効。標準値はシーンによって異なります（通常は約 4）。一部のエリアで影がくっきりしすぎるのを防げます。",
+  "labelFilterStrengthMax": "影フィルター強度の最大値",
+  "tooltipFilterStrengthMax": "すべてのエリアに影フィルター強度の上限を設定します。0 で無効。標準値はシーンによって異なります（通常は約 4）。一部のエリアで影がぼやけすぎるのを防げます。",
+  "labelHqShadowModels": "高品質な影用モデル",
+  "tooltipHqShadowModels": "静止した低品質のモデルの代わりに、リアルタイムの高品質モデルで影を描画します。たとえば木の影が風で揺れるようになります。実験的機能です。廃墟都市では良好ですが、一部のエリアで問題が起きる可能性があります。",
+  "labelForceAllShadowModels": "すべてのモデルに影を付ける",
+  "tooltipForceAllShadowModels": "岩などの小物を含むすべてのモデルに影を付けます。草には「草の影」が必要です。実験的機能のため、まれに見えないモデルにも影が付く可能性がありますが、これまでに問題は確認されていません。",
+  "labelShadowForceAllFilters": "除外するメッシュ",
+  "tooltipShadowForceAllFilters": "指定した名前のメッシュを含むモデルは、「すべてのモデルに影を付ける」が有効でも元の影設定を使用します。名前は大文字と小文字を区別せず、完全一致で判定します。すぐに反映されます。",
+  "shadowForceAllFiltersAdd": "メッシュを追加",
+  "shadowForceAllFiltersEmpty": "除外なし。「すべてのモデルに影を付ける」が全モデルに適用されます。",
+  "labelGrassShadows": "草の影",
+  "tooltipGrassShadows": "草など、オブジェクト設定で影が無効になっている物体にも影を付けます。すぐに反映されます。",
+  "labelDisableVignette": "周辺減光を無効にする",
+  "tooltipDisableVignette": "画面の周辺を暗くする効果を取り除きます。一部のロード画面ではテクスチャ自体にこの効果が含まれているため、暗さが残ることがあります。",
+  "configAppliesOnRestart": "再起動後に反映",
+  "configAppliesLive": "すぐに反映",
+  "dropZoneBrowseFolder": "またはフォルダーを選択",
+  "labelGiEnabled": "グローバルイルミネーションを有効にする",
+  "tooltipGiEnabled": "FAR で「グローバルイルミネーション」と呼ばれる処理では、読み込んだすべての反射キューブマップを毎フレーム、ピクセル単位で調べて、近いものを選びます。有効にするとカメラに近いものだけを調べます。FAR は読み込み順で候補を減らすため、近くのキューブマップが外れて手前の表面が暗く、くすむことがあります。この設定では近いものを優先して残すため、手前の明るさと反射を保ったまま処理を軽くできます。遠くの反射だけが粗くなります。すぐに反映されます。",
+  "labelGiWorkgroupSize": "保持する反射キューブマップ数",
+  "tooltipGiWorkgroupSize": "ピクセル単位の処理に残す、カメラに近い反射キューブマップの数です。128 でゲーム標準と同じ数を保持します。64、32、16 と減らすほど処理は軽くなり、遠くの反射は粗くなります。",
+  "labelGiMinLightExtent": "GI の最小光源サイズ",
+  "tooltipGiMinLightExtent": "遠くの小さな光源を GI の計算から除外します。0.0 は除外なし（すべての光源を使用）、0.5 は積極的に除外します。範囲は 0.0～1.0 です。",
+  "cardExperimental": "実験的機能",
+  "cardBloom": "ブルーム",
+  "configParseErrorTitle": "{file} を読み込めませんでした",
+  "@configParseErrorTitle": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "configParseErrorBody": "TOML の構文が正しくありません。ランチャーには初期値が表示されます。構文を正しく読み取れるようになるまで、このファイルには書き込みません。テキストエディターで修正して保存すると、自動で読み込み直します。",
+  "subheadingHighGrids": "高解像度マップグリッド",
+  "highGridsWipTitle": "開発中",
+  "highGridsWipBody": "この機能は開発中です。リング数が多い場合のカリングルールが未完成のため、遠くのグリッドに別の場所のマップの一部が表示されることがあります。",
+  "highGridsWipContribute": "ルールの追加にご協力ください。以下のリストにはまだ未設定の項目があります。YP Devkit の Map Manager → Mesh Picker を使うと、ゲーム内でメッシュとグリッド ID を選んで、そのままルールに入力できます。",
+  "subheadingFrameRate": "フレームレート",
+  "subheadingRendering": "レンダリング",
+  "bloomReferenceVanilla": "ゲーム標準",
+  "bloom2017Button": "2017年版のブルームを適用",
+  "bloom2017Tooltip": "「ブルームの基準高さ」を 900 に設定し、2017年版と同じ広がりにします。解像度を変えても広がりが一定に保たれ、高解像度でのちらつきを抑えます。「ブルームのぼかし幅」は変更しません。すぐに反映されます。",
+  "labelBloomReferenceHeight": "ブルームの基準高さ",
+  "tooltipBloomReferenceHeight": "高解像度でのブルームのちらつきを抑えます。0 は2021年版の標準動作で、ブルームの各層が解像度に合わせて拡縮されるため、明るい輪郭がちらつきます。900 では、どの解像度でも2017年版と同じ広がりになります。設定範囲は 360～4320 です。",
+  "labelBloomKernelReferenceHeight": "ブルームのぼかし幅",
+  "tooltipBloomKernelReferenceHeight": "ぼかし幅を計算する際の基準の高さです。0 はゲーム標準で、高解像度では画面に対するぼかしの幅が小さくなります。他の値を指定すると、どの解像度でも指定した高さに応じた幅に固定されます。レンダーターゲットをフルサイズに保てるので、「ブルームの基準高さ」の代わりにも使えます。設定範囲は 360～4320 です。",
+  "labelBloomExtraBlur": "ブルームの追加ぼかし",
+  "tooltipBloomExtraBlur": "ぼかしの処理を追加し、光のにじみを広く明るくします。0.1 刻みで調整でき、0 はゲーム標準です。",
+  "bloomDropLevelsOff": "オフ",
+  "bloomDropLevelsWidest": "最も広い層",
+  "bloomDropLevelsTwoWidest": "広い方から2層",
+  "labelBloomDropCoarseLevels": "広域のブルーム層を除去",
+  "tooltipBloomDropCoarseLevels": "ちらつきや明滅の目立つブルーム層を取り除き、光源の周りの小さな輝きは残します。0 はゲーム標準、1 は最も広い層を、2 は広い方から2層を取り除きます。Void の Bloom Fix を基にしています。",
+  "labelHighGridsEnabled": "高解像度マップグリッドを有効にする",
+  "tooltipHighGridsEnabled": "プレイヤーの周囲で高解像度のまま読み込むマップ範囲を広げます。標準では7グリッドだけを読み込み、それ以外は低解像度の地形として描画します。追加グリッドも描画するため、メモリ使用量とロード時間が増え、フレームレートが下がります。カリングルールは開発中です。有効にすると「手動カリングを無効にする」もオンになり、無効にするとそちらもオフに戻ります。「カメラ位置によるカリングを無効にする」がオフの場合は、それもオンになります。",
+  "labelHighGridsRings": "グリッドのリング数",
+  "tooltipHighGridsRings": "周囲に読み込む高解像度グリッドの六角形のリング数です。1 は標準の7グリッド、2 は19、3 は37、4 は61です。1グリッドあたり約 100 MB のヒープを使うため、リング数を増やすと必要なメモリとロード時間が大きく増えます。描画する地形も増え、フレームレートが下がります。検証済みの値は 4 です。",
+  "labelHighGridsRoomRings": "部屋ごとのリング数",
+  "tooltipHighGridsRoomRings": "指定した部屋のリング数を減らします。水没都市のような閉じたエリアでは、周囲を読み込みすぎると別の場所の地形まで見えてしまいます。全体で設定したリング数を超えることはできません。",
+  "labelHighGridsBlockedInRoom": "部屋ごとに除外するグリッド",
+  "tooltipHighGridsBlockedInRoom": "指定した部屋にいる間、読み込まないグリッドです。本来は見えないはずの位置から特定のグリッドが見えてしまう場合に使います。グリッド ID はグリッド番号の16進表記の下4桁なので、すべてのストーリーフェーズに適用されます。",
+  "labelHighGridsBlockedFromGrid": "現在地のグリッドごとに除外するグリッド",
+  "tooltipHighGridsBlockedFromGrid": "特定のグリッドに立っている間だけ、読み込まないグリッドを指定します。部屋全体から除外すると範囲が広すぎる場合に使います。",
+  "labelSkipStartupLogos": "起動時のロゴをスキップ",
+  "tooltipSkipStartupLogos": "ゲームのロード中に流れるプラチナゲームズとスクウェア・エニックスのロゴ映像をスキップします。ロード処理には影響しません。標準でもボタン操作でスキップできます。",
+  "labelShadowCascades": "シャドウカスケード数",
+  "tooltipShadowCascades": "4 がゲーム標準です。8 では遠方用のカスケードを4つ追加します（実験的機能）。8 の場合、シャドウアトラスは 4×4 に分割され、各カスケードの解像度は設定したシャドウ解像度の4分の1になります。必要に応じてシャドウ解像度を上げてください。",
+  "labelShadowCascadeRange": "カスケードの範囲",
+  "tooltipShadowCascadeRange": "追加した4つのカスケードが標準の影の描画距離よりどれだけ遠くまで届くかを設定します。",
+  "labelShadowBlurScale": "カスケードごとの影のぼかし",
+  "tooltipShadowBlurScale": "近くから遠くまでの各カスケードについて、ゲーム標準のぼかしに掛ける倍率です。1.0 は変更なし。0.5 はぼかしが半分になり、接地部分の影がくっきりします。すぐに反映されます。",
+  "labelDisableHdr": "HDR を無効にする",
+  "tooltipDisableHdr": "HDR ディスプレイでも SDR でプレイします。Special K の HideHDRSupport と同じ機能です。HDR で色が白っぽく見える場合に有効にしてください。すぐに反映されますが、スワップチェーンの再構築に少し時間がかかり、その間フレームレートが下がることがあります。反映されない場合はゲームを再起動してください。",
+  "labelRenderScale": "レンダリング倍率",
+  "tooltipRenderScale": "内部解像度を変更します（実験的機能）。2.0 では画面解像度の縦横2倍で描画してから縮小し、輪郭のギザギザやちらつきを大幅に抑えます。0.5 では縦横半分で描画して拡大するため、映像はぼやけますが GPU の処理量は4分の1になり、低性能な GPU に適しています。GPU 負荷は倍率の2乗に比例します。すべての画面モードで使用可能です。すぐに反映されますが、スワップチェーンの再構築に少し時間がかかり、その間フレームレートが下がることがあります。反映されない場合はゲームを再起動してください。",
+  "labelFxaa": "FXAA",
+  "tooltipFxaa": "負荷の小さい方法で輪郭のギザギザを抑えます。ゲーム内のアンチエイリアスをオフにして使用してください。すぐに反映されます。",
+  "labelMsaaPrepassFix": "MSAA の黒い斑点を修正",
+  "tooltipMsaaPrepassFix": "ゲーム内のアンチエイリアス（MSAA）が有効なときに、葉や草、髪に現れる黒い斑点を修正します。追加の負荷はありません。すぐに反映されます。",
+  "labelMsaaShadowMaskFix": "MSAA の明るい縁取りを修正",
+  "tooltipMsaaShadowMaskFix": "ゲーム内のアンチエイリアス（MSAA）が有効なときに、影に入ったキャラクターや物体の輪郭が明るくなる現象を修正します。追加の負荷はありません。すぐに反映されます。",
+  "subheadingMsaaPerformance": "MSAA のパフォーマンス改善（実験的機能）",
+  "labelMsaaPerPixel": "マテリアルをピクセル単位でシェーディング",
+  "tooltipMsaaPerPixel": "ゲーム内のアンチエイリアス（MSAA）が有効な場合、通常はサンプルごとにマテリアルをシェーディングするため、8x MSAA では各モデルを8回処理します。この機能を使うと、ピクセルごとに1回だけシェーディングし、MSAA は輪郭だけを滑らかにします。「MSAA の明るい縁取りを修正」が必要です。すぐに反映されます。",
+  "labelMsaaPerPixelTerrain": "地形のマテリアルにも適用",
+  "tooltipMsaaPerPixelTerrain": "パフォーマンス改善が最も大きい部分です。濡れた地面が通常より強く、一瞬明るくちらつくことがあります。それが気にならなければ、MSAA の負荷を最も大きく軽減できます。すぐに反映されます。",
+  "labelConstantBufferDedup": "未変更のシェーダーパラメーターをスキップ",
+  "tooltipConstantBufferDedup": "描画のたびに、座標変換、マテリアル設定、光量などの小さなパラメーターブロックが参照されます。元のゲームは、値が同じでも毎フレームすべてを数千回に分けて GPU に再送します。変更のないブロックを除外する比較処理は元からありますが、実行されていません。この設定で不要な転送（全体の約半数）を省き、パフォーマンスを改善します。すぐに反映されます。",
+  "labelConstantBufferUploadOnBind": "描画時にのみシェーダーパラメーターを転送",
+  "tooltipConstantBufferUploadOnBind": "元のゲームは、画面上では使わないブロック（全体の約8割）も含め、毎フレームすべてのシェーダーパラメーターブロックを GPU に送ります。有効にすると、描画時に実際に割り当てるブロックだけを転送し、パフォーマンスを改善します。すぐに反映されます。",
+  "labelDecreaseStutterDuringGridLoading": "マップ読み込み中のカクつきを軽減",
+  "tooltipDecreaseStutterDuringGridLoading": "周囲の新しいエリアを読み込む際、通常はすべてを一度に構築するため、そのたびに描画が一瞬止まります。有効にすると、処理を複数フレームに分けてバックグラウンドで準備し、多くのカクつきを抑えます。開発中の機能で、今後も改善する予定です。エフェクトや新しい物体が現れる際などには、まだ小さなカクつきが残ります。フレームレートやロード速度を上げる機能ではなく、4K テクスチャパック使用時のカクつきを完全に解消するものでもありません。すぐに反映されます。",
+  "labelAoFadeFix": "壁越しに見える AO を修正",
+  "tooltipAoFadeFix": "アンビエントオクルージョン（AO）が壁を透けたり、モデルの LOD 切り替え時に急に変わったりする問題を修正します。LOD 間のフェード中、ゲームは両方のモデルを不透明として AO の深度に描き込み、ほとんど見えない形状にも陰影を付けてしまいます。この余分な描画を省きます。LOD 倍率を 0 にしても切り替え自体がなくなるため問題は見えなくなりますが、この修正では LOD を有効にしたまま原因を取り除けます。追加の負荷はありません。すぐに反映されます。",
+  "labelHighGridsHiddenMeshes": "非表示にするメッシュ",
+  "tooltipHighGridsHiddenMeshes": "十分な数のリングを読み込んだら非表示にする低精細の代替メッシュです。名前は YP Devkit のメッシュピッカーで確認できます。グリッド 0x0 はすべてのグリッドを対象にします。",
+  "labelTextureHotReload": "ホットリロード",
+  "tooltipTextureHotReload": "テクスチャフォルダーを監視し、ゲーム実行中に変更された .dds ファイルを反映します。サイズが同じ場合は即時に更新します。",
+  "gridRuleMesh": "メッシュ",
+  "gridRuleFromRings": "適用開始リング数",
+  "shadowBlurCascade": "カスケード {n}",
+  "@shadowBlurCascade": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gridRuleRoom": "部屋",
+  "gridRuleRings": "リング数",
+  "gridRuleGrid": "グリッド",
+  "gridRuleFromGrid": "現在地のグリッド",
+  "gridRuleAdd": "ルールを追加",
+  "gridRuleEmpty": "ルールがありません。すべてのグリッドを通常どおり読み込みます。",
+  "highGridsCellCount": "{rings, plural, =1{1 リング - 7 グリッド（ゲーム標準）} other{{rings} リング - {cells} グリッド}}",
+  "@highGridsCellCount": {
+    "placeholders": {
+      "rings": { "type": "int" },
+      "cells": { "type": "int" }
+    }
+  },
+  "lodModResetButton": "初期値に戻す",
+  "lodModResetConfirmTitle": "LodMod Ext の設定をリセットしますか？",
+  "lodModResetConfirmBody": "このタブのすべての LodMod Ext 設定を初期値に戻します。現在の設定値は上書きされます。続行しますか？",
+  "lodModResetConfirmAction": "リセット",
+  "lodModResetToast": "LodMod Ext の設定を初期値に戻しました",
+  "experimentalWarningBody": "これらは実験的機能です。初回プレイの体験に影響する可能性があるため、使用する前にご検討ください。",
+  "labelFpsUncapInMenus": "メニュー・ロード画面の FPS 上限を解除",
+  "tooltipFpsUncapInMenus": "メニューとロード画面で 60 FPS の上限を解除します。ロードが体感的に速くなり、メニューのアニメーションも滑らかになります。ゲームプレイには影響しません。すぐに反映されます。",
+  "labelFpsUncapInGameplay": "ゲームプレイ中の FPS 上限を解除",
+  "tooltipFpsUncapInGameplay": "ゲームプレイ中の 60 FPS 上限を解除します。注意：NieR:Automata の物理演算、アニメーション、カットシーンのタイミングは 60 FPS を前提としています。上限を解除すると、ジャンプの高さや回避の無敵時間、アニメーションの速度が変わったり、カットシーンで音がずれたり、スクリプトイベントで進行不能になったりします。これらの影響を理解したうえで使用してください。すぐに反映されます。",
+  "labelFpsLimit": "FPS 上限",
+  "labelFpsCapInHacking": "ハッキング中は標準の上限を使用",
+  "tooltipFpsCapInHacking": "ゲームプレイ中の上限を解除していても、ハッキングのミニゲーム中は標準の 60 FPS 上限に戻します。ミニゲームのタイミングは 60 FPS を前提としています。すぐに反映されます。",
+  "labelFpsCapInEvents": "イベント中は標準の上限を使用",
+  "tooltipFpsCapInEvents": "カットシーン、イベント、ムービー、字幕の表示中は標準の 60 FPS 上限に戻します。イベントスクリプトは 60 FPS を前提としており、それ以外では進行不能になる場合があります。すぐに反映されます。",
+  "tooltipFpsLimit": "上限解除時に適用する FPS の上限です。0 は無制限、それ以外は 1～1000 で指定します（範囲外の値は NAMS が補正します）。30 ではゲーム標準の 30 fps モードと同じフレーム時間になります。上限解除中はビジーウェイトで待機するため、設定値を下げるほど CPU コアが各フレームで待機処理を続ける時間が長くなります。モニターのリフレッシュレートの半分（144 Hz なら 72、165 Hz なら 82、240 Hz なら 120）に制限すると、標準の 60 FPS よりも滑らかに見えます。",
+  "tutorialValidateModel": "MOD のモデルが壊れている場合に、エラーを画面に表示します。",
+  "labelValidateScripts": "スクリプトを検証",
+  "tooltipValidateScripts": "スクリプトのエラーをダイアログで表示し、原因がわからないままクラッシュするのを防ぎます。",
+  "labelLoadingStallHints": "ロード停滞時のヒント",
+  "tooltipLoadingStallHints": "ロード画面が長く続いた場合、段階的にヒントを表示します。MOD のファイルが不足していたり、削除されていたりする場合の原因特定に役立ちます。",
+  "labelFixWindTimerBug": "風のタイマーの不具合を修正",
+  "tooltipFixWindTimerBug": "プレイ時間が上限に達すると風のアニメーションが止まる、元のゲームの不具合を修正します。代わりにゲームの速度係数を使います。",
+  "labelDisablePluginLoading": "プラグインの読み込みを無効にする",
+  "tooltipDisablePluginLoading": "YoRHa Protocol ワークスペースなど、すべてのプラグイン DLL の読み込みをスキップします。NAMS のエンジン機能はすべて引き続き動作します。",
+  "labelDisableMainOverlay": "MOD オーバーレイを無効にする",
+  "tooltipDisableMainOverlay": "YoRHa Protocol の UI も表示するゲーム内 MOD オーバーレイを起動しません。プラグインと NAMS の各機能は動作しますが、オーバーレイとそのパネル（YoRHa Protocol の UI を含む）は表示されず、その分のメモリも使いません。独自の UI を持つプラグインは引き続き表示されます。再起動が必要です。",
+  "labelDisableContentFeatures": "コンテンツ機能を無効にする",
+  "tooltipDisableContentFeatures": "コンテンツ機能を一括で無効にします。有効にすると、NAMS は「コンテンツ機能」の全項目（nams.toml の [content] テーブル）をオフとして扱います。MOD のコンテンツを読み込まず、マウス入力の修正、検証、ヒープ調整、クラッシュ修正などのエンジン機能のみで動作します。ベンチマークや、エンジンとコンテンツのどちらに問題があるかを切り分ける際に役立ちます。再起動が必要です。",
+  "cardContentFeatures": "コンテンツ機能",
+  "contentFeaturesDescription": "各コンテンツ機能を個別に切り替えます。初期設定ではすべてオンです。オフにすると、その機能を使う MOD の項目と、それらに依存する項目がスキップされます。「コンテンツ機能を無効にする」で一括してオフにできます。ゲームの再起動が必要です。",
+  "contentGroupItems": "アイテム・装備",
+  "contentGroupStory": "ストーリー・ワールド",
+  "contentGroupScripts": "スクリプト",
+  "contentGroupAudio": "オーディオ",
+  "contentGroupVisuals": "ビジュアル",
+  "labelContentCustomItems": "追加アイテム",
+  "tooltipContentCustomItems": "消費アイテム、素材、貴重品などの新規アイテムとそのアイコン・テキスト、および MOD が自動で付与するアイテムを有効にします。再起動が必要です。",
+  "labelContentCustomWeapons": "追加武器",
+  "tooltipContentCustomWeapons": "新しい武器と、その性能、強化、テキスト、ウェポンストーリーの画像を有効にします。再起動が必要です。",
+  "labelContentWeaponPatches": "武器の変更",
+  "tooltipContentWeaponPatches": "MOD による既存の武器の変更を有効にします。再起動が必要です。",
+  "labelContentCustomOutfits": "追加衣装",
+  "tooltipContentCustomOutfits": "新しい衣装、WAX 衣装 MOD、MOD の衣装を脱いで元の姿に戻るための「デフォルト衣装」アイテムを有効にします。再起動が必要です。",
+  "labelContentCustomHairsprays": "追加ヘアスプレー",
+  "tooltipContentCustomHairsprays": "MOD が追加するヘアスプレーを有効にします。再起動が必要です。",
+  "labelContentAccessories": "アクセサリー",
+  "tooltipContentAccessories": "新しいアクセサリーと、複数のアクセサリーを同時に装備する機能を有効にします。再起動が必要です。",
+  "labelContentPlayerMeshSwaps": "プレイヤーモデルのパーツ",
+  "tooltipContentPlayerMeshSwaps": "2B、9S、A2 のモデルを NAMS が組み立てることで、衣装やアクセサリーの MOD がパーツの交換、非表示、追加を行えるようにします。オフにするとゲーム標準のモデル構成を使用します。再起動が必要です。",
+  "labelContentMeshVisibility": "モデルパーツの表示・非表示",
+  "tooltipContentMeshVisibility": "MOD がモデルのパーツを個別に表示したり隠したりできるようにします。再起動が必要です。",
+  "labelContentShopItems": "ショップの商品",
+  "tooltipContentShopItems": "MOD がショップに追加する商品を有効にします。再起動が必要です。",
+  "labelContentItemShortcutMenu": "アイテムショートカット",
+  "tooltipContentItemShortcutMenu": "所持している MOD の回復アイテムをショートカットメニューに表示します。再起動が必要です。",
+  "labelContentEffectRules": "効果ルール",
+  "tooltipContentEffectRules": "MOD の武器、衣装、アクセサリー、アイテムがプレイヤーに与える効果（ダメージ、回避、耐性、ライトのチャージなど）を有効にします。再起動が必要です。",
+  "labelContentOutfitSelectorNpc": "衣装選択 NPC",
+  "tooltipContentOutfitSelectorNpc": "MOD の衣装を選べる NPC を有効にします。再起動が必要です。",
+  "labelContentBuddyOutfitMenu": "同行者の衣装メニュー（実験的機能）",
+  "tooltipContentBuddyOutfitMenu": "実験的機能です。同行者に話しかけたときに「衣装を変更」を追加します。他のスクリプト MOD と競合する場合はオフにしてください。再起動が必要です。",
+  "labelContentCustomQuests": "追加クエスト",
+  "tooltipContentCustomQuests": "新しいクエストとそのテキスト、報酬、条件を有効にします。再起動が必要です。",
+  "labelContentCustomMails": "追加メール",
+  "tooltipContentCustomMails": "MOD が追加するメールを有効にします。再起動が必要です。",
+  "labelContentCustomVoiceLines": "追加ボイス",
+  "tooltipContentCustomVoiceLines": "MOD が追加するボイスを有効にします。再起動が必要です。",
+  "labelContentCustomMaps": "追加マップ・ストーリーフェーズ",
+  "tooltipContentCustomMaps": "新しい部屋とストーリーフェーズ、および対応するチャプターセレクトの項目とセーブスロット名を有効にします。再起動が必要です。",
+  "labelContentMapLayouts": "マップオブジェクトのルール",
+  "tooltipContentMapLayouts": "マップ上のオブジェクトを削除したり、出現距離を指定したりする MOD のルールを有効にします。再起動が必要です。",
+  "labelContentNovels": "ノベル",
+  "tooltipContentNovels": "データメニューに新しいノベルを追加します。再起動が必要です。",
+  "labelContentArchives": "アーカイブ",
+  "tooltipContentArchives": "データメニューに新しいアーカイブを追加します。再起動が必要です。",
+  "labelContentCutsceneReplacements": "カットシーンの差し替え",
+  "tooltipContentCutsceneReplacements": "MOD によるカットシーンの動画差し替えと、ゲーム内カットシーンの位置変更を有効にします。再起動が必要です。",
+  "labelContentCameraSettings": "カメラ設定",
+  "tooltipContentCameraSettings": "プレイヤーカメラに対する MOD の設定を有効にします。再起動が必要です。",
+  "labelContentScriptOverlays": "スクリプトの変更",
+  "tooltipContentScriptOverlays": "MOD によるゲームスクリプトの追加と変更を有効にします。再起動が必要です。",
+  "labelContentScriptGroups": "スクリプトグループ",
+  "tooltipContentScriptGroups": "ストーリーフェーズごとにゲームスクリプトのグループを有効・無効にする MOD のルールを適用します。再起動が必要です。",
+  "labelContentRubyPatches": "Ruby スクリプトの編集",
+  "tooltipContentRubyPatches": "MOD によるゲーム内 Ruby スクリプトの編集を有効にします。再起動が必要です。",
+  "labelContentCustomMusic": "追加楽曲",
+  "tooltipContentCustomMusic": "MOD が追加する BGM を有効にします。再起動が必要です。",
+  "labelContentAmbientSounds": "環境音",
+  "tooltipContentAmbientSounds": "MOD による環境音や群衆の声の追加・消音を有効にします。再起動が必要です。",
+  "labelContentCustomSounds": "追加効果音",
+  "tooltipContentCustomSounds": "MOD が追加する効果音を有効にします。再起動が必要です。",
+  "labelContentEffectAreas": "エリアのエフェクト",
+  "tooltipContentEffectAreas": "MOD による部屋へのエフェクトの配置や削除を有効にします。再起動が必要です。",
+  "labelContentEffectTypeMute": "種類別のエフェクト無効化",
+  "tooltipContentEffectTypeMute": "指定した部屋やストーリーフェーズで、MOD が特定の種類のエフェクトを一括で無効にできるようにします。再起動が必要です。",
+  "labelContentGlobalEffects": "エリア全体のエフェクト",
+  "tooltipContentGlobalEffects": "MOD が部屋やストーリーフェーズ全体にかけるエフェクトを有効にします。再起動が必要です。",
+  "labelContentLightingFilters": "ライティングフィルター",
+  "tooltipContentLightingFilters": "部屋の色や照明を変える MOD のフィルターを有効にします。再起動が必要です。",
+  "labelContentClothPhysics": "布の物理演算",
+  "tooltipContentClothPhysics": "MOD のモデルに追加された布パーツの物理演算を有効にします。再起動が必要です。",
+  "labelContentCustomTexts": "MOD のテキスト",
+  "tooltipContentCustomTexts": "メニューに MOD のテキスト（アイテム名や説明など）を表示します。オフの場合はゲーム標準のテキストを使います。再起動が必要です。",
+  "labelContentUiOverrides": "MOD の UI レイアウト",
+  "tooltipContentUiOverrides": "MOD が差し替えるメニューと HUD のレイアウトを有効にします。オフの場合はゲーム標準のレイアウトを使います。再起動が必要です。",
+  "labelDisableReShadeLoading": "ReShade の読み込みを無効にする",
+  "tooltipDisableReShadeLoading": "reshade/ フォルダー内の ReShade DLL を自動で検出せず、読み込みも行いません。",
+  "labelDisable3dmigotoLoading": "3DMigoto の読み込みを無効にする",
+  "tooltipDisable3dmigotoLoading": "nams/thirdparty/3dmigoto/ からの 3DMigoto ランタイムの読み込みをスキップします。3DMigoto の読み込みを止めると、シェーダー MOD も読み込まれません。",
+  "labelDisableGraphicModsLoading": "グラフィックスプロキシの読み込みを無効にする",
+  "tooltipDisableGraphicModsLoading": "nams/thirdparty/graphic/ の Direct3D プロキシ DLL を読み込まないようにします。ゲームの描画呼び出しを中継する、d3d11.dll や dxgi.dll などシステム DLL と同名のファイルが対象です。有効にすると、ファイルを削除せずにプロキシなしでプレイできます。次回のゲーム起動時に反映されます。",
+  "labelDisableGameModsLoading": "ゲーム MOD の読み込みを無効にする",
+  "tooltipDisableGameModsLoading": "スピードラン用タイマーやトレーナーなど、「サードパーティ」タブの「ゲーム MOD」に表示される MOD の読み込みを停止します。有効にすると、ファイルを削除せずにそれらの MOD を使わずにプレイできます。",
+  "labelDisableTextureInjection": "テクスチャ注入を無効にする",
+  "tooltipDisableTextureInjection": "MOD フォルダーからのテクスチャ注入をスキップします。問題の切り分けや、インストール済みのテクスチャ MOD を使わずにプレイしたい場合に便利です。",
+  "labelHideSubtitleOverlay": "字幕オーバーレイを隠す",
+  "tooltipHideSubtitleOverlay": "カットシーン中に表示される黒帯と字幕オーバーレイを隠します。メニュー、アイテムの説明、通常の会話には影響しません。",
+  "labelKeepSubtitleText": "字幕の文字を残す",
+  "tooltipKeepSubtitleText": "字幕の暗い背景だけを消し、文字は読み取れる状態で残します。「字幕オーバーレイを隠す」が必要です。",
+  "labelHideSubtitleInEvents": "イベントシーンでも隠す",
+  "tooltipHideSubtitleInEvents": "プリレンダリングムービーに加え、ゲームエンジンで描画するイベントシーンにも適用します。「字幕オーバーレイを隠す」が必要です。",
+  "labelOutfitSwapVisualEffects": "衣装切り替え時の演出",
+  "tooltipOutfitSwapVisualEffects": "プレイ中に衣装を切り替える際、ポッド出現時の目隠し演出、カーテン、ハッキング画面のノイズフィルターを再生します。オフでは演出なしですぐに切り替わります。モデルはどちらの場合も再読み込みされます。再起動せずにすぐに反映されます。",
+  "labelExperimentalDefaultOutfits": "デフォルト衣装",
+  "tooltipExperimentalDefaultOutfits": "インストールした衣装 MOD を、ファイルをゲームの data フォルダーに直接置いた場合と同じように、ゲーム開始時から着用できます。有効にすると、MOD の詳細パネルの各プレイヤーモデルに星ボタンが表示され、起動時の衣装を指定できます。ゲームの再起動が必要です。",
+  "labelSolidLetterboxBars": "黒帯を不透明にする",
+  "tooltipSolidLetterboxBars": "カットシーンの上下の黒帯を、標準の半透明で高さの異なる帯（上 76、下 154）から、同じ高さの不透明な黒帯に変えます。単独で使用でき、「字幕オーバーレイを隠す」と両方オンの場合はこちらを優先します。",
+  "labelDisableSplashScreen": "スプラッシュ画面を無効にする",
+  "tooltipDisableSplashScreen": "ロード中に表示される起動時のスプラッシュウィンドウをスキップします。元のゲームは準備が整う前にウィンドウを表示し、サイズ変更やちらつきが見えていました。NAMS は準備が完了してから表示するようにしています。この設定を有効にすると、起動時に元のゲームと同じちらつきなどが再び現れます。",
+  "labelIngameSettings": "ゲーム内の NAMS 設定",
+  "tooltipIngameSettings": "ゲーム内のオプションメニューに NAMS タブと NAMS の設定項目を追加します。初期設定はオンです。標準のオプションメニューを使うにはオフにしてください。再起動が必要です。",
+  "labelDisableDebugHotkeys": "開発者用ホットキーを無視",
+  "tooltipDisableDebugHotkeys": "製品版にも Shift+3、Shift+6、Shift+K、Shift+L という開発者用ホットキーが残っています。押すと描画倍率がリセットされ、すべてのレンダーターゲットが画面解像度に関係なく 1600×900 に固定されます。その結果、ポストプロセス全体が再構築され、再起動するまで表示が乱れます。初期設定はオンです。元のデバッグキーを使うにはオフにしてください。",
+  "labelDisableInputFeatures": "入力機能を無効にする",
+  "tooltipDisableInputFeatures": "マウスとキーボードの入力拡張をすべて無効にします。ゲームは標準の入力処理を使い、以下の設定はすべて無視されます。すぐに反映されます。",
+  "tooltipValidateModelDataSettings": "モデルの検証エラーが発生した場合に、ダイアログで通知します。",
+  "tutorialLodModEnable": "有効にするとグラフィックが向上します。画質への影響が最も大きい設定です。",
+  "tutorialLodModShadowRes": "値を上げるほど影が鮮明になります。推奨値は 8192 です。",
+  "tutorialLodModComparison": "比較画像をクリックすると、違いを全画面で確認できます。",
+  "comparisonVanilla": "ゲーム標準",
+  "comparisonDefaultEnabled": "デフォルト（有効）",
+  "comparisonVignetteOn": "周辺減光オン",
+  "comparisonVignetteOff": "周辺減光オフ",
+  "comparison2048": "2048",
+  "comparison8192": "8192",
+  "comparisonCubemaps16": "キューブマップ 16 個",
+  "comparisonCubemaps128": "キューブマップ 128 個",
+  "comparisonDefault": "デフォルト",
+  "comparison20x": "2.0倍",
+  "comparisonPssMinus5": "PSS -5.0",
+  "comparisonBiasMinus5": "バイアス -5.0",
+  "comparisonOff": "オフ",
+  "comparisonOn": "オン",
+  "comparisonBloom2021": "2021年版",
+  "comparisonBloom2017": "2017年版",
+  "comparisonHighGrids7": "7グリッド（ゲーム標準）",
+  "comparisonHighGrids61": "61グリッド（4リング）",
+  "comparisonCascades4": "4カスケード（ゲーム標準）",
+  "comparisonCascades8": "8カスケード",
+  "comparison30": "3.0",
+  "comparisonHqForceAll": "高品質モデル＋全モデルに影",
+  "tutorialKeybind": "クリックしてキー割り当てを変更します。割り当てたいキーを押してください。",
+  "tutorialDamageMultiplier": "与ダメージの倍率や体力無限など、ゲームプレイを調整できます。",
+  "labelOpenWorkspace": "ワークスペースを開く",
+  "tooltipOpenWorkspace": "ゲーム内で YoRHa Protocol ワークスペースを開きます。",
+  "labelFreezeGame": "ゲームを一時停止",
+  "tooltipFreezeGame": "ゲームを一時停止または再開します。スクリーンショット撮影やコマ送りに便利です。",
+  "labelMaxSpeed": "最高速",
+  "tooltipMaxSpeed": "ゲーム速度を最高速に切り替えます。高速移動やテストに便利です。",
+  "labelFreeCam": "フリーカメラ",
+  "tooltipFreeCam": "フリーカメラを切り替えます。キーボード・マウスとコントローラーの両方に対応しています。",
+  "labelPhaseJump": "フェーズジャンプ",
+  "tooltipPhaseJump": "あらかじめ選んだゲームのフェーズやシーンへ移動します。移動先はゲーム内で設定してください。",
+  "labelToggleInput": "入力を切り替え",
+  "tooltipToggleInput": "ワークスペースを開いている間のゲーム入力をオン・オフします。",
+  "labelAdvanceFrame": "コマ送り",
+  "tooltipAdvanceFrame": "ゲームの一時停止中に1フレーム進めます。長押しで連続して進めます。",
+  "labelDevMode": "開発者モード",
+  "tooltipDevMode": "開発者モードを切り替えます。ペネトレーションテストや負荷テスト用のボタンとデバッグツールを有効にします。",
+  "labelWarpSave1": "ワープ地点1を保存",
+  "tooltipWarpSave1": "現在の位置と向きをワープスロット1に保存します。",
+  "labelWarpGoto1": "地点1にワープ",
+  "tooltipWarpGoto1": "ワープスロット1に保存した位置に移動します。",
+  "labelWarpSave2": "ワープ地点2を保存",
+  "tooltipWarpSave2": "現在の位置と向きをワープスロット2に保存します。",
+  "labelWarpGoto2": "地点2にワープ",
+  "tooltipWarpGoto2": "ワープスロット2に保存した位置に移動します。",
+  "labelGlobalKeybinds": "グローバルキー割り当て",
+  "tooltipGlobalKeybinds": "ワークスペースが閉じているときもキー割り当てを有効にします。",
+  "labelLoadingSpeedup": "ロードを高速化",
+  "tooltipLoadingSpeedup": "ロード画面の待ち時間を短縮します。",
+  "labelShaders": "シェーダー",
+  "tooltipShaders": "ワークスペースのシェーダーを使います。パフォーマンスを優先する場合はオフにしてください。",
+  "labelSound": "サウンド",
+  "tooltipSound": "ワークスペースの操作音を再生します。",
+  "labelEditorMcp": "エディター MCP サーバー",
+  "tooltipEditorMcp": "YoRHa Protocol エディターの MCP サーバーを http://127.0.0.1:47820/mcp で実行します。ゲームの実行中に、AI エージェントなどの MCP クライアントからエディターの状態を読み取ったり操作したりできます。初期設定はオフです。",
+  "labelImpeller": "Impeller レンダラー",
+  "tooltipImpeller": "Skia の代わりに Flutter の Impeller レンダラーと Vulkan でオーバーレイを描画します。初期設定はオフです。Vulkan 対応環境ではオーバーレイが高速になる場合があります。OpenGL のみに対応する環境ではオフにしてください。次回のゲーム起動時に反映されます。",
+  "labelDamageMultiplier": "与ダメージ倍率",
+  "tooltipDamageMultiplier": "2.0 で与えるダメージが2倍になります。",
+  "labelSyncEnemyLevels": "敵のレベルを同期",
+  "tooltipSyncEnemyLevels": "敵のレベルをプレイヤーに合わせます。",
+  "labelInfiniteHealth": "体力無限",
+  "tooltipInfiniteHealth": "ダメージを受けなくなります。",
+  "labelInfiniteJump": "無限ジャンプ",
+  "tooltipInfiniteJump": "空中で何度でもジャンプできます。",
+  "labelNoPodCooldown": "ポッドのクールダウンなし",
+  "tooltipNoPodCooldown": "ポッド・プログラムのクールダウンをなくします。",
+  "labelInfiniteAirDash": "無限空中ダッシュ",
+  "tooltipInfiniteAirDash": "空中で何度でもダッシュできます。",
+  "labelAutoStart": "自動開始",
+  "tooltipAutoStart": "ゲーム起動時にランダマイザーを自動で開始します。",
+  "labelGroundEnemies": "地上の敵",
+  "tooltipGroundEnemies": "出現する地上の敵をランダムにします。",
+  "labelFlyingEnemies": "飛行する敵",
+  "tooltipFlyingEnemies": "出現する飛行型の敵をランダムにします。",
+  "labelAllowBigEnemies": "大型の敵を許可",
+  "tooltipAllowBigEnemies": "大型の敵も出現できるようにします。",
+  "labelIncludeDlcEnemies": "DLC の敵を含める",
+  "tooltipIncludeDlcEnemies": "DLC の敵を出現候補に含めます。",
+  "tutorialCameraAccel": "マウス加速を取り除き、1対1の入力にします。",
+  "tutorialWipBanner": "これらの機能は今後の NAMS アップデートで追加予定です。",
+  "labelFixCameraAcceleration": "カメラの加速を修正",
+  "tooltipFixCameraAcceleration": "マウスの動きを1対1で反映します。カメラ回転のデッドゾーンと加速カーブを取り除きます。",
+  "labelSensitivity": "感度",
+  "tooltipSensitivity": "カメラ感度の倍率です。値を上げると回転が速くなります。標準的な目安は 2.0 です。",
+  "labelAimSensitivity": "照準感度",
+  "tooltipAimSensitivity": "見下ろし・横スクロール時の照準感度です。約 3500 DPI では 0.001、約 800 DPI では 0.003 が目安です。",
+  "labelAimOutputMultiplier": "照準の出力倍率",
+  "tooltipAimOutputMultiplier": "正規化後の照準の移動速度に掛ける倍率です。値を上げると照準が速く動きます。通常は変更する必要はありません。",
+  "labelDisablePodPet": "ポッドをなでる操作を無効にする",
+  "tooltipDisablePodPet": "マウスの動きでポッドをなでるアニメーションが始まらないようにします。オンを推奨します。",
+  "labelDebugMenuKey": "デバッグメニューのキー",
+  "tooltipDebugMenuKey": "ゲームクリア後に使用できるデバッグメニューを開きます。通常はコントローラーが必要ですが、このキーを割り当てるとキーボードから開けます。",
+  "labelThirdPersonMode": "三人称カメラの修正",
+  "tooltipThirdPersonMode": "三人称カメラにマウスの生入力を使います。ゲーム内のマウス設定を介さず、カメラを滑らかに直接操作できます。",
+  "labelThirdPersonCharFollow": "カメラがキャラクターに追従",
+  "tooltipThirdPersonCharFollow": "コントローラー操作時と同じように、移動中はゲーム標準の自動カメラ追従を維持します。",
+  "labelThirdPersonSmoothing": "カメラのスムージング",
+  "tooltipThirdPersonSmoothing": "カメラがマウスの動きに追従する際の滑らかさです。0 はマウスに即座に追従し、1 はゲーム標準のスムージングを使います。",
+  "labelThirdPersonSensX": "水平方向の感度",
+  "tooltipThirdPersonSensX": "左右のカメラ移動速度です。負の値で方向が反転します。",
+  "labelThirdPersonSensY": "垂直方向の感度",
+  "tooltipThirdPersonSensY": "上下のカメラ移動速度です。負の値で方向が反転します。",
+  "labelAimMode": "ポッドの照準を修正",
+  "tooltipAimMode": "見下ろし視点と横スクロール視点で、ポッドや飛行ユニットの照準の可動域制限とデッドゾーンを取り除きます。",
+  "labelAimCrosshair": "照準モード",
+  "tooltipAimCrosshair": "ツインスティックシューティングのように、マウスで動かした照準に向かってポッドが狙いを定めます。照準にはゲーム内のUI素材を使用しているため、NieR:Automataの画面に自然になじみます。推奨設定です。",
+  "labelAimCrosshairAlways": "照準を常に表示",
+  "tooltipAimCrosshairAlways": "射撃していないときも照準を表示します。オフにすると射撃中のみ表示します。",
+  "naiomNeedsCrosshair": "「照準モード」をオンにすると使用できます",
+  "labelAimSensX": "照準の水平感度",
+  "tooltipAimSensX": "照準が左右に動く速さの倍率です。負の値にすると向きが反転します。",
+  "labelAimSensY": "照準の垂直感度",
+  "tooltipAimSensY": "照準が上下に動く速さの倍率です。負の値にすると向きが反転します。",
+  "labelDisableTapEvade": "移動キーの2度押し回避を無効化",
+  "tooltipDisableTapEvade": "移動キーを2度押ししても回避しなくなります。専用の回避キーを割り当てている場合に使用してください。",
+  "labelCustomCursorMenu": "メニューのカーソル",
+  "tooltipCustomCursorMenu": "メニューで使うマウスカーソルを指定します（.curまたは.aniファイル）。空欄の場合は付属の標準カーソルを使用します。",
+  "labelCustomCursorHacking": "ハッキングのカーソル",
+  "tooltipCustomCursorHacking": "ハッキングのミニゲームで使うカーソルを指定します。空欄の場合はメニューと同じカーソルを使用します。",
+  "labelDisableDefaultCursor": "システムカーソルを使用",
+  "tooltipDisableDefaultCursor": "上でカーソルファイルを指定していない場合は、付属のカーソルに代わってWindowsの標準カーソルを使用します。",
+  "labelBindMoveForward": "前に移動",
+  "tooltipBindMoveForward": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindMoveBackward": "後ろに移動",
+  "tooltipBindMoveBackward": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindMoveLeft": "左に移動",
+  "tooltipBindMoveLeft": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindMoveRight": "右に移動",
+  "tooltipBindMoveRight": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindJump": "ジャンプ",
+  "tooltipBindJump": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindWalk": "歩く",
+  "tooltipBindWalk": "押している間、ゆっくり歩きます。",
+  "labelBindAutoRun": "オートラン",
+  "tooltipBindAutoRun": "移動キーを離しても走り続けます。",
+  "labelBindLightAttack": "スピードアタック",
+  "tooltipBindLightAttack": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindHeavyAttack": "ヘビーアタック",
+  "tooltipBindHeavyAttack": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindFire": "射撃／ポッドダッシュ",
+  "tooltipBindFire": "ポッドで射撃します。ジャンプと組み合わせるとポッドダッシュができます。自動射撃中も使用できます。",
+  "labelBindProgram": "プログラムを使用",
+  "tooltipBindProgram": "ポッドまたは飛行ユニットのプログラムを使用します。",
+  "labelBindLockOn": "ロックオン",
+  "tooltipBindLockOn": "現在のターゲットをロックオンします。",
+  "labelBindUse": "使用／アクション",
+  "tooltipBindUse": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindSelfDestruct": "自爆",
+  "tooltipBindSelfDestruct": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindLight": "ライトの切り替え",
+  "tooltipBindLight": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindResetCamera": "カメラをリセット",
+  "tooltipBindResetCamera": "ゲーム内のキー設定と同じ操作です。",
+  "labelBindSwitchWeapon": "武器セットの切り替え",
+  "tooltipBindSwitchWeapon": "装備中の武器セットを順番に切り替えます。",
+  "labelBindNextProgram": "次のプログラム",
+  "tooltipBindNextProgram": "次のポッド・プログラムを選択します。",
+  "labelBindPreviousProgram": "前のプログラム",
+  "tooltipBindPreviousProgram": "前のポッド・プログラムを選択します。",
+  "labelBindMenuUp": "メニューで上へ移動",
+  "tooltipBindMenuUp": "メニューの選択位置を上に移動します。",
+  "labelBindMenuDown": "メニューで下へ移動",
+  "tooltipBindMenuDown": "メニューの選択位置を下に移動します。",
+  "labelBindMenuLeft": "メニューで左へ移動",
+  "tooltipBindMenuLeft": "メニューの選択位置を左に移動します。",
+  "labelBindMenuRight": "メニューで右へ移動",
+  "tooltipBindMenuRight": "メニューの選択位置を右に移動します。",
+  "labelBindMenuOpen": "メニューを開く",
+  "tooltipBindMenuOpen": "システムメニューを開きます。",
+  "labelBindMenuBack": "メニューで戻る／閉じる",
+  "tooltipBindMenuBack": "メニューを1つ前に戻します。最上位のメニューではメニューを閉じます。",
+  "labelBindMenuEnter": "メニューで決定／会話をスキップ",
+  "tooltipBindMenuEnter": "選択したサブメニューを開くか、会話をスキップします。",
+  "labelBindShortcutMenu": "ショートカットメニュー",
+  "tooltipBindShortcutMenu": "ショートカットメニューを開きます。",
+  "labelBindEvade": "回避（専用キー）",
+  "tooltipBindEvade": "キーを1回押すだけで移動方向に回避します。",
+  "labelBindAutoFire": "自動射撃の切り替え",
+  "tooltipBindAutoFire": "ポッドの連続射撃をオン／オフにします。射撃ボタンを押し続ける必要がなくなります。",
+  "labelBindNextItem": "次のアイテム",
+  "tooltipBindNextItem": "次のクイックアイテムに即座に切り替えます。ゲーム内のアイテムメニューは表示されません。",
+  "labelBindPreviousItem": "前のアイテム",
+  "tooltipBindPreviousItem": "前のクイックアイテムに即座に切り替えます。ゲーム内のアイテムメニューは表示されません。",
+  "labelBindUseItem": "アイテムを使用",
+  "tooltipBindUseItem": "選択中のクイックアイテムを即座に使用します。ゲーム内のアイテムメニューは表示されません。",
+  "labelBindPodPet": "ポッドをなでる",
+  "tooltipBindPodPet": "押し続けると、マウスで円を描いたときと同じようにポッドをなでます。コントローラーのボタンにも割り当てられます。立ち止まっているときや歩いているときに使用できます。会話、イベント、攻撃の最中は使用できません。",
+  "labelBindThirdPersonToggle": "カメラ修正の切り替え",
+  "tooltipBindThirdPersonToggle": "プレイ中に三人称カメラの修正をオン／オフにします。",
+  "labelBindAimToggle": "照準修正の切り替え",
+  "tooltipBindAimToggle": "プレイ中にポッドの照準修正をオン／オフにします。",
+  "keybindUnbound": "未割り当て",
+  "keybindConflict": "「{other}」にも割り当てられています",
+  "@keybindConflict": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "keybindMouseNotSupported": "キーボードのキーのみ",
+  "keybindPickController": "コントローラーのボタンを選択",
+  "controllerA": "A / ×",
+  "controllerB": "B / ○",
+  "controllerX": "X / □",
+  "controllerY": "Y / △",
+  "controllerLB": "LB / L1",
+  "controllerRB": "RB / R1",
+  "controllerLT": "LT / L2",
+  "controllerRT": "RT / R2",
+  "controllerLThumb": "左スティック押し込み / L3",
+  "controllerRThumb": "右スティック押し込み / R3",
+  "controllerDUp": "方向キー上",
+  "controllerDDown": "方向キー下",
+  "controllerDLeft": "方向キー左",
+  "controllerDRight": "方向キー右",
+  "controllerBack": "Back / Share",
+  "controllerStart": "Start / Options",
+  "naiomResetConfirmTitle": "NAIOMの設定をリセットしますか？",
+  "naiomResetConfirmBody": "このタブのカメラ、照準、カーソル、キー割り当てをすべて初期設定に戻します。続行しますか？",
+  "naiomControllerNote": "これらの設定はマウスとキーボード向けですが、カメラや照準の修正など、一部はコントローラーの入力にも影響します。コントローラーで元の操作感に戻したい場合は、該当する設定をオフにしてください。",
+  "cardCheatEngine": "Cheat Engine",
+  "cheatTableConvertDesc": "NAMSで動作しないCheat Engineのテーブル（.CT）を修正できます。修正版は元のファイルと同じフォルダーに別のファイルとして保存されます。",
+  "cheatTableConvertButton": "チートテーブルを修正…",
+  "cheatTableConvertSuccess": "修正して {file} に保存しました",
+  "@cheatTableConvertSuccess": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "cheatTableConvertNone": "このテーブルはすでにNAMSに対応しています。修正は不要です。",
+  "cheatTableConvertError": "テーブルを修正できませんでした。有効な.CTファイルか確認してください。",
+  "naiomRestartBadge": "再起動",
+  "naiomNeedsCameraFix": "「カメラの加速を修正」をオンにすると使用できます",
+  "naiomNeedsThirdPerson": "「三人称カメラの修正」をオンにすると使用できます",
+  "naiomNeedsAimMode": "「ポッドの照準を修正」をオンにすると使用できます",
+  "naiomCrosshairOverrides": "照準モードでは照準独自の速度設定が使われます",
+  "naiomTapEvadeWarning": "回避キーが割り当てられていません。移動キーの2度押し回避を無効にすると回避できなくなります。「特殊操作の割り当て」で専用の回避キーを割り当ててください。",
+  "naiomCrosshairNote": "照準は、マウス操作で通常の見下ろし視点または横スクロール視点をプレイしているときのみ表示されます。場面によって表示されないのは通常の動作です。",
+  "naiomBindingsIntro": "ゲーム本来の操作にキーを追加します。元のキーも引き続き使用できます。変更は再起動せずにすぐ反映されます。",
+  "naiomCrosshairPreviewLabel": "ゲーム内での照準モードの表示",
+  "naiomCursorPick": "ファイルを選択…",
+  "naiomCursorClear": "削除",
+  "naiomCursorInvalid": "カーソルファイルが無効です。.curまたは.ani形式のファイルを指定してください",
+  "naiomLiveBadge": "即時反映",
+  "naiomLiveTooltip": "保存すると反映されます。ゲームの再起動は不要です。",
+  "labelPreloadMaxDimensionShort": "先読みする最大解像度",
+  "tooltipPreloadMaxDimensionShort": "0で先読みせず必要に応じて読み込みます。2048は既定値、4096は4Kまで、16384はすべてのテクスチャが対象です。",
+  "labelPreloadAllTexturesShort": "全テクスチャを先読み",
+  "tooltipPreloadAllTexturesShort": "すべてのテクスチャを先読みします。読み込みによるカクつきを防ぎますが、32GB以上のRAMが必要です。",
+  "labelVramBudget": "VRAMの使用上限（MB）",
+  "tooltipVramBudget": "テクスチャ MOD が使えるGPUメモリの上限です。8192なら8GB、16384なら16GBまで使用できます。「自動」（推奨）では固定の上限を設けず、GPUの空きメモリに応じて使用します。",
+  "labelStreamingEnabled": "バックグラウンド読み込み",
+  "tooltipStreamingEnabled": "プレイ中にバックグラウンドでテクスチャを読み込み、新しいエリアに入ったときのフリーズやカクつきを防ぎます。問題がある場合にのみオフにしてください。オフにすると新しいテクスチャを読み込むときにゲームが一時停止することがあります。",
+  "labelLoadOnlyRelevant": "優先テクスチャのみ読み込む",
+  "tooltipLoadOnlyRelevant": "大規模なパック（400ファイル以上）では、選定済みの優先リストにあるテクスチャだけを読み込み、VRAMの使用量と読み込み時間を抑えます。衣装や武器などの小規模なパックは常にすべて読み込みます。大規模なパックでメモリを節約したい場合にオンにしてください。",
+  "labelPinPriorityTextures": "優先テクスチャを常駐させる",
+  "tooltipPinPriorityTextures": "内蔵の優先リスト（GPUnity HD Pack）のテクスチャを起動時に読み込み、プレイ中はVRAMに保持して表示の遅れを防ぎます。VRAMが4GB以下のGPUではオフにしてください。オフにすると、ほかのテクスチャと同じくVRAMの上限が適用され、メモリが必要になったときに解放されます。次回のゲーム起動時に反映されます。",
+  "tutorialDropTextures": "テクスチャ MOD をここにドラッグしてインストールします。ZIPファイルは自動で展開されます。",
+  "tutorialLoadOrder": "MOD が競合する場合はドラッグして順序を変更できます。一番上の MOD が優先されます。",
+  "textureOverlapLabel": "競合",
+  "tooltipTextureOverlap": "{mods} と同じテクスチャを変更します。一覧の上側（「最高」に近い方）の MOD がゲームに表示されます。",
+  "@tooltipTextureOverlap": {
+    "placeholders": {
+      "mods": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipFolderNotFound": "nams/inject/textures/ にフォルダーが見つかりません",
+  "priorityHighest": "最高",
+  "priorityMedium": "中",
+  "priorityLowest": "最低",
+  "nameOutfitTitle": "衣装に名前を付ける（{character}）",
+  "@nameOutfitTitle": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitNameHint": "衣装名",
+  "installedTextureCount": "テクスチャファイルを{count}{count, plural, =1{個} other{個}}インストールしました",
+  "@installedTextureCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "installationFailed": "インストールに失敗しました：{error}",
+  "@installationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "removedItem": "「{name}」を削除しました",
+  "@removedItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialStarIcon": "星をクリックすると、ゲーム起動時に着用する衣装に設定できます。",
+  "installedOutfitsCount": "インストール済みの衣装（{count}）",
+  "@installedOutfitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tooltipDlcDetected": "DLCを検出しました（data100.cpk）。モデルファイルにはDLC用の名前（pl000d）を使用します。",
+  "tooltipNoDlcDetected": "DLCは検出されませんでした。モデルファイルをDLCなしの名前（pl0000）に変更します。",
+  "installConfirmMod": "「{name}」（{character}）をインストールしますか？",
+  "@installConfirmMod": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "installedOutfit": "「{name}」（{character}）をインストールしました",
+  "@installedOutfit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "crossInstallTextures": "この MOD にはテクスチャファイルも含まれています。nams/inject/textures/ にインストールしますか？",
+  "alsoInstalledTextures": "テクスチャファイルも{count}{count, plural, =1{個} other{個}}インストールしました",
+  "@alsoInstalledTextures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearedAllStartupOutfits": "起動時の衣装設定をすべて解除しました",
+  "clearedStartupOutfit": "起動時の衣装設定を解除しました",
+  "setStartupOutfit": "「{name}」を起動時の衣装に設定しました",
+  "@setStartupOutfit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialDropCutscenes": "カットシーン MOD のアーカイブをここにドロップしてください。.zip、.7z、.rarに対応しています。",
+  "tutorialInstalledCutscenes": "インストール済みのカットシーン MOD です。カスタムカットシーンは data/movie/ の代わりにここから読み込まれます。",
+  "selectCutsceneModFolder": "カットシーン MOD のフォルダーを選択",
+  "cutsceneNamingHint": "{max}文字まで入力できます。この名前が nams/cutscenes/ 内のフォルダー名になります。",
+  "@cutsceneNamingHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsceneNameTooLong": "名前は{max}文字以内で入力してください。",
+  "@cutsceneNameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "preparingInstall": "準備中…",
+  "installedCutsceneMod": "「{name}」をインストールしました（USMファイル{count}{count, plural, =1{個} other{個}}）",
+  "@installedCutsceneMod": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteCutsceneConfirm": "「{name}」とその中のファイルをすべて削除しますか？",
+  "@deleteCutsceneConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "installedCutsceneModsCount": "インストール済みのカットシーン MOD（{count}）",
+  "@installedCutsceneModsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsceneUsmCount": "USMファイル{count}{count, plural, =1{個} other{個}}",
+  "@cutsceneUsmCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsceneMatchCount": "{total}個中{matching}個のファイル名が元のファイルと一致",
+  "@cutsceneMatchCount": {
+    "placeholders": {
+      "matching": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tooltipMissingOriginals": "元のファイル名と一致しないファイル：{files}",
+  "@tooltipMissingOriginals": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneMismatchHint": "一部のファイル名が元のカットシーンと一致しません。対応するファイルがない場合は元のカットシーンが再生されます。",
+  "cutsceneMigrationBannerBody": "data/movie/ 直下にカスタムカットシーンファイルが{count}{count, plural, =1{個} other{個}}見つかりました。この場所に置くと元のファイルが上書きされます。次回からはこの画面でカットシーン MOD をインストールしてください。カスタムファイルを読み込めない場合は、元のカットシーンが再生されます。",
+  "@cutsceneMigrationBannerBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hardwareInfoLabel": "RAM {ram}GB | {gpu}",
+  "@hardwareInfoLabel": {
+    "placeholders": {
+      "ram": {
+        "type": "int"
+      },
+      "gpu": {
+        "type": "String"
+      }
+    }
+  },
+  "hardwareInfoRamOnly": "RAM {ram}GB",
+  "@hardwareInfoRamOnly": {
+    "placeholders": {
+      "ram": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesScanResult": "テクスチャファイル{count}個、合計{sizeMB}MB、最大{maxDim}px",
+  "@texturesScanResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sizeMB": {
+        "type": "int"
+      },
+      "maxDim": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendedSettings": "推奨設定：先読み上限 {dim}、全テクスチャの先読み {allLabel}",
+  "@recommendedSettings": {
+    "placeholders": {
+      "dim": {
+        "type": "int"
+      },
+      "allLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "applyRecommended": "適用",
+  "settingsMatchRecommended": "現在の設定は推奨設定と一致しています",
+  "reasonNoTextures": "テクスチャがインストールされていません",
+  "reasonFitsInMemory": "RAM {ramGB}GB、テクスチャ {textureSizeMB}MB。すべてメモリに収まるため、全テクスチャを先読みするとカクつきを防げます。",
+  "@reasonFitsInMemory": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      },
+      "textureSizeMB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonExceedsRam": "RAM {ramGB}GBに対し、テクスチャが使うメモリの推定値は約{estimatedGB}GBです。すべて先読みするとシステムがフリーズまたはクラッシュします。先読みする最大解像度を下げるか、一部のテクスチャパックを削除してください。",
+  "@reasonExceedsRam": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      },
+      "estimatedGB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonTooLargeForAll": "RAM {ramGB}GB、テクスチャ {textureSizeMB}MB。すべてを先読みするには容量が大きすぎます。4Kまでは先読みし、それ以上は必要に応じて読み込みます。",
+  "@reasonTooLargeForAll": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      },
+      "textureSizeMB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonMediumRam": "RAM {ramGB}GB。4Kまでは先読みし、それ以上のテクスチャは必要に応じて読み込みます。",
+  "@reasonMediumRam": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonLowRam": "RAM {ramGB}GB。メモリを節約するため、小さなテクスチャのみ先読みします。",
+  "@reasonLowRam": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      }
+    }
+  },
+  "analyzingHardware": "ハードウェアとテクスチャを解析中…",
+  "texturesBloatWarning": "この MOD のテクスチャ{total}個のうち、GPUnityが選定した基準に照らして見た目に影響するのは{relevant}個だけです。残りの{excess}個は見た目を改善せず、読み込み時間とRAM使用量を増やします。",
+  "@texturesBloatWarning": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "relevant": {
+        "type": "int"
+      },
+      "excess": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanUnneededTextures": "不要な{count}個を削除",
+  "@cleanUnneededTextures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanedTextures": "不要なテクスチャを{deleted}個削除し、{kept}個を残しました",
+  "@cleanedTextures": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "kept": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmCleanTextures": "不要なテクスチャを削除しますか？",
+  "confirmCleanTexturesBody": "この MOD のフォルダーからテクスチャファイル{count}個（{sizeMB}MB）を完全に削除します。",
+  "@confirmCleanTexturesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sizeMB": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmCleanTexturesDetail1": "GPUnityが選定した基準セットと一致するテクスチャだけを残します",
+  "confirmCleanTexturesDetail2": "対象は選択した MOD のフォルダーのみです。他のインストール済み MOD への影響はありません",
+  "confirmCleanTexturesDetail3": "この操作は取り消せません。削除したファイルを復元するには、MOD をもう一度ドロップしてください",
+  "texturesBloatDialogTitle": "不要なテクスチャが見つかりました",
+  "texturesBloatDialogBody": "このテクスチャパックに含まれるファイル{total}個のうち、GPUnityが選定した基準セットと一致するのは{relevant}個です。残りのテクスチャ{excess}個は不要な可能性があります。",
+  "@texturesBloatDialogBody": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "relevant": {
+        "type": "int"
+      },
+      "excess": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesBloatPoint1": "ゲーム起動時にエンジンがすべてのテクスチャを読み込むため、起動時間が大幅に延びます",
+  "texturesBloatPoint2": "見た目に影響しないテクスチャもプレイ中に読み込むため、不定期にカクつきやフレーム落ちが発生します",
+  "texturesBloatPoint3": "画面に映らないテクスチャにより、最大で数GBのRAMを余分に消費します",
+  "texturesBloatPoint4": "AIで高解像度化したテクスチャの一部には、ノイズや画像の破損が含まれることがあります",
+  "texturesBloatPoint5": "多くは小さなUI要素やパーティクルエフェクトなどのため、見た目にはほとんど差がありません",
+  "texturesBloatRecommendation": "不要なテクスチャは安全に削除できます。パフォーマンスを向上させるには削除をおすすめします。",
+  "texturesBloatKeepAll": "すべて残す",
+  "texturesBloatRemoveUnneeded": "不要なテクスチャを削除（{count}個）",
+  "@texturesBloatRemoveUnneeded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesProgressExtracting": "アーカイブを展開中…",
+  "texturesProgressCopying": "ファイルをコピー中…",
+  "texturesProgressAnalyzing": "テクスチャを解析中…",
+  "texturesAnalyzingSetup": "テクスチャの構成を解析中…",
+  "texturesBusyMessage": "テクスチャをインストールしています。しばらくお待ちください",
+  "texturesInstallProgress": "インストール中：{files}/{totalFiles}ファイル（{mb}/{totalMb}MB）",
+  "@texturesInstallProgress": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      },
+      "totalFiles": {
+        "type": "int"
+      },
+      "mb": {
+        "type": "int"
+      },
+      "totalMb": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesAnalyzeProgress": "解析中：テクスチャ {scanned}/{total}",
+  "@texturesAnalyzeProgress": {
+    "placeholders": {
+      "scanned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cleaningTextures": "不要なテクスチャを削除中…",
+  "textureMergeTitle": "既存の MOD に追加しますか？ 新しくインストールしますか？",
+  "textureMergeDescription": "すでにテクスチャ MOD がインストールされています。これらのファイルを既存の MOD に追加するか、新しい MOD としてインストールするか選んでください。",
+  "textureMergeNewMod": "新しい MOD としてインストール",
+  "textureMergeAddTo": "「{name}」に追加",
+  "@textureMergeAddTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneMergeTitle": "既存の MOD に追加しますか？ 新しくインストールしますか？",
+  "cutsceneMergeDescription": "すでにカットシーン MOD がインストールされています。複数のパートに分かれたカットシーンパックは同じ MOD にまとめてください。",
+  "cutsceneMergeNewMod": "新しい MOD としてインストール",
+  "cutsceneMergeAddTo": "「{name}」に追加",
+  "@cutsceneMergeAddTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "headerMods": "MOD",
+  "cutsceneBundledWith": "{modId} に同梱",
+  "@cutsceneBundledWith": {
+    "placeholders": {
+      "modId": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneSubtitleCard": "字幕と黒帯",
+  "cutsceneStatusH264": "H264",
+  "cutsceneStatusH264Tooltip": "H264形式のカットシーンを再生するには、nams.toml の [cutscene] セクションで enable_h264 を true にしてください。",
+  "modIntroTitle": "NAMSで元の data/ フォルダーを保ったまま MOD を使用",
+  "modIntroBody": "NAMSは仮想ファイルシステムを使って、元のゲームデータに nams/mods/ の MOD を重ねて読み込みます。data/ 内のファイルはコピーも上書きもされません。再インストールせずいつでも MOD の有効・無効を切り替えられ、同じキャラクターに複数の衣装をインストールできます。アンインストール時は MOD のフォルダーだけが削除され、元のゲームデータはそのまま残ります。",
+  "modListEmpty": "MOD がインストールされていません",
+  "modListEmptyHint": "上の枠に MOD のフォルダーかアーカイブをドロップしてインストールしてください。",
+  "modSearchPlaceholder": "MOD を検索…",
+  "modFilterAll": "すべて",
+  "modCollapseAll": "すべてのグループを折りたたむ",
+  "modExpandAll": "すべてのグループを展開",
+  "modBulkInstall": "フォルダーから一括インストール",
+  "modBulkInstallBusy": "インストール中（{done}/{total}）：{name}",
+  "@modBulkInstallBusy": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "modBulkInstallScanning": "フォルダー内の MOD アーカイブを検索中…",
+  "modBulkInstallNone": "このフォルダーに MOD アーカイブ（.zip / .7z / .rar）が見つかりませんでした。",
+  "modBulkInstallDone": "{total}個の MOD のうち{installed}個をインストールしました。",
+  "@modBulkInstallDone": {
+    "placeholders": {
+      "installed": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "modLooseInstall": "フォルダーから個別ファイルをインストール",
+  "modLooseInstallScanning": "フォルダー内の個別ゲームファイルを検索中…",
+  "modLooseInstallNone": "このフォルダーに個別のゲームファイル（.dat / .dtt）が見つかりませんでした。",
+  "modLooseInstallBusy": "個別ファイル{count}個をインストール中…",
+  "@modLooseInstallBusy": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "modLooseInstallProgress": "ファイルをコピー中（{done}/{total}）…",
+  "@modLooseInstallProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "modLooseInstallFinalizing": "ファイルを MOD 内に配置中…",
+  "modLooseInstallDone": "個別ファイル{count}個を {id} にインストールしました。",
+  "@modLooseInstallDone": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "id": { "type": "String" }
+    }
+  },
+  "modGroup2b": "2Bの衣装",
+  "modGroup9s": "9Sの衣装",
+  "modGroupA2": "A2の衣装",
+  "modGroupOtherOutfits": "その他の衣装",
+  "modGroupWeapons": "武器",
+  "modGroupAccessories": "アクセサリー",
+  "modGroupItems": "アイテム",
+  "modGroupEnemies": "敵",
+  "modGroupWorldProps": "フィールドオブジェクト",
+  "modGroupModelVariants": "モデルのバリエーション",
+  "modGroupMaps": "マップ／ステージ",
+  "modGroupUi": "UI／フォント",
+  "modGroupMisc": "その他のテクスチャ",
+  "modGroupArchives": "CPKアーカイブ",
+  "modGroupEffects": "エフェクト",
+  "modGroupScripting": "スクリプト",
+  "modGroupLocalization": "テキストと翻訳",
+  "modGroupCutscenes": "カットシーン",
+  "modGroupAudio": "オーディオ",
+  "modGroupTextures": "テクスチャ",
+  "modGroupNative": "ネイティブ MOD",
+  "modGroupOther": "その他",
+  "modGroupMixed": "複合コンテンツ",
+  "modGroupWax": "Wax Compact",
+  "modGroupMultiHint": "この MOD は複数のキャラクターのモデルを置き換えるため、各キャラクターの欄に表示されます。",
+  "modGroupMixedHint": "この MOD は複数の種類のコンテンツを変更します。クリックすると内容と対象カテゴリーを確認できます。",
+  "modRename": "名前を変更",
+  "modRenameDialogTitle": "MOD の名前を変更",
+  "modRenameReset": "元の名前に戻す",
+  "dropModHere": "MOD をここにドロップ",
+  "dropModHereHint": "またはクリックして選択",
+  "modKindNative": "ネイティブ",
+  "modKindNativeTooltip": "entities/ フォルダーを持つNAMS用 MOD です。TOMLバンドルで新しいアイテム、武器、衣装、アクセサリー、クエストなどを定義します。",
+  "modKindData": "データ",
+  "modKindDataTooltip": "従来形式の MOD です。通常は NieRAutomata/data/ に置くファイルを nams/mods/ で管理するため、元のデータフォルダーをそのまま保てます。",
+  "textureOutfitLinkedTitle": "衣装に連動するテクスチャ",
+  "textureOutfitLinkedSubtitle": "これらのテクスチャは各 MOD のフォルダーにあり、その衣装の装備中だけ読み込まれます。ゲーム内で衣装を変えると、NAMSがその場でテクスチャを切り替えます。",
+  "textureOutfitLinkedEntry": "テクスチャ{count}個（この衣装の装備中のみ有効）",
+  "@textureOutfitLinkedEntry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modKindTexture": "テクスチャ",
+  "modKindTextureTooltip": "テクスチャパックです。.ddsファイルは nams/inject/textures/ にインストールされ、「テクスチャ」タブで管理できます。",
+  "modKindUnknown": "不明",
+  "modKindUnknownTooltip": "このフォルダーを有効な MOD として認識できませんでした。",
+  "modCompatChip": "wax互換",
+  "modCompatChipTooltip": "既存のwax MOD との互換性を保つため、NAMSはこれらも読み込みます。",
+  "modDataChip": "+data",
+  "modDataChipTooltip": "メタデータとともに、ゲームデータに重ねて読み込む data/ フォルダーを含みます。モデル、テクスチャ、サウンドなどが格納されています。",
+  "modDetailNoSelection": "MOD を選択すると詳細が表示されます",
+  "modAuthor": "作者",
+  "modVersion": "バージョン",
+  "modRootPath": "パス",
+  "modNativeBundles": "ネイティブバンドル",
+  "modDataContent": "データの内容",
+  "modDataPlayerModels": "プレイヤーモデル",
+  "modCameraSettings": "カメラ",
+  "modCameraSettingsHint": "変更は MOD に保存され、ゲームの実行中でも反映されます。",
+  "modCameraSideOffset": "左右のオフセット",
+  "modCameraSideOffsetHint": "単位はメートルです。正の値でカメラが右に、負の値で左に移動します。",
+  "modCameraHeightOffset": "高さのオフセット",
+  "modCameraHeightOffsetHint": "単位はメートルです。正の値でカメラが上に、負の値で下に移動します。",
+  "modCameraDistanceOffset": "距離のオフセット",
+  "modCameraDistanceOffsetHint": "単位はメートルです。正の値でカメラがプレイヤーから遠ざかり、負の値で近づきます。",
+  "modCameraFovOffset": "視野角のオフセット",
+  "modCameraFovOffsetHint": "単位は度です。正の値で視野が広がり、負の値でズームインします。",
+  "modCameraPitchUpLimit": "上を向く角度の上限",
+  "modCameraPitchUpLimitHint": "水平から上向きに回転できる角度です。ゲームの標準値は72度です。",
+  "modCameraPitchDownLimit": "下を向く角度の上限",
+  "modCameraPitchDownLimitHint": "水平から下向きに回転できる角度です。ゲームの標準値は72度です。",
+  "threeDInspectorOpen": "3Dインスペクターを開く",
+  "threeDInspectorClose": "3Dインスペクターを閉じる",
+  "threeDInspectorResetCamera": "カメラをリセット",
+  "threeDInspectorControls": "左ドラッグ：回転　右ドラッグ：平行移動　ホイール：ズーム　Esc：閉じる",
+  "threeDInspectorVertices": "頂点",
+  "threeDInspectorTriangles": "三角形",
+  "threeDInspectorLod": "LOD",
+  "threeDInspectorMeshes": "メッシュ",
+  "threeDInspectorExpand": "3Dインスペクターを拡大",
+  "threeDInspectorOutfit": "衣装",
+  "threeDInspectorVariant": "モデルのバリエーション",
+  "threeDInspectorVariantNormal": "通常",
+  "threeDInspectorVariantDamaged": "損傷",
+  "threeDInspectorVariantBase": "基本",
+  "threeDInspectorVariantSelfDestruct": "自爆",
+  "threeDInspectorVariantDamagedLeft": "左側損傷",
+  "threeDInspectorVariantDamagedRight": "右側損傷",
+  "threeDInspectorVariantDamagedHoles": "穴の開いた状態",
+  "threeDInspectorVariantDamaged2bHand": "損傷（2Bの手）",
+  "threeDInspectorVariantArmor": "アーマー",
+  "threeDInspectorVariantDlc": "DLC",
+  "threeDInspectorVariantDlcDamaged": "DLC（損傷）",
+  "threeDInspectorVariantDlcDamagedLeft": "DLC（左側損傷）",
+  "threeDInspectorVariantDlcDamagedRight": "DLC（右側損傷）",
+  "threeDInspectorVariantDlcDamagedHoles": "DLC（穴の開いた状態）",
+  "threeDInspectorVariantDlcDamaged2bHand": "DLC（損傷・2Bの手）",
+  "threeDInspectorVariantBerserk": "バーサーカーモード",
+  "threeDInspectorOutfitNumber": "衣装 {id}",
+  "@threeDInspectorOutfitNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "threeDInspectorStates": "状態",
+  "threeDInspectorStateSelfDestructed": "自爆後／破損",
+  "threeDInspectorStateEyemask": "目隠し",
+  "threeDInspectorStateCombat": "戦闘",
+  "threeDInspectorStatePrologue": "プロローグ",
+  "threeDInspectorStateHoly": "穴の開いた状態",
+  "threeDInspectorStateNoRight": "右側欠損",
+  "threeDInspectorStateTower": "塔",
+  "threeDInspectorStateWig": "ウィッグで髪を置き換え",
+  "threeDInspectorMissingMeshes": "設定されたメッシュのうち{count}個が見つかりません",
+  "@threeDInspectorMissingMeshes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modRequiresLabel": "必須 MOD",
+  "modRequiresPluginsLabel": "必須プラグイン",
+  "modRequiresMissing": "不足",
+  "modConflictsLabel": "競合",
+  "modLoadOrderHint": "これらの MOD は同じファイルを置き換えます。ドラッグして順序を変えると、一番上の MOD が優先されます。",
+  "modConflictKeep": "この MOD を残す",
+  "modConflictResolve": "競合を解決",
+  "modConflictDialogTitle": "どの MOD を優先しますか？",
+  "modConflictKeepTooltip": "{id} を残し、ほかの MOD を無効にします",
+  "@modConflictKeepTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modConflictPickBody": "有効な MOD {mods}個が同じ{files, plural, =1{1個のファイル} other{{files}個のファイル}}を置き換えます。残す MOD を選択してください。それ以外は無効になります。",
+  "@modConflictPickBody": {
+    "placeholders": {
+      "mods": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "modConflictOverlapFile": "{otherId} にも {file} が含まれています",
+  "@modConflictOverlapFile": {
+    "placeholders": {
+      "otherId": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modOpenFolder": "フォルダーを開く",
+  "modEnable": "有効にする",
+  "modDisable": "無効にする",
+  "modDisabled": "無効",
+  "modDisabledTooltip": "この MOD は無効です。次回のゲーム起動時にNAMSはこの MOD を読み込みません。再び有効にすれば読み込まれます。削除や再インストールは不要です。",
+  "modEnableTooltip": "NAMSがこの MOD を読み込みます。クリックするとファイルを残したまま無効にできます。",
+  "modDefaultTooltip": "ゲームの起動時から、ファイルが NieRAutomata/data にあるときと同じように有効になります。クリックすると解除します。",
+  "modSetDefaultTooltip": "NieRAutomata/data にファイルをコピーせず、ゲームの起動時からこの MOD を有効にします。",
+  "modSetDefaultOutfitTooltip": "NieRAutomata/data にファイルをコピーせず、ゲームの起動時からこの衣装を着用します。既定の衣装は1つだけなので、現在の既定の衣装が置き換わります。",
+  "modDefaultChip": "既定",
+  "modDefaultKindOutfitBare": "衣装",
+  "modDefaultKindOutfitConfig": "衣装＋設定",
+  "modDefaultKindOutfitAnimation": "アニメーション",
+  "modDefaultKindOutfitBareTooltip": "モデルファイルを直接置き換えます。既定の衣装に設定できるのは同時に1つまでです。",
+  "modDefaultKindOutfitConfigTooltip": "衣装の設定ファイルが含まれているため、衣装とともにメッシュの表示ルールやエフェクトが読み込まれます。既定の衣装に設定できるのは同時に1つまでです。",
+  "modDefaultKindOutfitAnimationTooltip": "アニメーションデータです。どの衣装を着用していても有効です。",
+  "modDefaultReplaceTitle": "既定の設定を置き換えますか？",
+  "modDefaultReplaceBody": "現在、ゲーム起動時に{model}が着用する衣装は「{current}」で設定されています。\n\n1人のキャラクターに同時に設定できる衣装 MOD は1つなので、「{next}」を既定にすると現在の設定が解除されます。",
+  "@modDefaultReplaceBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modDefaultReplaceConfirm": "置き換える",
+  "modDefaultOutfitAuto": "既定の衣装",
+  "modDefaultOutfitPickTooltip": "この MOD には複数の衣装が含まれています。ゲーム起動時に着用する衣装を選んでください。「既定の衣装」はアイテムを使用していないときに着用する衣装です。",
+  "modDefaultRowTooltip": "ゲーム起動時から有効：{files}",
+  "@modDefaultRowTooltip": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "modDisableNotice": "無効にしました。次回のゲーム起動時に反映されます。",
+  "modEnableNotice": "有効にしました。次回のゲーム起動時に反映されます。",
+  "modUninstall": "アンインストール",
+  "modUninstallConfirmTitle": "MOD をアンインストールしますか？",
+  "modUninstallConfirmBody": "MOD フォルダー「{id}」を完全に削除します。",
+  "@modUninstallConfirmBody": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modProfileLabel": "プロファイル",
+  "modProfileNewButton": "新規",
+  "modProfileRenameButton": "名前を変更",
+  "modProfileDeleteButton": "削除",
+  "modProfileNewDialogTitle": "新しいプロファイル",
+  "modProfileNewDialogHint": "プロファイル名（英数字、_、-）",
+  "modProfileRenameDialogTitle": "プロファイル名を変更",
+  "modProfileDeleteDialogTitle": "プロファイルを削除しますか？",
+  "modProfileDeleteDialogBody": "mods_profile_{name}/ フォルダーと、このプロファイルに含まれるテクスチャパックを完全に削除します。この操作は取り消せません。",
+  "@modProfileDeleteDialogBody": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileDeleteConfirm": "削除",
+  "modProfileErrorNameEmpty": "名前を入力してください",
+  "modProfileErrorNameInvalid": "英数字、_、- のみ使用できます",
+  "modProfileErrorNameCollision": "同じ名前のプロファイルがすでに存在します",
+  "modProfileErrorDeleteActive": "このプロファイルを削除するには、先に別のプロファイルに切り替えてください",
+  "modProfileErrorDeleteLast": "最後の1つのプロファイルは削除できません",
+  "modProfileErrorTargetMissing": "プロファイルのフォルダーがディスク上に見つかりません",
+  "modProfileErrorFsBusy": "ファイルシステムが使用中です。ゲームを終了してから再試行してください。",
+  "modProfileLockedRunning": "プロファイルを変更する前にゲームを終了してください。",
+  "modProfileEmptyHint": "空のプロファイルです。MOD をドロップして追加してください",
+  "modProfileSwitchedToast": "プロファイル「{name}」に切り替えました",
+  "@modProfileSwitchedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileCreatedToast": "プロファイル「{name}」を作成して切り替えました",
+  "@modProfileCreatedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileDeletedToast": "プロファイル「{name}」を削除しました",
+  "@modProfileDeletedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileRenamedToast": "プロファイル名を「{name}」に変更しました",
+  "@modProfileRenamedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modInstallNeedsName": "MOD に名前を付ける",
+  "modInstallExistsPickAnother": "「{id}」という名前の MOD はすでに存在します。別の名前を選んでください。",
+  "@modInstallExistsPickAnother": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modInspectBusy": "MOD を確認中…",
+  "modInstallBusy": "MOD をインストール中…",
+  "modVariantDialogTitle": "インストールする内容を選択",
+  "modVariantDialogSubtitle": "このアーカイブには複数の選択肢が含まれています。インストールしたいものを選んでください。",
+  "modOutfitChoiceDialogTitle": "インストールする内容を選択",
+  "modOutfitChoiceDialogSubtitle": "インストールしたい項目にチェックを入れてください。各項目は個別の MOD としてインストールされます。衣装に付属するテクスチャも一緒にインストールされます。使用するセットは後から「テクスチャ」タブで調整できます。",
+  "variantCatPlayer": "衣装",
+  "variantCatWeapon": "武器",
+  "variantCatAccessory": "アクセサリー",
+  "variantCatEnemy": "敵",
+  "variantCatModelVariant": "モデルのバリエーション",
+  "variantCatItem": "アイテム",
+  "variantCatWorldProp": "フィールドオブジェクト",
+  "variantCatMap": "マップ",
+  "variantCatEffects": "エフェクト",
+  "variantCatScripting": "スクリプト",
+  "variantCatLocalization": "翻訳",
+  "variantCatUi": "UI",
+  "variantCatCutscenes": "カットシーン",
+  "variantCatAudio": "オーディオ",
+  "variantCatMisc": "その他のコンテンツ",
+  "variantCatOther": "その他",
+  "variantPickOneSuffix": "1つ選択",
+  "modVariantSelectAll": "すべて選択",
+  "modVariantSelectNone": "選択をすべて解除",
+  "modVariantInstall": "インストール",
+  "modVariantInstallSelected": "{count}件をインストール",
+  "@modVariantInstallSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modVariantTexture": "テクスチャ",
+  "modVariantInstalledToast": "選択した{count}件をインストールしました",
+  "@modVariantInstalledToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modUninstallBusy": "MOD をアンインストール中…",
+  "modInstalled": "インストールしました：{id}",
+  "@modInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modInstallFailed": "インストールに失敗しました：{reason}",
+  "@modInstallFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "modInstallReasonUnknownDrop": "このフォルダーの構成は、対応するどの MOD 形式にも一致しません。",
+  "modInstallReasonUnsupportedNasa": "これはNASA MOD（sadfutago.cpkを含む）です。このランチャーは対応していません。",
+  "modInstallReasonInvalidMixed": "MOD の構成が無効です。エンティティとwax形式の設定を混在させることはできません。",
+  "modInstallReasonNativeEmpty": "entities/ にエンティティファイルが見つかりませんでした。",
+  "modInstallReasonDataEmpty": "認識できるコンテンツが見つかりませんでした。",
+  "modInstallReasonArchiveExtractFailed": "アーカイブを展開できませんでした。",
+  "modInstallReasonMoveFailed": "ファイルを nams/mods/ に移動できませんでした。",
+  "modInstallReasonTextureOnly": "これはテクスチャパック（.ddsファイルのみ）です。「テクスチャ」タブからインストールしてください。",
+  "modUninstalled": "削除しました：{id}",
+  "@modUninstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modCountFiles": "{count, plural, =1{ファイル1個} other{ファイル{count}個}}",
+  "@modCountFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponConvertTitle": "武器コンバーター",
+  "weaponConvertDesc": "ダウンロードした武器 MOD をドロップしてください。通常は元の武器を上書きしますが、ランチャーが空きスロットに移すことで元の武器を残せます。",
+  "weaponConvertDropTitle": "武器 MOD をドロップ",
+  "weaponConvertDropHint": ".datまたは.dttファイルをここにドロップするか、クリックして選択してください。両方のファイルが同じフォルダーに必要です。",
+  "weaponConvertDropInvalid": "武器ファイルとして認識できません。wp0003.datのようなファイルを指定してください。",
+  "weaponConvertNeedsBothFiles": ".datと.dttの両方のファイルを同じフォルダーに置いてください。",
+  "weaponConvertDetected": "ファイル名から武器種を判別しました。移動先でも同じ武器種とそのアニメーションが使用されます。",
+  "weaponConvertNextSlot": "別のスロット",
+  "weaponConvertRun": "空きスロットに移動",
+  "weaponConvertDone": "{stem} として書き出しました",
+  "@weaponConvertDone": {
+    "placeholders": {
+      "stem": {
+        "type": "String"
+      }
+    }
+  },
+  "weaponConvertNextStep": "モデルを配置しました。独立した武器にするには、上のビルダーで obj_id を {objId} に設定して武器を作成してください。",
+  "@weaponConvertNextStep": {
+    "placeholders": {
+      "objId": {
+        "type": "String"
+      }
+    }
+  },
+  "weaponPreviewFailed": "このモデルのプレビューは表示できませんが、変換は続行できます。",
+  "weaponBuilderTitle": "武器ビルダー",
+  "weaponBuilderDesc": "名前と攻撃力を入力すると、ランチャーが武器の空きスロットを選び、ファイルを書き出します。",
+  "weaponBuilderDropTitle": "武器モデルをドロップ",
+  "weaponBuilderDropHint": "武器の.datと.dttのファイル一式を指定してください。",
+  "weaponBuilderNeedsModel": "先に武器モデルをドロップしてください。",
+  "weaponBuilderModelReady": "独立した武器として追加されるため、既存の武器は上書きされません。",
+  "weaponBuilderName": "武器名",
+  "weaponBuilderNameHint": "インベントリに表示される名前（例：白の約定）",
+  "weaponBuilderDescription": "説明",
+  "weaponBuilderDescriptionHint": "プレイヤーが武器を確認したときに表示される説明",
+  "weaponBuilderType": "武器種",
+  "weaponTypeSmallSword": "小型剣",
+  "weaponTypeLargeSword": "大型剣",
+  "weaponTypeSpear": "槍",
+  "weaponTypeCombatBracer": "格闘武器",
+  "weaponBuilderLevels": "強化レベル",
+  "weaponBuilderAddLevel": "レベルを追加",
+  "weaponBuilderLevelNumber": "レベル {n}",
+  "@weaponBuilderLevelNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderDamage": "攻撃力",
+  "weaponBuilderItemId": "インベントリ番号",
+  "weaponBuilderObjId": "武器番号",
+  "weaponBuilderObjIdHint": "どちらの番号も MOD フォルダーの名前から決まります。フォルダー名ごとに異なる武器番号になるため、公開した MOD の番号が他の作者の MOD と重複しにくくなります。番号を変えるにはフォルダー名を変更してください。",
+  "weaponBuilderNeedsGameDir": "先にNieR:Automataのフォルダーを選択してください。",
+  "weaponBuilderNeedsName": "武器の名前を入力してください。",
+  "weaponBuilderNoFreeSlot": "この武器種にはモデルの空きスロットがありません。",
+  "weaponBuilderCreate": "武器を作成",
+  "weaponBuilderEffects": "特殊効果",
+  "weaponBuilderAddEffect": "効果を追加",
+  "weaponBuilderEffectsHint": "任意で設定できます。武器の装備中に与えるダメージ、速度、ダッシュを変更したり、特定の効果を無効化したりできます。",
+  "weaponBuilderTrailNormal": "攻撃の軌跡",
+  "weaponBuilderTrailBerserk": "攻撃の軌跡（バーサーカーモード）",
+  "weaponBuilderTrailHint": "0～665のエフェクトを指定できます。590～641は武器の軌跡、それ以外はゲーム内の各種エフェクトです。435と436はクラッシュするためスキップされます。",
+  "weaponBuilderEffectWhen": "適用対象",
+  "weaponBuilderEffectWhenAny": "全員",
+  "weaponBuilderEffectOn": "有効",
+  "weaponBuilderIcon": "インベントリのアイコン",
+  "weaponBuilderIconHint": "インベントリやショップに表示されます。",
+  "weaponBuilderStoryIcon": "ウェポンストーリーの画像",
+  "weaponBuilderStoryIconHint": "ウェポンストーリーの本文の横に表示されます。",
+  "weaponBuilderDetails": "メニューのテキスト",
+  "weaponBuilderHelpShort": "短い説明",
+  "weaponBuilderHelpShortHint": "表示スペースの小さなメニューに表示される1行の説明",
+  "weaponBuilderStory": "ウェポンストーリー",
+  "weaponBuilderStoryHint": "武器ページに表示されるストーリー本文",
+  "weaponBuilderSkillName": "スキル{n}の名前",
+  "@weaponBuilderSkillName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderSkillDesc": "スキル{n}の効果",
+  "@weaponBuilderSkillDesc": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderSkillNameHint": "スキルがない場合は空欄",
+  "weaponBuilderSkillDescHint": "スキルの効果を入力",
+  "weaponBuilderTraitId": "特性",
+  "weaponBuilderTraitNone": "なし",
+  "weaponBuilderUpgrades": "強化費用",
+  "weaponBuilderAddUpgrade": "強化段階を追加",
+  "weaponBuilderUpgradeLevel": "レベル{n}への強化",
+  "@weaponBuilderUpgradeLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderUpgradeCost": "費用",
+  "weaponBuilderUpgradeHint": "強化項目を追加しないと、鍛冶屋でこの武器を強化できません。",
+  "outfitBuilderTitle": "衣装ビルダー",
+  "outfitBuilderDesc": "プレイヤーモデルをドロップし、状態ごとに表示するメッシュを選ぶと、ランチャーが衣装と対応するアイテムを書き出します。",
+  "outfitBuilderDropTitle": "プレイヤーモデルをドロップ",
+  "outfitBuilderDropHint": ".datまたは.dttのプレイヤーモデルをここにドロップするか、クリックして選択してください。",
+  "outfitBuilderDropInvalid": ".datまたは.dttファイルを指定してください。",
+  "outfitBuilderDropUnknownModel": "既知のプレイヤーモデルではありません。pl0000、pl000d（2B）、pl0200、pl020d（9S）、pl0100、pl010d（A2）のいずれかを指定してください。",
+  "outfitBuilderCharacterDetected": "モデルファイルからキャラクターを判別しました。変更するには別のモデルをドロップしてください。",
+  "outfitBuilderNoModelInArchive": "アーカイブ内にモデルが見つかりませんでした。",
+  "outfitBuilderMeshesInModel": "{count, plural, =1{このモデルのメッシュ：1個} other{このモデルのメッシュ：{count}個}}",
+  "@outfitBuilderMeshesInModel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitBuilderAcquisitionTitle": "プレイヤーの入手方法",
+  "outfitBuilderAutoGive": "インベントリに直接追加",
+  "outfitBuilderAutoGiveHint": "セーブデータの読み込み時に追加されます。ゲーム内で探す必要はありません。",
+  "outfitBuilderInShop": "ショップで販売",
+  "outfitBuilderInShopHint": "プレイヤーが購入できるようにショップの商品に追加します。",
+  "outfitBuilderShopName": "ショップ",
+  "shopStateRouteABeforeRuinsCollapse": "Aルート：廃墟都市の陥没前",
+  "shopStateRouteAAfterRuinsCollapse": "Aルート：廃墟都市の陥没後",
+  "shopStateRouteBBeforeRuinsCollapse": "Bルート：廃墟都市の陥没前",
+  "shopStateRouteBAfterRuinsCollapse": "Bルート：廃墟都市の陥没後",
+  "shopStateRouteC": "C・Dルート、またはエンディングAとBに到達後",
+  "shopStateEndingCOrD": "エンディングCまたはDに到達後",
+  "shopStateEndingCAndD": "エンディングCとDの両方に到達後",
+  "outfitBuilderShopStateAll": "すべて",
+  "outfitBuilderShopState": "ストーリー進行度",
+  "outfitBuilderShopStateHint": "ショップで販売が始まるストーリーの進行度です。0はゲーム開始時を表します。",
+  "outfitBuilderBuyPrice": "価格",
+  "outfitMeshMore": "オプション",
+  "outfitMeshPreviewToggle": "プレビューでのみこのメッシュの表示／非表示を切り替える",
+  "logWrapOn": "長い行を折り返す",
+  "logWrapOff": "長い行の末尾を非表示にする",
+  "outfitMeshAlways": "常に表示",
+  "outfitMeshCombatOnly": "戦闘中のみ",
+  "outfitMeshOutOfCombatOnly": "非戦闘時のみ",
+  "outfitMeshEyemaskOnly": "目隠し装着時のみ",
+  "outfitMeshNoEyemaskOnly": "目隠しを外したときのみ",
+  "outfitMeshFeatherOnly": "無傷のときのみ",
+  "outfitMeshBrokenOnly": "損傷時のみ",
+  "outfitMeshNever": "常に非表示",
+  "outfitMeshHideOnSelfDestruct": "自爆後は非表示",
+  "outfitMeshHairsprayTint": "ヘアスプレーで色を変更",
+  "outfitMeshReplacedByWig": "ウィッグで置き換え",
+  "outfitBuilderName": "衣装名",
+  "outfitBuilderNameHint": "ワードローブに表示される名前（例：黒いドレス）",
+  "outfitBuilderDescription": "アイテムの説明",
+  "outfitBuilderDescriptionHint": "プレイヤーがアイテムを確認したときに表示される説明",
+  "outfitBuilderModId": "MOD フォルダー",
+  "outfitBuilderOutfitId": "衣装ID",
+  "outfitBuilderItemId": "アイテムID",
+  "outfitBuilderIdHint": "両方のIDは自動で割り当てられます。特定の番号を使いたい場合だけ変更してください。",
+  "outfitBuilderIdTaken": "この衣装IDはすでにこのキャラクターで使用されています。",
+  "outfitBuilderCopyModel": "モデルを MOD にコピー",
+  "outfitBuilderCopyModelHint": ".datと.dttを data/pl/ にコピーし、この MOD だけで使用できるようにします。",
+  "outfitBuilderNeedsGameDir": "先にNieR:Automataのフォルダーを選択してください。",
+  "outfitBuilderNeedsName": "衣装の名前を入力してください。",
+  "outfitBuilderNeedsModel": "先にプレイヤーモデルをドロップしてください。",
+  "outfitBuilderCreate": "衣装を作成",
+  "outfitBuilderCreated": "{path} を作成しました",
+  "@outfitBuilderCreated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitBuilderOpenFolder": "フォルダーを開く",
+  "outfitBuilderPreview": "書き込まれるファイルの内容",
+  "outfitStateBase": "基本",
+  "outfitStateBaseHint": "通常時に表示するメッシュです。どこかに1つでもチェックを入れると、すべてのメッシュが初期状態で非表示になり、選択したものだけが表示されます。",
+  "outfitStateCombat": "戦闘中",
+  "outfitStateCombatHint": "戦闘中に基本のメッシュに追加して表示します。元のゲームでは戦闘時の表情がここに設定されています。",
+  "outfitStateNonCombat": "非戦闘時",
+  "outfitStateNonCombatHint": "戦闘していないときに表示します。元のゲームでは通常時の表情がここに設定されています。",
+  "outfitStateEyemask": "目隠しあり",
+  "outfitStateEyemaskHint": "目隠しを装着しているときに表示します。元のゲームではEyemaskメッシュがここに設定されています。",
+  "outfitStateNonEyemask": "目隠しなし",
+  "outfitStateNonEyemaskHint": "ゴーグルを装備したときなど、目隠しを外しているときに表示します。元のゲームではまつげがここに設定されています。",
+  "outfitStateSelfDestructShow": "自爆後に表示",
+  "outfitStateSelfDestructShowHint": "キャラクターが自爆した後に表示します。",
+  "outfitStateSelfDestructHide": "自爆後に非表示",
+  "outfitStateSelfDestructHideHint": "キャラクターが自爆した後に非表示にします。元のゲームではスカートがここに設定されています。",
+  "outfitStateBroken": "羽飾りなし",
+  "outfitStateBrokenHint": "羽飾りが表示されていないときに表示します。自爆とは別の状態です。",
+  "outfitStateNonBroken": "羽飾りあり",
+  "outfitStateNonBrokenHint": "羽飾りが表示されているときに表示します。通常はこちらの状態です。",
+  "outfitStateWig": "ウィッグ",
+  "outfitStateWigHint": "ウィッグで置き換える本体側のメッシュです。ウィッグの装着中は非表示になります。元のゲームではHairがここに設定されています。",
+  "outfitStateHairspray": "ヘアスプレーの着色対象",
+  "outfitStateHairsprayHint": "ヘアスプレーで着色するメッシュです。表示状態は変わりません。空欄の場合はHairを使用します。",
+  "outfitStatePrologue": "プロローグ",
+  "outfitStatePrologueHint": "プロローグで9Sが重度の損傷を受けている間、基本のメッシュを置き換えます。",
+  "outfitStateHoly": "穴の開いた状態",
+  "outfitStateHolyHint": "9Sの体にいくつも穴が開いている間、基本のメッシュを置き換えます。",
+  "outfitStateNoRight": "右腕欠損",
+  "outfitStateNoRightHint": "9Sが右腕を失った後、基本のメッシュを置き換えます。",
+  "outfitStateTower": "塔",
+  "outfitStateTowerHint": "塔の中で基本のメッシュを置き換えます。"
+}

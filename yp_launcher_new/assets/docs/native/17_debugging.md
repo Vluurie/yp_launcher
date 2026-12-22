@@ -2,7 +2,8 @@
 
 ## Where the logs are
 
-Everything is written to the `logs\` folder next to `NAMS.exe`:
+Everything is written to `<install folder>\nams\logs\` when running with
+`nams.dll`, or to the `logs\` folder next to `NAMS.exe` in standalone mode:
 
 | File | What is in it |
 |---|---|

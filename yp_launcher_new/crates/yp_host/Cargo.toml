@@ -18,6 +18,8 @@ sha1.workspace = true
 dirs.workspace = true
 jiff.workspace = true
 indexmap.workspace = true
+ureq.workspace = true
+rustls.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 procfs = { version = "0.18", default-features = false }

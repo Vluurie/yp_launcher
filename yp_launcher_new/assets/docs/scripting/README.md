@@ -53,6 +53,8 @@
 | [ConditionCommands](ConditionCommands.md) | Sends one set of commands if a condition holds, another if not |
 | [CameraAction](CameraAction.md) | Takes over the camera |
 | [CameraTargetAction](CameraTargetAction.md) | Turns the camera to look at something |
+| [PathCameraAction](PathCameraAction.md) | Holds the camera at a fixed angle and optionally guides the player along a path |
+| [PathCameraArea](PathCameraArea.md) | A PathCameraAction triggered by a region, with blend-in and blend-out |
 
 **NAMS custom actions**
 

@@ -158,13 +158,13 @@ round quickly while pulling back slowly.
 [plain action](PathCameraAction.md) and are described there. This one carries every one of
 them.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="PathCameraArea">0xf0213c66</code>
-	<name eng="Pass camera area - first room 1st floor">パスカメラエリア-最初の部屋1階</name>
-	<id>0x59ac7258</id>
+	<name>example_path_camera_area</name>
+	<id>0x10000015</id>
 	<attribute>0x0</attribute>
 	<route>
 		<attribute>0x0</attribute>
@@ -178,17 +178,17 @@ them.
 		<nodes>
 			<size>2</size>
 			<value>
-				<point>908.441772 -30.21022 -323.869843</point>
+				<point>100 0 200</point>
 			</value>
 			<value>
-				<point>938.304565 -30.21022 -340.968231</point>
+				<point>130 0 200</point>
 			</value>
 		</nodes>
 		<resolution>8</resolution>
 	</playerPath>
 	<offset>0 4 -20</offset>
 	<fixHeightUse_>1</fixHeightUse_>
-	<fixHeight_>-23.459999</fixHeight_>
+	<fixHeight_>5</fixHeight_>
 	<playerY>0</playerY>
 	<branchDist>2</branchDist>
 	<excludeArea>
@@ -213,12 +213,12 @@ them.
 	<usePos>1</usePos>
 	<useTarget>1</useTarget>
 	<pos>
-		<position>937.350525 -25.635801 -310.449829</position>
-		<rotation>0 0.523599 0</rotation>
+		<position>115 6 180</position>
+		<rotation>0 0 0</rotation>
 	</pos>
 	<tar>
-		<position>922.225159 -28.83931 -336.866943</position>
-		<rotation>0 0.523599 0</rotation>
+		<position>115 2 200</position>
+		<rotation>0 0 0</rotation>
 	</tar>
 	<slideUp_>0.5</slideUp_>
 	<slideDown_>0.25</slideDown_>
@@ -232,9 +232,9 @@ them.
 		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>923.752258 -33.107903 -332.918091</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>15.5277 8.033354 2.208687</scale>
+			<position>115 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>16 8 4</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>

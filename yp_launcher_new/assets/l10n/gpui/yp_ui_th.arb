@@ -51,5 +51,6 @@
   "uiSelectAll": "เลือกทั้งหมด",
   "uiKeyCtrl": "Ctrl",
   "uiKeyCmd": "Cmd",
-  "uiShortcut": "{modifier}+{key}"
+  "uiShortcut": "{modifier}+{key}",
+  "uiAppearanceNewDesign": "รูปลักษณ์ — มีดีไซน์ใหม่ให้เลือกใช้"
 }

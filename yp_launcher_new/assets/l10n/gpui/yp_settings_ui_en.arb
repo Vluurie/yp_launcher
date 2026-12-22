@@ -212,5 +212,74 @@
     }
   },
   "namsDllConsole": "Open console",
-  "namsDllConsoleDescription": "Opens a console window with the NAMS output next to the game."
+  "namsDllConsoleDescription": "Opens a console window with the NAMS output next to the game.",
+  "d3d12UpscalersTitle": "D3D12 Super-Resolution DLLs",
+  "d3d12UpscalersDesc": "Optional runtime DLLs downloaded on demand next to NAMS.exe.",
+  "d3d12UpscalerDlssTitle": "NVIDIA DLSS (v310.9.16)",
+  "d3d12UpscalerDlssDesc": "Requires an NVIDIA RTX GPU and the D3D12 backend (nvngx_dlss.dll).",
+  "d3d12UpscalerFsrTitle": "AMD FSR 3.1+ (v2.4.0)",
+  "d3d12UpscalerFsrDesc": "Works on any D3D12 GPU (amd_fidelityfx_loader_dx12.dll + amd_fidelityfx_upscaler_dx12.dll, ~55 MB).",
+  "d3d12UpscalerInstalled": "Installed",
+  "d3d12UpscalerNotInstalled": "Not installed",
+  "d3d12UpscalerDownload": "Download",
+  "d3d12UpscalerRemove": "Remove",
+  "d3d12UpscalerRemoving": "Removing…",
+  "d3d12UpscalerDownloading": "Downloading {file} ({progress})",
+  "@d3d12UpscalerDownloading": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerRestartNotice": "NAMS is currently running. Restart the game for upscaler DLL changes to take effect.",
+  "d3d12UpscalerErrInUse": "{file} is currently in use. Close the game and try again.",
+  "@d3d12UpscalerErrInUse": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrHttp": "Download failed for {file} (HTTP {status}).",
+  "@d3d12UpscalerErrHttp": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "d3d12UpscalerErrInvalidPe": "Downloaded {file} is not a valid Windows DLL (missing MZ header).",
+  "@d3d12UpscalerErrInvalidPe": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrNetwork": "Could not download {file}: {detail}",
+  "@d3d12UpscalerErrNetwork": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrIo": "Could not update upscaler files: {detail}",
+  "@d3d12UpscalerErrIo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -8,7 +8,7 @@ exclude = ["patches"]
 image = { path = "patches/image" }
 
 [workspace.package]
-version = "5.0.0-pre"
+version = "5.0.0"
 edition = "2024"
 license = "CC-BY-NC-SA-4.0"
 
@@ -65,6 +65,8 @@ zip = { version = "9.5.0", default-features = false, features = ["deflate-flate2
 sevenz-rust2 = { version = "0.25.0", default-features = false, features = ["bzip2", "ppmd"] }
 unrar-ng = "0.7.7"
 encoding_rs = "0.8.44"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

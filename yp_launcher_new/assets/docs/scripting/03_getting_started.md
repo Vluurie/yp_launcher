@@ -5,20 +5,22 @@
 NieR:Automata has no modding support of its own. It reads its content out of sealed archives
 and offers no way in.
 
-**NAMS** is the runtime that adds modding support. A session launched through NAMS runs the game with a
-virtual file system in front of it, so files sitting in a mod folder are found in place of
-the packed ones. Nothing on disk is modified, and a normal Steam launch stays vanilla.
+**NAMS** is the runtime that adds modding support. It runs either as a drop-in proxy DLL
+(`nams.dll`, loaded automatically when you launch through Steam) or as a standalone host
+(`NAMS.exe`). Both put a virtual file system in front of the packed archives, so files sitting in
+a mod folder are found in place of the packed ones without modifying archives on disk. With
+`nams.dll` installed, pass `--vanilla` in launch options to start a clean session without mods.
 
 **YoRHa Protocol** is what you install, and it brings NAMS with it. It is also where the
 tools live: the mod manager, the launcher, and the in-game workspace that opens with **F1**,
 which holds the quest editor.
 
 ```
-   Steam                                NAMS
-   ┌────────────────────────┐           ┌────────────────────────┐
-   │  the game as shipped   │           │  the game plus the     │
-   │  no mods               │           │  mods you installed    │
-   └────────────────────────┘           └────────────────────────┘
+   With --vanilla (or without NAMS)     With NAMS (nams.dll via Steam, or NAMS.exe)
+   ┌────────────────────────┐           ┌──────────────────────────────────────────┐
+   │  unmodded session      │           │  session plus the mods you installed     │
+   │  no mods mounted       │           │  virtual file system + entities active   │
+   └────────────────────────┘           └──────────────────────────────────────────┘
 ```
 
 Both come from the [YoRHa Protocol download
@@ -160,8 +162,9 @@ What you cannot do is verify a quest by reading it. Put the change in, then go a
 
 Check these first.
 
-**The session is not a NAMS one.** A quest launched through Steam directly does not exist:
-its folder is never mounted and nothing registers it.
+**The session is not running under NAMS.** If `nams.dll` is not installed in the install folder,
+or `--vanilla` was passed, or you did not launch via `NAMS.exe`, mod folders are never mounted
+and nothing registers your quest.
 
 **The group is off.** Nothing runs when its switch is off, and no error says so. Check the
 scene state the group waits for; it can also be waiting for one to be **absent**.

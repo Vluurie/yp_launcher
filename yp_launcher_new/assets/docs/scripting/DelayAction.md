@@ -29,13 +29,13 @@ To wait for something to happen rather than for a fixed time, use a
 [ConditionBlock](ConditionBlock.md), which can hold on for a moment afterwards through its
 own `delay`.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="DelayAction">0x149c7bdf</code>
-	<name eng="delay block">遅延ブロック</name>
-	<id>0xc4216f70</id>
+	<name>example_delay</name>
+	<id>0x10000008</id>
 	<attribute>0x8</attribute>
 	<delay>2</delay>
 </action>

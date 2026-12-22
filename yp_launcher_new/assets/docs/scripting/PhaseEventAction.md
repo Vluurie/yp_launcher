@@ -270,13 +270,13 @@ shortly before the end, while the last moment is still playing.
 `0x10000` starts pulling the cutscene into memory ahead of time, so it is ready when the
 moment comes instead of loading then. It happens once and the mark clears itself afterwards.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="PhaseEventAction">0x69108577</code>
-	<name eng="replay event">イベントの再生</name>
-	<id>0xc205c81c</id>
+	<name>example_phase_event</name>
+	<id>0x10000016</id>
 	<attribute>0x10</attribute>
 	<eventNo>0x910</eventNo>
 	<subPhase>"invalid value"</subPhase>
@@ -284,28 +284,20 @@ moment comes instead of loading then. It happens once and the mark clears itself
 		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>805.695679 -36.398117 -264.304321</position>
-			<rotation>0 -1.04 0</rotation>
-			<scale>6.776062 23.028837 5.491165</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>8 10 8</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>
 	</area>
 	<loadArea>
-		<size>2</size>
+		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>805.695679 -38.085182 -264.304321</position>
-			<rotation>0 -1.04 0</rotation>
-			<scale>30.067209 26.927139 28.24596</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>820.426453 -84.428772 -213.057144</position>
-			<rotation>0 -0.78 0</rotation>
-			<scale>38.274658 123.035133 45.442562</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>30 20 30</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>

@@ -61,8 +61,6 @@ your entries unfold below it; select one and its description shows in
 the detail panel. **Archives** appears in the Data menu once any archive
 is unlocked, yours included.
 
-<!-- screenshot: Data menu → Archives with a custom category opened -->
-
 ## How do I show a picture with my archive?
 
 Ship the picture as a `.dat`/`.dtt` texture pair in the `data\misctex\`

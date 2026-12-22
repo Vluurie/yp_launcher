@@ -76,17 +76,17 @@ ran. Only three actions in the game use it.
 [plain action](EnemySetAction.md), and what gets placed is described under
 [layouts](_layouts.md).
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="EnemySetArea">0xe8fefe4b</code>
-	<name eng="Enemy Set Area_Reception">敵セットエリア_受付</name>
-	<id>0x4e0e986</id>
+	<name>example_enemy_set_area</name>
+	<id>0x1000000a</id>
 	<attribute>0x1</attribute>
 	<layouts>
 		<normal>
-			<id>0x1f81b925</id>
+			<id>0x10000201</id>
 			<flags>0x0</flags>
 			<parent>
 				<id>
@@ -101,7 +101,7 @@ ran. Only three actions in the game use it.
 			</layouts>
 		</normal>
 		<hard>
-			<id>0x9c4aadcb</id>
+			<id>0x10000202</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>
@@ -116,7 +116,7 @@ ran. Only three actions in the game use it.
 			</layouts>
 		</hard>
 		<extream>
-			<id>0xea6ae1c9</id>
+			<id>0x10000203</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>

@@ -1,4 +1,9 @@
-use gpui::{App, Anchor, ElementId, IntoElement, RenderOnce, Window, prelude::*, px, relative};
+use std::rc::Rc;
+
+use gpui::{
+    Anchor, Animation, AnimationExt, App, ElementId, IntoElement, RenderOnce, Window, div,
+    prelude::*, pulsating_between, px, relative,
+};
 use yp_i18n::{Locale, Strings};
 
 use super::button::{Button, ButtonSize, ButtonStyle, IconButton};
@@ -152,6 +157,8 @@ impl RenderOnce for LanguageSelector {
 pub struct ThemeToggle {
     id: ElementId,
     icon_size: IconSize,
+    highlight: bool,
+    on_open: Option<Rc<dyn Fn(&mut Window, &mut App)>>,
 }
 
 crate::impl_into_element!(ThemeToggle);
@@ -167,6 +174,8 @@ impl ThemeToggle {
         Self {
             id: ElementId::Name("yp-theme-toggle".into()),
             icon_size: IconSize::Medium,
+            highlight: false,
+            on_open: None,
         }
     }
 
@@ -179,6 +188,16 @@ impl ThemeToggle {
         self.icon_size = size;
         self
     }
+
+    pub fn highlight(mut self, highlight: bool) -> Self {
+        self.highlight = highlight;
+        self
+    }
+
+    pub fn on_open(mut self, handler: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.on_open = Some(Rc::new(handler));
+        self
+    }
 }
 
 impl RenderOnce for ThemeToggle {
@@ -186,22 +205,90 @@ impl RenderOnce for ThemeToggle {
         let strings = cx.t();
         let active = cx.theme().id;
         let label = strings.menu_appearance();
+        let icon_size = self.icon_size;
+        let highlight = self.highlight;
+        let on_open = self.on_open;
         PopoverMenu::<ContextMenu>::new(self.id)
             .accessible_label(label)
             .anchor(Anchor::TopRight)
             .attach(Anchor::BottomRight)
-            .trigger(if active == ThemeId::NierNew {
-                Button::new("appearance-trigger", label)
-                    .style(ButtonStyle::Link)
-                    .end_icon(IconName::KeyboardArrowDown)
+            .trigger_with(move |open, window, cx| {
+                if active == ThemeId::NierNew {
+                    return Button::new("appearance-trigger", label)
+                        .style(ButtonStyle::Link)
+                        .end_icon(IconName::KeyboardArrowDown)
+                        .into_any_element();
+                }
+                let blink = highlight && !open;
+                let tooltip = if blink {
+                    strings.ui_appearance_new_design()
+                } else {
+                    label
+                };
+                let button = IconButton::new("appearance-trigger", IconName::WbSunnyOutlined)
+                    .icon_size(icon_size)
+                    .size(ButtonSize::Compact)
+                    .when(blink, |this| this.icon_color(Color::Accent))
+                    .tooltip(Tooltip::text(tooltip));
+                if !blink {
+                    return button.into_any_element();
+                }
+                let theme = cx.theme();
+                let accent = theme.colors.accent_primary;
+                let radius = window.sizes(cx).border_radius;
+                let reduced = yp_nier_ui::ReducedMotion::enabled(cx);
+                let glow = div()
+                    .id("appearance-hint-glow")
+                    .absolute()
+                    .inset_0()
+                    .rounded(radius)
+                    .border_2()
+                    .border_color(accent)
+                    .bg(accent.opacity(theme.alpha.hover));
+                let dot = div()
+                    .id("appearance-hint-dot")
+                    .debug_selector(|| "appearance-hint-dot".to_owned())
+                    .absolute()
+                    .top(px(-2.))
+                    .right(px(-2.))
+                    .size(px(6.))
+                    .rounded_full()
+                    .bg(accent);
+                let glow = if reduced {
+                    glow.opacity(0.85).into_any_element()
+                } else {
+                    glow.with_animation(
+                        "appearance-hint-blink",
+                        Animation::new(theme.motion.pulse)
+                            .repeat()
+                            .with_easing(pulsating_between(0.1, 1.0)),
+                        |this, delta| this.opacity(delta),
+                    )
                     .into_any_element()
-            } else {
-                IconButton::new("appearance-trigger", IconName::WbSunnyOutlined)
-                    .icon_size(self.icon_size)
-                    .tooltip(Tooltip::text(label))
+                };
+                let dot = if reduced {
+                    dot.into_any_element()
+                } else {
+                    dot.with_animation(
+                        "appearance-hint-dot-blink",
+                        Animation::new(theme.motion.pulse)
+                            .repeat()
+                            .with_easing(pulsating_between(0.25, 1.0)),
+                        |this, delta| this.opacity(delta),
+                    )
+                    .into_any_element()
+                };
+                div()
+                    .relative()
+                    .child(glow)
+                    .child(button)
+                    .child(dot)
                     .into_any_element()
             })
             .menu(move |window, cx| {
+                if let Some(on_open) = &on_open {
+                    on_open(window, cx);
+                }
                 Some(ContextMenu::build(window, cx, move |menu, _, cx| {
                     let menu = [
                         (ThemeId::Dark, strings.theme_toggle_to_dark()),

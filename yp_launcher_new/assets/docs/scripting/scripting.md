@@ -149,31 +149,31 @@ Runs another handler of the same trigger, named by the part after the last under
 handler decides:
 
 ```ruby
-def flower_ON_CHECK_s0()
+def terminal_ON_CHECK_s0()
     call("run_1")
 end
 ```
 
 The name is completed with the trigger the script is currently in, so this runs
-`flower_ON_CHECK_run_1`:
+`terminal_ON_CHECK_run_1`:
 
 ```ruby
-def flower_ON_CHECK_run_1()
+def terminal_ON_CHECK_run_1()
     mess_ex(:LINE)
 end
 ```
 
-The original game uses this to split one long conversation into pieces: a first handler
-decides, the others carry the parts.
+This splits a long conversation into smaller handlers: a first handler decides, and the others
+carry the parts.
 
 A symbol runs any method of the script directly, wherever it is:
 
 ```ruby
-def up_baka_ON_HACKING_CLEAR_ev1()
-    call(:talk24)
+def hack_target_ON_HACKING_CLEAR_ev1()
+    call(:play_reward_talk)
 end
 
-def talk24()
+def play_reward_talk()
     mess_ex(:LINE)
 end
 ```
@@ -224,7 +224,7 @@ far the story has got and switch groups on and off.
 
 ```ruby
 def shopkeeper_ON_TALK_ev0()
-    set_scene_state("q900/REQ")
+    set_scene_state("q990/REQ")
 end
 ```
 
@@ -247,7 +247,7 @@ For your own quest you do not list them one by one. Registering the quest in
 ```
 
 So `set_scene_state("q899/RUN_2")` works as soon as the quest has a `[run.2]` text. The full
-field list of that file is in the [quest page](../../../nams/nier_rs/src/nams_loader/content_docs/07_quest.md)
+field list of that file is in the [quest page](../native/07_quest.md)
 of the NAMS content docs.
 
 ## reset_scene_state
@@ -255,7 +255,7 @@ of the NAMS content docs.
 Unsets a scene state:
 
 ```ruby
-reset_scene_state("q900/REQ")
+reset_scene_state("q990/REQ")
 ```
 
 Everything that watches the state reacts as [the first page](00_hap_system.md) describes:
@@ -280,7 +280,7 @@ moves the quest **forward**. If the quest is already at that state or past it, n
 The quest log moves with it.
 
 ```ruby
-forward_scene_state("q330/RUN_5")
+forward_scene_state("q990/RUN_5")
 ```
 
 ```
@@ -290,12 +290,12 @@ forward_scene_state("q330/RUN_5")
                      ▲
                      └── the quest stands here
 
-   forward_scene_state("q330/RUN_5")   ─►  moves it to RUN_5
-   forward_scene_state("q330/RUN_1")   ─►  nothing, that is behind it
+   forward_scene_state("q990/RUN_5")   ─►  moves it to RUN_5
+   forward_scene_state("q990/RUN_1")   ─►  nothing, that is behind it
 ```
 
-That safety is the reason to use it. The flower quest calls the `RUN_5` line from four
-different handlers. Whichever runs first moves the quest; the others change nothing.
+That safety is the reason to use it. When several different handlers can reach `RUN_5`,
+whichever runs first moves the quest forward and the others change nothing.
 
 **It is the wrong call for accepting a quest.** "Forward" is measured against the quest's own
 order, and a quest that has not started yet is not behind `RUN_1` in the way you would expect,
@@ -309,7 +309,7 @@ same later state, where only the first one should count.
 Asks whether a scene state is set. It hangs off the text itself:
 
 ```ruby
-if "q900/REQ".on?()
+if "q990/REQ".on?()
     mess_ex(:GREETING_QUEST_RUNNING)
 else
     mess_ex(:GREETING)
@@ -317,15 +317,17 @@ end
 ```
 
 This is the other half of `set_scene_state`: one handler sets the state, another asks about it
-and answers differently. The flower handler under [call](#call) is built entirely out of these
-questions.
+and answers differently.
 
 ## scene_state?
 
 The same question as `"...".on?`, as a plain call:
 
 ```ruby
-when scene_state?("q004/DONE") && scene_state?("q005/DONE")
+case
+when scene_state?("q990/DONE") && scene_state?("q991/DONE")
+    call("both_done")
+end
 ```
 
 Pick whichever spelling reads better.
@@ -404,15 +406,14 @@ end
 
 Leaving this out is what makes an NPC stop responding. The handler keeps being re-entered on
 every talk, and a conversation that has already run its course has nothing left to show, so
-the entity looks stuck. Every vanilla handler that finishes something ends on
+the entity looks stuck. A handler that finishes a one-time conversation ends on
 `set_trigger_state("done")`.
 
 ## wait_signal
 
 Stops the script here until a signal arrives, then carries on with the next line.
 
-The original game mostly uses it to switch an action on and then wait until it reports
-`DONE`:
+A common pattern is to switch an action on and then wait until it reports `DONE`:
 
 ```ruby
 def shopkeeper_ON_TALK_ev0()
@@ -422,7 +423,7 @@ end
 ```
 
 The second argument is who sends the signal. With `"global"` it waits for one of the
-[signals the game sends by itself](_signals.md):
+[signals](_signals.md):
 
 ```ruby
 wait_signal("ON_GET_ITEM", "global")
@@ -435,13 +436,12 @@ Because it stands still, it belongs inside a handler like the one above, never i
 Like `mess_ex`, but nothing waits for the player: the lines are handed to the window in one go
 and it plays them on its own.
 
-The original game uses it for conversations that run alongside the play, like this exchange
-between 9S and 2B:
+Use it for dialogue exchanges that play alongside active gameplay:
 
 ```ruby
 automess_ex([
-    :M5020_S0070_G0000_001_a9s,
-    :M5020_S0070_G0010_001_a2b
+    :EXAMPLE_AUTO_1_a9s,
+    :EXAMPLE_AUTO_2_a2b
 ])
 ```
 
@@ -454,30 +454,30 @@ A call over the pod. The calling sound plays, a hologram screen opens on the pod
 lines play there. This lets somebody who is not standing next to the player speak.
 
 ```ruby
-M5330_S0020_G0020_001_eml = [
-    "はい、何でしょう。",
-    "Hey there, guys! What's up?",
-    "Oh, salut ! Quoi de neuf ?",
-    "Ciao, gente! Come va?",
-    "Hallöchen, Leute! Was geht ab?",
-    "¡Hola, chicos! ¿Cómo va?",
-    "네, 무슨 일이세요?",
-    "你好，有什麼事嗎？"
+CALL_ANSWER_eml = [
+    "こんにちは、どうしました？",
+    "Hello! What do you need?",
+    "Hello! What do you need?",
+    "Hello! What do you need?",
+    "Hallo! Was gibt es?",
+    "Hello! What do you need?",
+    "Hello! What do you need?",
+    "Hello! What do you need?"
 ]
-M5330_S0020_G0030_001_a9s = [
-    "月の涙を見つけました。場所は……",
-    "We found a Lunar Tear. It's located at—",
-    "On a trouvé une larme lunaire.\nElle se trouve...",
-    "Abbiamo trovato una lacrima lunare.\nSi trova presso...",
-    "Wir haben eine Mondträne gefunden. Und zwar ...",
-    "Encontramos una lágrima lunar. Está en...",
-    "달의 눈물을 발견했어요, 장소는……",
-    "我發現月之淚了。地點是……"
+CALL_REPORT_a9s = [
+    "新しい目標を確認しました。",
+    "We found the next target.",
+    "We found the next target.",
+    "We found the next target.",
+    "Wir haben das nächste Ziel gefunden.",
+    "We found the next target.",
+    "We found the next target.",
+    "We found the next target."
 ]
 
 comumess_ex([
-    :M5330_S0020_G0020_001_eml,
-    :M5330_S0020_G0030_001_a9s
+    :CALL_ANSWER_eml,
+    :CALL_REPORT_a9s
 ])
 ```
 
@@ -491,28 +491,28 @@ the next line, and the script waits until the last one has been confirmed.
 The screen itself stays up afterwards. Close it with `kill_podtalk`:
 
 ```ruby
-M3005_S1020_G0040_001_pod042 = [
-    "ポッド０４２：了解。",
-    "Pod 042: Affirmative.",
-    "Pod 042 : Affirmatif.",
-    "Pod 042: Affermativo.",
-    "Pod 042: Bestätigt.",
-    "Pod 042: Afirmativo.",
-    "포드 042: 알겠다",
-    "輔助機０４２：了解。"
+POD_ACK_pod042 = [
+    "確認しました。",
+    "Acknowledged.",
+    "Acknowledged.",
+    "Acknowledged.",
+    "Verstanden.",
+    "Acknowledged.",
+    "Acknowledged.",
+    "Acknowledged."
 ]
-M3005_S1020_G0050_001_pod042 = [
-    "ポッド０４２：Ａ２の随行支援を開始する。",
-    "Pod 042: Commencing support of unit A2.",
-    "Pod 042 : Soutien de l'unité A2...",
-    "Pod 042: Inizio supporto unità A2.",
-    "Pod 042: Beginne Unterstützung von Einheit A2.",
-    "Pod 042: Iniciando apoyo de la unidad A2.",
-    "포드 042: A2의 수행 지원을 시작한다",
-    "輔助機０４２：開始隨行支援Ａ２。"
+POD_REPORT_pod042 = [
+    "スキャンを開始します。",
+    "Starting area scan.",
+    "Starting area scan.",
+    "Starting area scan.",
+    "Starte Umgebungsscan.",
+    "Starting area scan.",
+    "Starting area scan.",
+    "Starting area scan."
 ]
 
-podtalk_ex([ :M3005_S1020_G0040_001_pod042, :M3005_S1020_G0050_001_pod042 ])
+podtalk_ex([ :POD_ACK_pod042, :POD_REPORT_pod042 ])
 kill_podtalk()
 ```
 
@@ -547,40 +547,40 @@ where each answer leads. It opens the screen itself, plays the lines the way `po
 does, and then shows the answers to pick from.
 
 ```ruby
-M3005_S1020_G0010_001_pod042 = [
-    "ポッド０４２：随行支援する機体を選択。",
-    "Pod 042: Select unit to support.",
-    "Pod 042 : Choix de l'unité à soutenir.",
-    "Pod 042: Selezione unità a cui fornire supporto.",
-    "Pod 042: Einheit zum Unterstützen auswählen.",
-    "Pod 042: Selecciona unidad a la que apoyar.",
-    "포드 042: 수행 지원할 기체를 선택",
-    "輔助機０４２：選擇隨行支援的機體。"
+POD_PROMPT_pod042 = [
+    "次の行動を選んでください。",
+    "Select the next action.",
+    "Select the next action.",
+    "Select the next action.",
+    "Nächste Aktion wählen.",
+    "Select the next action.",
+    "Select the next action.",
+    "Select the next action."
 ]
-M3005_S1020_G0020_001_sele = [
-    "Ａ２を随行支援する。",
-    "Support A2.",
-    "Soutenir A2.",
-    "Supporto ad A2.",
-    "A2 unterstützen",
-    "Apoyar a A2.",
-    "A2를 수행 지원한다",
-    "隨行支援Ａ２"
+POD_OPT_A_sele = [
+    "先に進む。",
+    "Move ahead.",
+    "Move ahead.",
+    "Move ahead.",
+    "Weitergehen.",
+    "Move ahead.",
+    "Move ahead.",
+    "Move ahead."
 ]
-M3005_S1020_G0030_001_sele = [
-    "９Ｓを随行支援する。",
-    "Support 9S.",
-    "Soutenir 9S.",
-    "Supporto a 9S.",
-    "9S unterstützen",
-    "Apoyar a 9S.",
-    "9S를 수행 지원한다",
-    "隨行支援９Ｓ"
+POD_OPT_B_sele = [
+    "ここで待つ。",
+    "Wait here.",
+    "Wait here.",
+    "Wait here.",
+    "Hier warten.",
+    "Wait here.",
+    "Wait here.",
+    "Wait here."
 ]
 
-podsele_ex([ :M3005_S1020_G0010_001_pod042 ], [
-    :M3005_S1020_G0020_001_sele,
-    :M3005_S1020_G0030_001_sele
+podsele_ex([ :POD_PROMPT_pod042 ], [
+    :POD_OPT_A_sele,
+    :POD_OPT_B_sele
 ], [ "nop", "nop" ], [ :CLEAR ], "x")
 kill_podtalk()
 ```
@@ -600,18 +600,18 @@ A message in the middle of the screen, without a speaker, and the script waits u
 player has read it. The original game uses it for system lines:
 
 ```ruby
-M3050_S0038_G0075_001_system = [
-    "NFCS修復完了。",
-    "NFCS fully recovered.",
-    "SCR à nouveau opérationnel.",
-    "SCVP ripristinati.",
-    "NKSS wieder voll einsatzbereit.",
-    "NFCS recuperado.",
-    "NFCS 복원 완료",
-    "ＮＦＣＳ修復完畢。"
+SYS_READY_system = [
+    "更新が完了しました。",
+    "Update complete.",
+    "Update complete.",
+    "Update complete.",
+    "Aktualisierung abgeschlossen.",
+    "Update complete.",
+    "Update complete.",
+    "Update complete."
 ]
 
-sysmess_ex(:M3050_S0038_G0075_001_system)
+sysmess_ex(:SYS_READY_system)
 ```
 
 ## wait_state
@@ -735,7 +735,7 @@ whitein(60)
 Plays a sound by its name.
 
 ```ruby
-call_se("p100_missile_hack_success")
+call_se("example_se_hack_ok")
 ```
 
 ## call_bgm
@@ -743,7 +743,7 @@ call_se("p100_missile_hack_success")
 Sends a command to the music by its name, starting and stopping tracks:
 
 ```ruby
-call_bgm("BGM_Stop_Ending")
+call_bgm("example_bgm_stop")
 ```
 
 ## quest_mount
@@ -754,23 +754,23 @@ A quest is split into parts. The part holding the accepting conversation is load
 start; the quest itself sits in another part, and accepting is what loads it:
 
 ```ruby
-def famima_ON_TALK_a1()
-    set_scene_state("q005/RUN_1")
+def quest_giver_ON_TALK_a1()
+    set_scene_state("q899/RUN_1")
     quest_mount(20737)
     set_trigger_state("done")
 end
 ```
 
-The number reads as quest and part once written in hex: `20737` is `0x5101`, quest 005,
-part 101. Part `000` is the one with the accepting conversation.
+The number encodes quest and part in hex (for example `20737` is `0x5101`, quest slot `0x5000`
+plus part `0x101`). Part `000` is the one with the accepting conversation.
 
 ## quest_unmount
 
 Unloads a part again. When a quest is finished, its handlers unload both parts:
 
 ```ruby
-quest_unmount(20737)    # 0x5101, quest 005, part 101
-quest_unmount(20480)    # 0x5000, quest 005, part 000
+quest_unmount(20737)    # part 101
+quest_unmount(20480)    # part 000
 ```
 
 ## var_set
@@ -778,26 +778,27 @@ quest_unmount(20480)    # 0x5000, quest 005, part 000
 Remembers a value under a name. Reading it back is calling that name:
 
 ```ruby
-var_set("hack_homeru", hack_homeru() + 1)
+var_set("example_hack_count", example_hack_count() + 1)
 ```
 
 That line is a counter: read the current value, add one, remember it again. Numbers and
 `true`/`false` both work, and other scripts can read the same name.
 
-The names are not free to invent: the game only knows the ones registered in its data. New
-scene states work when the quest's `quest.toml` defines them beforehand; for vars there is no
-such patching yet, so only names the original game already uses work.
+Only registered names work. New scene states come from a quest's `quest_<id>.toml`, and custom
+variables and flags can be declared in a `scenario.toml` file (see
+[Counters and switches for your quest](../native/23_scenario_variables.md)).
 
 ## var_add
 
 Adds a number onto a var, instead of reading and writing it yourself:
 
 ```ruby
-var_add("var_240_pool", @donate)
+var_add("example_donation_pool", @donate)
 ```
 
-That line is from the donation box: whatever the player gave joins the pool. The same rule as
-`var_set` applies: the name must already exist as a key in the game's data.
+For example, adding a player contribution to a running total. The same rule as
+`var_set` applies: the name must be a built-in variable or declared via `[[scenario_variable]]`
+(see [Counters and switches for your quest](../native/23_scenario_variables.md)).
 
 ## getReWard
 
@@ -807,8 +808,9 @@ Hands the player a reward. The number picks which one:
 getReWard("450")
 ```
 
-The rewards the game ships with are fixed in its data and cannot be changed. Your own come
-from a `reward_<id>.toml` next to the quest; the file name carries the id:
+Custom rewards come from a `reward_<id>.toml` file under `entities/`, where the file name carries
+the id (see [How to make a reward](../native/09_reward.md)).
+Using the id of an existing built-in reward overrides it and hands out yours instead:
 
 ```toml
 # reward_450.toml
@@ -830,8 +832,10 @@ Delivers a mail into the player's inbox. The number picks which one:
 send_mail(500)
 ```
 
-Like rewards, the game's own mails are fixed in its data. Your own come from a
-`mail_<id>.toml` next to the quest, with the sender, who receives it, and the text:
+Custom mails come from a `mail_<id>.toml` file under `entities/`, with the sender, recipients,
+quest states, and text (see [How to make a mail](../native/08_mail.md)).
+At least one of `state_after` or `state_before` must start with `<quest name>/`, or NAMS does not
+register the mail:
 
 ```toml
 # mail_500.toml
@@ -840,6 +844,8 @@ send_2b = false
 send_9s = false
 send_a2 = true
 quest_id = 450
+state_before = "q450/REQ"
+state_after = "q450/RUN_1"
 
 [text.subject]
 _us = "Someone I met, once"
@@ -863,12 +869,14 @@ Gives or takes an item, by its name. The second argument is how many; a negative
 addItem("item_uq_q020_letter", -1)
 ```
 
-Custom items work the same way. Define one in an `item_<id>.toml` next to the quest and hand
-it out under its `name`, which **must start with `item_`**, or the call fails:
+Custom items work the same way. Define one in an `item_<id>.toml` file under `entities/` and pass
+its `name` field to `addItem` (starting `name` with `item_` is a common convention, though no
+prefix is required; see [How to make an item](../native/03_item.md)):
 
 ```toml
 # item_8500.toml
 name = "item_scratched_recording_device"
+id_type = 0
 category = 6
 max_num = 1
 no_trash = true
@@ -966,7 +974,7 @@ over itself. Emil's greeting is exactly that:
 
 ```ruby
 def global_NEAR_EMILE_a0()
-    call_fiber("auto_2_see2B")
+    call_fiber("auto_2_greet_2b")
     set_trigger_state("done")
 end
 ```
@@ -988,7 +996,7 @@ The name is free to invent. Unlike scene states and vars it needs no registering
 sender and receiver only have to spell it the same.
 
 ```ruby
-signal(:battle_start_em0040, global())
+signal(:example_battle_start, global())
 ```
 
 The second argument is who it is sent to, and that decides who can hear it:
@@ -996,14 +1004,14 @@ The second argument is who it is sent to, and that decides who can hear it:
 - `global()`: the global group. Anything anywhere can wait for it.
 - `this()`: the [ScriptAction](ScriptAction.md) itself. For handlers of the same script
   signalling each other without anyone else listening in.
-- an entity variable: that entity, the way the game's own
-  [ON_TALK and friends](_signals.md) arrive.
+- an entity variable: that entity, the way built-in signals such as
+  [ON_TALK](_signals.md) arrive.
 
 A signal lasts a single frame: whatever is sent during one frame can be picked up on the next,
 and is then gone. Something that should stay is a scene state, not a signal.
 
 Receiving works with `wait_signal`, `event_trigger`, or a condition in a list. This condition
-is how a list waits for `battle_start_em0040`. The action it sits on holds its enemies back
+is how a list waits for `example_battle_start`. The action it sits on holds its enemies back
 until the script sends the signal:
 
 ```xml
@@ -1015,7 +1023,7 @@ until the script sends the signal:
 	</puid>
 	<condition>
 		<state>
-			<label>battle_start_em0040</label>
+			<label>example_battle_start</label>
 		</state>
 		<pred>0</pred>
 	</condition>
@@ -1034,48 +1042,48 @@ trigger catches it, and its handler plays the conversation:
    the action                                the script
    ┌─ SendCommand ──────────────┐
    │  puid     the ScriptAction │
-   │  command  Action.signal    │───────►   event_trigger("this_podTalk_first/a0",
-   │  args     "podTalk_first 0"│                          "this", "podTalk_first")
+   │  command  Action.signal    │───────►   event_trigger("this_pod_talk_start/a0",
+   │  args     "pod_talk_start 0"                         "this", "pod_talk_start")
    └────────────────────────────┘                   │
                                                     ▼
-                                          def this_podTalk_first_a0()
+                                          def this_pod_talk_start_a0()
                                               podtalk_ex(...)
                                               podsele_ex(...)
                                           end
 ```
 
-The SendCommand, as the original game writes it:
+The SendCommand in XML:
 
 ```xml
 <action>
 	<code str="SendCommand">0xa10e3dbc</code>
-	<name eng="play pod conversation">コマンド送信_UI画面のポッド会話再生</name>
-	<id>0x3e5f3d40</id>
+	<name>example_send_pod_talk</name>
+	<id>0x10000040</id>
 	<attribute>0x0</attribute>
 	<puid>
 		<code str="hap::Action">0xa6aaf7a4</code>
-		<id>0xbd85c8a5</id>
+		<id>0x10000041</id>
 	</puid>
 	<command>
 		<label>Action.signal</label>
 	</command>
-	<args>"podTalk_first 0"</args>
+	<args>"pod_talk_start 0"</args>
 </action>
 ```
 
 And the script's side, trigger and handler:
 
 ```ruby
-def this_podTalk_first_a0()
-    podtalk_ex(:M3005_S1020_G0000_001_pod153)
-    podsele_ex([ :M3005_S1020_G0010_001_pod042 ], [
-        :M3005_S1020_G0020_001_sele,
-        :M3005_S1020_G0030_001_sele
+def this_pod_talk_start_a0()
+    podtalk_ex(:POD_INTRO_pod153)
+    podsele_ex([ :POD_ASK_pod042 ], [
+        :POD_OPT_1_sele,
+        :POD_OPT_2_sele
     ], [ "a1", "a2" ])
 end
 
 def update()
-    event_trigger("this_podTalk_first/a0", "this", "podTalk_first")
+    event_trigger("this_pod_talk_start/a0", "this", "pod_talk_start")
 end
 ```
 
@@ -1084,13 +1092,13 @@ The SendCommand fires, the pod conversation opens, and the picked answer carries
 
 ## pod_noise_appear
 
-Starts the pod's noise, the flicker and sound leading into a transmission. The original game
-plays it a moment before opening the pod conversation:
+Starts the pod's noise, the flicker and sound leading into a transmission, typically played a
+moment before opening the pod conversation:
 
 ```ruby
 pod_noise_appear()
 wait(60)
-podtalk_ex(:M1080_S0075_G0000_101_pod153)
+podtalk_ex(:POD_TRANSMISSION_pod153)
 ```
 
 ## pod_noise_disappear
@@ -1113,15 +1121,13 @@ Moves the game to a different part of the story, the same jump a
 [PhaseJumpAction](PhaseJumpAction.md) makes, from inside a script.
 
 ```ruby
-phase_jump(0x300, "60_CD_POD")
+phase_jump(0x300, "example_subphase")
 ```
 
 The first argument is the phase group's number, the second the subphase's name. The jump does
-not happen on this line: it is noted, and the game rebuilds into the new phase on its next
-update.
+not happen on this line: it is queued, and the phase rebuilds on the next update.
 
-No script in the original game calls it (the original always jumps through the action), but
-it works the same way.
+Calling it from Ruby behaves the same way as triggering a `PhaseJumpAction`.
 
 ## sphase?
 
@@ -1245,33 +1251,33 @@ The moment worth reacting to comes later: on reaching the end of the route, the 
 itself the signal `ON_ROUTE_END`:
 
 ```
-   move(route(), guide_robo())        the robot starts walking
+   move(route(), npc_escort())        the NPC starts walking
         │                             the script carries on
         ▼
-   the robot follows the route
+   the NPC follows the route
         │  reaches the end
         ▼
    it sends ON_ROUTE_END
         │
         ▼
-   guide_robo_ON_ROUTE_END_a0 runs
+   npc_escort_ON_ROUTE_END_a0 runs
 ```
 
-The guide robot is a complete example: one handler starts the walk, a second one runs at
-the end of the route and turns the robot to its spot:
+Complete example: one handler starts the walk, and a second handler runs at the end of the
+route to turn the NPC toward its target spot:
 
 ```ruby
-def this_guide_route1_s1()
-    move(route(), guide_robo())
+def this_start_walk_s1()
+    move(route(), npc_escort())
 end
 
-def guide_robo_ON_ROUTE_END_a0()
-    turn(loc(), guide_robo())
+def npc_escort_ON_ROUTE_END_a0()
+    turn(loc(), npc_escort())
 end
 
 def update()
-    event_trigger("this_guide_route1/s1", "this", "guide_route1")
-    event_trigger("guide_robo_ON_ROUTE_END/a0", "guide_robo", "ON_ROUTE_END")
+    event_trigger("this_start_walk/s1", "this", "start_walk")
+    event_trigger("npc_escort_ON_ROUTE_END/a0", "npc_escort", "ON_ROUTE_END")
 end
 ```
 
@@ -1285,7 +1291,7 @@ Turns an entity to face something: another entity, or a
 [HapLocationAction](HapLocationAction.md) spot:
 
 ```ruby
-turn(loc(), guide_robo())
+turn(loc(), npc_escort())
 ```
 
 ## wait_ready
@@ -1294,15 +1300,15 @@ Waits until an entity really stands in the world. Switching an action on only st
 placing, so anything that works with the entity right after has to wait for it first:
 
 ```ruby
-def flower_ON_CHECK_emile_appear()
-    enable(emile())
-    wait_ready(emile())
+def terminal_ON_CHECK_npc_appear()
+    enable(guest_npc())
+    wait_ready(guest_npc())
     wait(30)
-    mess_ex(:M5330_S0020_G0060_001_eml, nil, emile())
+    mess_ex(:GUEST_GREET_npc, nil, guest_npc())
 end
 ```
 
-This is Emil appearing at the flower: switched on, waited for, and only then spoken to.
+The NPC is enabled, waited for until spawned, and only then spoken to.
 
 ## buy
 
@@ -1310,7 +1316,7 @@ Takes money from the player. If they have at least that much, the money is taken
 returns true. If not, nothing is taken and it returns nil.
 
 ```ruby
-def sc_f1_ON_TALK_ev1()
+def merchant_ON_TALK_ev1()
     case
     when buy(50000)
         call("ev1_ok")
@@ -1329,21 +1335,20 @@ and the conversation says so.
 
 ## novel_ex
 
-Writes a passage into the full-screen text reader. The game builds its text adventure out of
-it:
+Writes a passage into the full-screen text reader:
 
 ```ruby
-novel_ex("風呂へ行く", [ :CLEAR ])
-novel_ex("風呂にはいって、ゆう飯を済ませて、…")
-novel_ex("振返ると、それは東京の藤木博士であった。", [ :CLOSE ])
+novel_ex("Chapter One", [ :CLEAR ])
+novel_ex("The corridor ahead is quiet and dimly lit.")
+novel_ex("A faint light glows behind the far door.", [ :CLOSE ])
 ```
 
 The options ride along per line the way they do in `podtalk_ex`. `:CLEAR` empties the page
-before the line writes; without it, new text lands under what is already standing there. The
-game marks the last line of a passage with `:CLOSE`.
+before the line writes; without it, new text lands under what is already standing there. Mark the
+last line of a passage with `:CLOSE`.
 
-There is one reader for the whole game, and it keeps what nobody closed: text an earlier
-script left behind is still there when the next one writes.
+There is one shared reader, and it keeps what nobody closed: text an earlier script left behind
+is still there when the next one writes.
 
 ## novsele_ex
 
@@ -1351,25 +1356,22 @@ A choice in the text reader, built like `sele_ex`: the question, the answers, an
 answer leads:
 
 ```ruby
-novsele_ex([ "どこへ行きますか？" ], [
-    "風呂へ行く",
-    "玄関へ行く",
-    "庭へ行く"
+novsele_ex([ "Which way do you go?" ], [
+    "Take the left corridor",
+    "Open the center door",
+    "Return to the hall"
 ], [ "sele_2_1", "sele_2_2", "sele_2_3" ])
 ```
 
-Where do you go: to the bath, the entrance, or the garden. Each destination is a handler of
-the same trigger, reached by its short ending like in [call](#call).
+Each destination is a handler of the same trigger, reached by its short ending like in
+[call](#call).
 
 Languages work here as everywhere: a message symbol shows the right line per language; a bare
-string shows the same text in every language. The game's text adventure passes bare Japanese
-strings, which is why it is Japanese in every language.
+string shows the same text in every language.
 
 > **Note:** calling `novsele_ex` on its own from the script editor's test tool has caused
-> problems: the answers came up as empty placeholders. Inside a proper handler it should
-> work: the vanilla usage is the text adventure in `qa1c.dat`
-> (`qa1c_8c1336a3_scp.bin.rb`), triggered by a PressAreaAction and running entirely as a
-> normal script.
+> problems: the answers came up as empty placeholders. Inside a proper handler triggered by an
+> action (such as a PressAreaAction), it runs as a normal script.
 
 ## shop
 
@@ -1431,8 +1433,8 @@ The player's health as a number from 0 to 100.
 event_trigger("player_none/s0", "player", "none") { playerHpRate100() < 75 }
 ```
 
-That line is from the game: a block after `event_trigger` is an extra condition, and this
-trigger only fires while the player is below three quarters health.
+A block after `event_trigger` acts as an extra condition, so this trigger only fires while the
+player is below three quarters health.
 
 ## playerHpRate75
 

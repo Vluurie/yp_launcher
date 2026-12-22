@@ -72,28 +72,28 @@ The action reports `ICON_VISIBLE` while its marker is on screen and `ICON_INVISI
 is not. Nothing in the game waits for either, so they are there to be read rather than acted
 on.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="HapMultiMarkLocationAction">0xb0757267</code>
-	<name eng="Generic mark location">汎用マークロケーション</name>
-	<id>0x7f5c50e9</id>
+	<name>example_mark_location</name>
+	<id>0x10000010</id>
 	<attribute>0x10</attribute>
 	<location>
-		<position>-33.6138 2.154199 -42.896538</position>
-		<rotation>-1.593264 -1.570308 0.029378</rotation>
+		<position>100 2 200</position>
+		<rotation>0 0 0</rotation>
 		<parent>
 			<id>
 				<id>
 					<code str="app::EntityLayout">0xd8efbb45</code>
-					<id>0x188344c3</id>
+					<id>0x10000021</id>
 				</id>
 			</id>
 		</parent>
 	</location>
-	<parentID>0xa3e15a4e</parentID>
-	<questId>0x410</questId>
+	<parentID>0x10000022</parentID>
+	<questId>0x990</questId>
 	<uiMessID>44</uiMessID>
 	<radius>0</radius>
 	<ftTag>""</ftTag>

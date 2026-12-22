@@ -52,16 +52,16 @@ List-file kinds:
 | `graphic_adjust` | read again | [graphic adjust](26_graphic_adjust.md) |
 | `hairspray` | read again | [hairspray](19_hairspray.md) |
 | `hap_group` | read again | [HAP groups](31_hap_groups.md) |
-| `hap_overlay` | read again | - |
-| `hap_patch` | read again | - |
+| `hap_overlay` | read again | [HAP overlay and patch](47_hap_overlay.md) |
+| `hap_patch` | read again | [HAP overlay and patch](47_hap_overlay.md) |
 | `layout` | read again | [layout](37_layout.md) |
-| `localized_string` | restart | - |
+| `localized_string` | restart | [translate](12_translate.md) |
 | `map` | restart | [custom maps](32_custom_maps.md) |
 | `mesh_visibility` | read again | [mesh visibility](28_mesh_visibility.md) |
 | `mod_script` | read again | [mruby scripts](49_mruby_scripts.md) |
 | `music` | read again | [custom music](27_custom_music.md) |
 | `phase` | restart | [phases](25_phases.md) |
-| `player_camera_settings` | read again | - |
+| `player_camera_settings` | read again | [camera settings](48_camera_settings.md) |
 | `ruby_patch` | restart | [Ruby patches](24_ruby_patches.md) |
 | `scenario_flag` | restart | [scenario variables](23_scenario_variables.md) |
 | `scenario_variable` | restart | [scenario variables](23_scenario_variables.md) |
@@ -117,6 +117,7 @@ buy = 5000
 _us = "..."
 [params]
 clone_from_obj_id = 0x30003
+levels = [{}, {}, {}, {}]
 [effects]
 est_id_normal = 442
 est_id_berserk = 442

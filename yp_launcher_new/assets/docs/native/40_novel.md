@@ -44,7 +44,6 @@ To check it, open the pause menu, go to the Data menu and pick
 and your description shows in the detail panel when you select it.
 **Novels** appears in the Data menu once any novel is unlocked, yours
 included.
-<!-- screenshot: Data menu → Novels with the custom novel selected -->
 
 ## Where does the story go?
 

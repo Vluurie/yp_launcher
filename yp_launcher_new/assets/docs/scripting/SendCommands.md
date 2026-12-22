@@ -51,32 +51,21 @@ On reset:
 
 The resets list is not retried on later frames.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="SendCommands">0xd9783e91</code>
-	<name eng="Send multiple commands">複数コマンド送信</name>
-	<id>0xee0c3e26</id>
+	<name>example_send_commands</name>
+	<id>0x1000001b</id>
 	<attribute>0x2</attribute>
 	<commands>
 		<items>
-			<size>4</size>
+			<size>3</size>
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0xabb4590</id>
-				</puid>
-				<command>
-					<command>
-						<label>ScrollMap.setCam_Behind</label>
-					</command>
-				</command>
-			</value>
-			<value>
-				<puid>
-					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0xabb4590</id>
+					<id>0x10000030</id>
 				</puid>
 				<command>
 					<command>
@@ -88,7 +77,7 @@ The resets list is not retried on later frames.
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0xe819e996</id>
+					<id>0x10000031</id>
 				</puid>
 				<command>
 					<command>
@@ -99,7 +88,7 @@ The resets list is not retried on later frames.
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0x1603d34</id>
+					<id>0x10000032</id>
 				</puid>
 				<command>
 					<command>

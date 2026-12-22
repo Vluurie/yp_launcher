@@ -1,7 +1,7 @@
-use gpui::{DismissEvent, EventEmitter, Subscription};
+use gpui::{DismissEvent, EventEmitter, Subscription, relative};
 use yp_state::{PlayState, SessionEvent, StateExt, Stop};
 use yp_ui::prelude::*;
-use yp_ui::{ModalView, WindowExt};
+use yp_ui::{ButtonStyle, Confirm, Modal, ModalFooter, ModalHeader, ModalView, WindowExt};
 
 use crate::ShellHandle;
 
@@ -80,21 +80,79 @@ impl Render for StopGameDialog {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let strings = cx.t();
         let view = cx.weak_entity();
-        let viewport = window.viewport_size();
-        let scale = yp_ui::theme::MenuTextSize::factor(cx)
-            .min((f32::from(viewport.width) - 24.).max(1.) / 674.)
-            .min((f32::from(viewport.height) - 64.).max(1.) / 320.);
-        yp_ui::nier::ConfirmDialog::new(
-            strings.stop_game_confirmation(),
-            move |confirmed, _, cx| {
-                view.update(cx, |dialog, cx| dialog.answer(confirmed, cx))
-                    .ok();
-            },
-        )
-        .id("stop-game-confirmation")
-        .title(strings.stop_button())
-        .labels(strings.button_yes(), strings.button_no())
-        .in_modal(self.focus.clone())
-        .scale(scale)
+        if cx.theme().id == ThemeId::NierNew {
+            let viewport = window.viewport_size();
+            let scale = yp_ui::theme::MenuTextSize::factor(cx)
+                .min((f32::from(viewport.width) - 24.).max(1.) / 674.)
+                .min((f32::from(viewport.height) - 64.).max(1.) / 320.);
+            return yp_ui::nier::ConfirmDialog::new(
+                strings.stop_game_confirmation(),
+                move |confirmed, _, cx| {
+                    view.update(cx, |dialog, cx| dialog.answer(confirmed, cx))
+                        .ok();
+                },
+            )
+            .id("stop-game-confirmation")
+            .title(strings.stop_button())
+            .labels(strings.button_yes(), strings.button_no())
+            .in_modal(self.focus.clone())
+            .scale(scale)
+            .into_any_element();
+        }
+        let sizes = window.sizes(cx);
+        div()
+            .debug_selector(|| "stop-game-modal".to_owned())
+            .track_focus(&self.focus)
+            .on_action(cx.listener(|this, _: &Confirm, _, cx| this.answer(true, cx)))
+            .child(
+                Modal::new("stop-game-confirmation", None)
+                    .header(
+                        ModalHeader::new()
+                            .headline(strings.stop_button())
+                            .headline_color(Color::Error),
+                    )
+                    .section(
+                        div()
+                            .text_size(sizes.font_sm)
+                            .line_height(relative(1.4))
+                            .child(strings.stop_game_confirmation()),
+                    )
+                    .footer(
+                        ModalFooter::new().start_slot(
+                            h_flex()
+                                .min_w_0()
+                                .max_w_full()
+                                .flex_wrap()
+                                .gap(sizes.spacing_sm)
+                                .child(
+                                    div()
+                                        .flex_none()
+                                        .debug_selector(|| "stop-game-no".to_owned())
+                                        .child(
+                                            Button::new("stop-game-cancel", strings.button_no())
+                                                .style(ButtonStyle::Subtle)
+                                                .color(Color::Muted)
+                                                .on_click(cx.listener(|this, _, _, cx| {
+                                                    this.answer(false, cx);
+                                                })),
+                                        ),
+                                )
+                                .child(
+                                    div()
+                                        .flex_none()
+                                        .debug_selector(|| "stop-game-yes".to_owned())
+                                        .child(
+                                            Button::new("stop-game-accept", strings.button_yes())
+                                                .style(ButtonStyle::Subtle)
+                                                .color(Color::Error)
+                                                .on_click(cx.listener(|this, _, _, cx| {
+                                                    this.answer(true, cx);
+                                                })),
+                                        ),
+                                ),
+                        ),
+                    ),
+            )
+            .into_any_element()
     }
 }

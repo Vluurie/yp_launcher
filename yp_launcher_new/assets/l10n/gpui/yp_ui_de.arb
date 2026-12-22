@@ -51,5 +51,6 @@
   "uiSelectAll": "Alles auswählen",
   "uiKeyCtrl": "Strg",
   "uiKeyCmd": "Cmd",
-  "uiShortcut": "{modifier}+{key}"
+  "uiShortcut": "{modifier}+{key}",
+  "uiAppearanceNewDesign": "Darstellung — Neues Design verfügbar"
 }

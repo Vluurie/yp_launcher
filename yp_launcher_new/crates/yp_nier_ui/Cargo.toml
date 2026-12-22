@@ -1,6 +1,6 @@
 [package]
 name = "yp_nier_ui"
-version = "5.0.0-pre"
+version = "5.0.0"
 edition = "2024"
 license = "CC-BY-NC-SA-4.0"
 description = "Composable launcher controls with a monochrome science-fiction theme for GPUI"
