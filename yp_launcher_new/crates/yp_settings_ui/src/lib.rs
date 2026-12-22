@@ -10,6 +10,7 @@ mod page;
 mod rules;
 mod schema_page;
 mod text_field;
+mod upscalers;
 
 pub mod inspector;
 pub mod lodmod;

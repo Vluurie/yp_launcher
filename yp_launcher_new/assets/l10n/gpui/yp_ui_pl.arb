@@ -1,0 +1,104 @@
+{
+  "uiConfirm": "Potwierdź",
+  "uiOk": "OK",
+  "uiSearch": "Szukaj",
+  "uiNoMatches": "Brak wyników",
+  "uiClearInput": "Wyczyść",
+  "uiDismiss": "Zamknij",
+  "uiLoading": "Wczytywanie…",
+  "uiIncrease": "Zwiększ",
+  "uiDecrease": "Zmniejsz",
+  "uiImageUnavailable": "Obraz niedostępny",
+  "uiOpenFullscreen": "Wyświetl na pełnym ekranie",
+  "uiClickToClose": "Kliknij w dowolnym miejscu, aby zamknąć",
+  "uiTourStep": "{current} / {total}",
+  "@uiTourStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uiNothingHere": "Nie ma tu jeszcze żadnych elementów",
+  "uiKeyCaptureClear": "Usuń przypisanie",
+  "uiSelectedCount": "Zaznaczono: {count}",
+  "@uiSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiInputTooLong": "Maksymalna liczba znaków: {max}",
+  "@uiInputTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "uiDragToReorder": "Przeciągnij, aby zmienić kolejność",
+  "uiBrowseFiles": "Przeglądaj pliki",
+  "uiDropToAdd": "Upuść, aby dodać",
+  "uiViewportLoading": "Renderowanie podglądu…",
+  "uiCollapse": "Zwiń",
+  "uiExpand": "Rozwiń",
+  "uiRequiredField": "To pole jest wymagane",
+  "uiGalleryTitle": "Galeria komponentów",
+  "uiGalleryBreakpointAuto": "Dopasuj do okna",
+  "uiGalleryBreakpointCompact": "Kompaktowy",
+  "uiGalleryBreakpointMedium": "Średni",
+  "uiGalleryBreakpointWide": "Szeroki",
+  "uiGallerySample": "Androidka stała wśród ruin i liczyła gwiazdy.",
+  "uiGalleryToast": "To jest powiadomienie. Najedź na nie kursorem, aby pozostało widoczne.",
+  "uiGalleryOpenModal": "Otwórz okno dialogowe",
+  "uiGalleryOpenSheet": "Otwórz panel",
+  "uiGalleryOpenConfirm": "Poproś o potwierdzenie",
+  "uiGalleryOpenPrompt": "Poproś o nazwę",
+  "uiGalleryOpenPick": "Wybierz jeden element",
+  "uiGalleryOpenPickMany": "Wybierz kilka elementów",
+  "uiGalleryStartTour": "Rozpocznij samouczek",
+  "uiGalleryShowToast": "Pokaż powiadomienie",
+  "uiGalleryResult": "Wynik: {value}",
+  "@uiGalleryResult": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uiGalleryRow": "Wiersz {index}",
+  "@uiGalleryRow": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "uiGalleryTourIntro": "Samouczek wskazuje poszczególne elementy na stronie.",
+  "uiGalleryTourSecond": "W każdym kroku samouczek czeka jedną klatkę na pojawienie się wskazanego elementu.",
+  "uiGalleryPlaceholder": "Wpisz tekst",
+  "uiGalleryMultiline": "Kilka wierszy tekstu\nz obsługą zaznaczania, schowka i edytora metod wprowadzania (IME).",
+  "uiGalleryLongText": "Androidka stała wśród ruin i liczyła gwiazdy. Dla pewności policzyła je dwa razy. Zapisała wynik, porównała go z zapiskami z poprzedniej nocy i odkryła, że jednej gwiazdy brakuje.",
+  "uiGalleryLongName": "2B_YoRHa_Official_Uniform_Recolor_4K_Textures_Complete_Edition_v2.1_final.zip",
+  "uiCut": "Wytnij",
+  "uiPaste": "Wklej",
+  "uiSelectAll": "Zaznacz wszystko",
+  "uiKeyCtrl": "Ctrl",
+  "uiKeyCmd": "Cmd",
+  "uiShortcut": "{modifier}+{key}",
+  "@uiShortcut": {
+    "placeholders": {
+      "modifier": {
+        "type": "String"
+      },
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "uiAppearanceNewDesign": "Wygląd — Dostępny nowy motyw"
+}

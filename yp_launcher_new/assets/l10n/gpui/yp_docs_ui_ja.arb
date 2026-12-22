@@ -1,0 +1,49 @@
+{
+  "docsUnavailable": "このインストールにはドキュメントが含まれていません。",
+  "docsPageFailed": "ページを開けませんでした：{detail}",
+  "@docsPageFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "docsSaveFailed": "ページを保存できませんでした：{detail}",
+  "@docsSaveFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "docsSaveShortcut": "Ctrl+S",
+  "docsLinkBroken": "リンク先のページが見つかりません：{target}",
+  "@docsLinkBroken": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "errWeaponStemUnreadable": "ファイル名から武器を識別できません。wp0003 のような名前を指定してください。",
+  "errWeaponStemLengthMismatch": "変更前と変更後で武器名の長さが異なるため、ファイル名を変更できません。",
+  "errWeaponSameStem": "この武器はすでにそのスロットにあります。",
+  "outfitBuilderPreviewFailed": "このモデルをプレビューできません。{detail}",
+  "@outfitBuilderPreviewFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "weaponConvertSlot": "空きスロット",
+  "toolsWeaponConvertNextStep": "モデルを配置しました。独立した武器として使うには、武器ビルダーで obj_id に {objId} を指定して武器を作成してください。",
+  "@toolsWeaponConvertNextStep": {
+    "placeholders": {
+      "objId": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsOpenWeaponBuilder": "武器ビルダーを開く"
+}

@@ -3,14 +3,17 @@ use yp_i18n::locale::{resolve_locale, save_locale_quiet, saved_locale_code, star
 use yp_i18n::{APP_LOCALE, Locale};
 
 #[test]
-fn supported_locales_keep_flutter_order_and_names() {
+fn supported_locales_have_stable_order_and_native_names() {
     let codes: Vec<&str> = Locale::ALL.iter().map(|locale| locale.code()).collect();
-    assert_eq!(codes, vec!["en", "de", "zh", "th"]);
+    assert_eq!(codes, vec!["en", "de", "zh", "th", "ja", "pl"]);
     let names: Vec<&str> = Locale::ALL
         .iter()
         .map(|locale| locale.display_name())
         .collect();
-    assert_eq!(names, vec!["English", "Deutsch", "简体中文", "ไทย"]);
+    assert_eq!(
+        names,
+        vec!["English", "Deutsch", "简体中文", "ไทย", "日本語", "Polski"]
+    );
     assert_eq!(Locale::FALLBACK, Locale::En);
     assert_eq!(Locale::default(), Locale::En);
 }
@@ -25,6 +28,8 @@ fn codes_and_language_tags_resolve() {
     assert_eq!(Locale::from_language_tag("de-DE"), Some(Locale::De));
     assert_eq!(Locale::from_language_tag("zh_Hant_TW"), Some(Locale::Zh));
     assert_eq!(Locale::from_language_tag("th_TH.UTF-8"), Some(Locale::Th));
+    assert_eq!(Locale::from_language_tag("ja-JP"), Some(Locale::Ja));
+    assert_eq!(Locale::from_language_tag("pl-PL"), Some(Locale::Pl));
     assert_eq!(Locale::from_language_tag("EN-us"), Some(Locale::En));
     assert_eq!(Locale::from_language_tag("fr-FR"), None);
     assert_eq!(Locale::from_language_tag(""), None);

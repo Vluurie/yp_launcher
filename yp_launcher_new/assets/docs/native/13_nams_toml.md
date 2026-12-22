@@ -78,7 +78,7 @@ the old `content_*` keys still apply.
 
 | Field | What it does |
 |---|---|
-| `enable_h264` | Turns on H264 playback for cutscene videos. Read at startup. A NAMS built without H264 support logs `[CRI] H264 support not available (built without h264 feature)` instead. |
+| `enable_h264` | Turns on H264 playback for cutscene videos. Read at startup; if H264 support is unavailable in the build, NAMS logs a notice and falls back. |
 | `hide_subtitle_overlay` | Hides the subtitle overlay during cutscene movies. |
 | `keep_subtitle_text` | With `hide_subtitle_overlay`: keeps the caption text and hides only the backdrop behind it. |
 | `hide_subtitle_in_events` | With `hide_subtitle_overlay` or `solid_letterbox_bars`: applies during event scenes too, not only movies. |

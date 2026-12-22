@@ -1,0 +1,10 @@
+{
+  "platformNameWindows": "Windows",
+  "platformNameLinux": "Linux",
+  "platformNameMacos": "macOS",
+  "archivePasswordProtected": "このアーカイブにはパスワードが設定されています。手動で展開し、展開したフォルダーをドロップしてください。",
+  "archiveDamaged": "アーカイブが破損しているか、不完全です。もう一度ダウンロードしてください。",
+  "archiveUnsupportedMethod": "このアーカイブの圧縮方式には対応していません。他のツールで展開し、展開したフォルダーをドロップしてください。",
+  "archivePartMissing": "分割アーカイブの一部が見つかりません。すべてのパートを同じフォルダーに置き、最初のパートをドロップしてください。",
+  "archiveHoldsNoFiles": "アーカイブにファイルが含まれていません。"
+}

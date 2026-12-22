@@ -1,0 +1,339 @@
+{
+  "modsUiCatPlayer": "Modele postaci gracza",
+  "modsUiCatWeapon": "Broń (wp)",
+  "modsUiCatEnemy": "Przeciwnicy (em)",
+  "modsUiCatAccessory": "Akcesoria i przedmioty (et)",
+  "modsUiCatItem": "Przedmioty (it)",
+  "modsUiCatWorldProp": "Obiekty świata gry ({dir})",
+  "@modsUiCatWorldProp": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatModelVariant": "Warianty modeli (um)",
+  "modsUiCatMap": "Mapa ({dir})",
+  "@modsUiCatMap": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatScripting": "Skrypty ({dir})",
+  "@modsUiCatScripting": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatLocalization": "Tłumaczenia ({dir})",
+  "@modsUiCatLocalization": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatEffects": "Efekty ({dir})",
+  "@modsUiCatEffects": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatUi": "Interfejs ({dir})",
+  "@modsUiCatUi": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatMisc": "Pozostałe tekstury (misctex)",
+  "modsUiCatCutscenes": "Przerywniki filmowe (movie)",
+  "modsUiCatAudio": "Dźwięk (sound)",
+  "modsUiCatArchive": "Archiwa CPK",
+  "modsUiCatOther": "Inne ({dir})",
+  "@modsUiCatOther": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCodecMpeg": "MPEG-2",
+  "modsUiResolution": "{width}×{height}",
+  "@modsUiResolution": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "modsUiScanProgress": "Pliki USM: {scanned} / {total}",
+  "@modsUiScanProgress": {
+    "placeholders": {
+      "scanned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "modsUiCutsceneNameInvalid": "Tej nazwy nie można użyć jako nazwy folderu. Nazwa nie może zawierać znaków < > : \" / \\ | ? * ani kończyć się kropką.",
+  "modsUiCutsceneScanFailed": "Nie udało się odczytać folderów z przerywnikami filmowymi.",
+  "modsUiCutsceneWriteFailed": "Nie udało się zapisać plików przerywników filmowych. Sprawdź wolne miejsce na dysku i upewnij się, że gra jest zamknięta.",
+  "modsUiDotJoin": "{first} · {second}",
+  "@modsUiDotJoin": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiLabelValue": "{label}: {value}",
+  "@modsUiLabelValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiTwoSentences": "{first} {second}",
+  "@modsUiTwoSentences": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiWithNote": "{text} ({note})",
+  "@modsUiWithNote": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNone": "—",
+  "modsUiInstalling": "Instalowanie…",
+  "modsUiLodmodTitle": "Wykryto LodMod",
+  "modsUiLodmodImported": "Zaimportowane ustawienia LodMod znajdziesz na karcie LOD Mod Ext.",
+  "modsUiLodmodNotImported": "LodMod Ext jest już włączony, więc zachowano jego obecne ustawienia.",
+  "modsUiModsLoadFailed": "Nie udało się odczytać folderu nams/mods. Sprawdź, czy folder gry jest dostępny.",
+  "modsUiNameMigoto": "3DMigoto",
+  "modsUiNameReshade": "ReShade",
+  "modsUiOutfitFallback": "Strój {id}",
+  "@modsUiOutfitFallback": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "modsUiReasonCancelled": "Anulowano instalację.",
+  "modsUiReasonIo": "Błąd odczytu lub zapisu: {path}.",
+  "@modsUiReasonIo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonVariantMissing": "Wybranej opcji nie ma już w archiwum.",
+  "modsUiThirdPartyFailed": "Operacja się nie powiodła. Jeśli gra jest uruchomiona, zamknij ją i spróbuj ponownie.",
+  "modsUiUninstallFailed": "Nie udało się usunąć „{id}”. Jeśli gra jest uruchomiona, zamknij ją i spróbuj ponownie.",
+  "@modsUiUninstallFailed": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiModId": "Identyfikator moda",
+  "modsUiPlugin": "Wtyczka",
+  "modsUiNotFound": "nie znaleziono",
+  "modsUiPluginMissingTooltip": "W pliku mod.toml wskazano wtyczkę, której nie ma w folderze tego moda. NAMS jej nie wczyta.",
+  "modsUiNamsMin": "Wymagana wersja NAMS",
+  "modsUiNamsTooOld": "Zbyt stara wersja NAMS",
+  "modsUiNamsTooOldTooltip": "W zainstalowanej wersji NAMS ({version}) wtyczka tego moda nie zostanie wczytana. Zaktualizuj NAMS.",
+  "@modsUiNamsTooOldTooltip": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiIssues": "Problemy",
+  "modsUiSupport": "Pomoc",
+  "modsUiReplacesLabel": "Zastępuje",
+  "modsUiStillOn": "nadal włączony",
+  "modsUiReplacesActiveTooltip": "Ten mod ma zastąpić {id}, ale oba są włączone. Wyłącz {id}.",
+  "@modsUiReplacesActiveTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiRequiredPluginTooltip": "Wtyczki o tej nazwie nie ma wśród wtyczek programu uruchamiającego ani w żadnym włączonym modzie. Bez niej NAMS pominie encje i dane tego moda.",
+  "modsUiManifestSkipped": "NAMS pominie tego moda",
+  "modsUiManifestUnreadable": "Plik mod.toml ma nieprawidłową składnię TOML.",
+  "modsUiManifestMissingId": "W pliku mod.toml brakuje pola id.",
+  "modsUiManifestNested": "W pliku mod.toml pola umieszczono w sekcji [mod]. NAMS odczytuje je tylko na najwyższym poziomie pliku.",
+  "modsUiManifestUnknownKey": "Plik mod.toml zawiera pole, którego NAMS nie rozpoznaje: {key}.",
+  "@modsUiManifestUnknownKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestWrongType": "W pliku mod.toml pole {key} ma nieprawidłowy typ.",
+  "@modsUiManifestWrongType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestDocs": "Pola pliku mod.toml",
+  "modsUiEntities": "Encje",
+  "modsUiEntitiesSkipped": "Pominięte przez NAMS",
+  "modsUiEntityUnreadable": "{file}: nieprawidłowy format TOML lub JSON",
+  "@modsUiEntityUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityExtension": "{file}: NAMS odczytuje tylko pliki z rozszerzeniem .toml lub .json zapisanym małymi literami",
+  "@modsUiEntityExtension": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNoKind": "{file}: brak pola „kind”",
+  "@modsUiEntityNoKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKind": "{file}: te wpisy nie są tabelami encji: {keys}",
+  "@modsUiEntityNotAKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKindTooltip": "Wpisy na najwyższym poziomie muszą być tabelami nazwanymi zgodnie z typem encji NAMS, np. [[quest]] lub [music].",
+  "modsUiUpdateTitle": "Zaktualizować {name}?",
+  "@modsUiUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiInstalledTitle": "Już zainstalowano {name}",
+  "@modsUiInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNewerInstalledTitle": "Nowsza wersja {name} jest już zainstalowana",
+  "@modsUiNewerInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManyInstalledTitle": "Niektóre z tych modów są już zainstalowane",
+  "modsUiInstalledVersion": "Wersja zainstalowana",
+  "modsUiIncomingVersion": "Nowa wersja",
+  "modsUiNoVersion": "brak informacji o wersji",
+  "modsUiUpdateKeeps": "Stan włączenia, kolejność wczytywania, domyślne stroje i własna nazwa zostaną zachowane. Zmiany w folderze moda, np. ustawienia kamery, zostaną zastąpione.",
+  "modsUiUpdateAction": "Zaktualizuj",
+  "modsUiReinstallAction": "Zainstaluj ponownie",
+  "modsUiDowngradeAction": "Zainstaluj starszą wersję",
+  "modsUiReplaceAction": "Zastąp",
+  "modsUiInstallCopyAction": "Zainstaluj jako kopię",
+  "modsUiUpdated": "Zaktualizowano: {id}",
+  "@modsUiUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonInUse": "Nie udało się zastąpić moda „{id}”, ponieważ jego pliki są używane. Zamknij grę i inne programy korzystające z tych plików, a następnie spróbuj ponownie.",
+  "@modsUiReasonInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonUpToDate": "Mod „{id}” w wersji {version} jest już zainstalowany.",
+  "@modsUiReasonUpToDate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonNewerInstalled": "Nowsza wersja moda „{id}” ({version}) jest już zainstalowana.",
+  "@modsUiReasonNewerInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonAlreadyInstalled": "Mod „{id}” jest już zainstalowany. Aby go zastąpić, zainstaluj go osobno.",
+  "@modsUiReasonAlreadyInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
+}

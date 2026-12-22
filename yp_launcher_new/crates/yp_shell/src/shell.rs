@@ -583,7 +583,7 @@ impl ShellView {
 impl Render for ShellView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.bind_toasts(window, cx);
-        let footer_history = self.stage == Stage::Main && cx.theme().id == ThemeId::NierNew;
+        let footer_history = self.stage == Stage::Main;
         if let Some(stack) = window.toast_stack(cx) {
             stack.update(cx, |stack, cx| stack.set_history_in_footer(footer_history, cx));
         }

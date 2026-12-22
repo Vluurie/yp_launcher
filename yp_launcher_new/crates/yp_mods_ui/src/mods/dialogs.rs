@@ -1,10 +1,11 @@
 use futures::channel::oneshot;
 use gpui::{DismissEvent, EventEmitter, Task};
 use yp_mods::InstalledMod;
+use yp_mods::update::VersionRelation;
 use yp_ui::prelude::*;
 use yp_ui::{
-    ButtonStyle, ChipTone, Confirm, Modal, ModalFooter, ModalHeader, ModalView, ModalWidth,
-    PromptOptions, Spinner, TintColor, ToggleState, WindowExt, prompt_text,
+    ButtonStyle, ChipTone, Confirm, KeyValueRow, Modal, ModalFooter, ModalHeader, ModalView,
+    ModalWidth, PromptOptions, Spinner, Strings, TintColor, ToggleState, WindowExt, prompt_text,
 };
 
 pub const MOD_NAME_MAX_LENGTH: usize = 64;
@@ -167,6 +168,179 @@ pub fn confirm_uninstall(
         delete_bundled: !bundled_packs.is_empty(),
         mod_id,
         bundled_packs,
+        sender: Some(sender),
+        focus_handle: cx.focus_handle(),
+    });
+    cx.spawn(async move |_| receiver.await.ok().flatten())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UpdateChoice {
+    Replace,
+    Copy,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UpdatePrompt {
+    pub names: Vec<String>,
+    pub installed_version: Option<String>,
+    pub incoming_version: Option<String>,
+    pub relation: VersionRelation,
+    pub allow_copy: bool,
+}
+
+impl UpdatePrompt {
+    fn headline(&self, strings: &Strings) -> String {
+        let [name] = self.names.as_slice() else {
+            return strings.mods_ui_many_installed_title().to_owned();
+        };
+        match self.relation {
+            VersionRelation::Newer => strings.mods_ui_update_title(name),
+            VersionRelation::Older => strings.mods_ui_newer_installed_title(name),
+            VersionRelation::Same | VersionRelation::Unknown => {
+                strings.mods_ui_installed_title(name)
+            }
+        }
+    }
+
+    fn action(&self, strings: &Strings) -> &'static str {
+        match self.relation {
+            VersionRelation::Newer => strings.mods_ui_update_action(),
+            VersionRelation::Same => strings.mods_ui_reinstall_action(),
+            VersionRelation::Older => strings.mods_ui_downgrade_action(),
+            VersionRelation::Unknown => strings.mods_ui_replace_action(),
+        }
+    }
+
+    fn shows_versions(&self) -> bool {
+        self.names.len() == 1 && (self.installed_version.is_some() || self.incoming_version.is_some())
+    }
+}
+
+pub struct UpdateDialog {
+    prompt: UpdatePrompt,
+    sender: Option<oneshot::Sender<Option<UpdateChoice>>>,
+    focus_handle: FocusHandle,
+}
+
+impl UpdateDialog {
+    fn finish(&mut self, choice: Option<UpdateChoice>, cx: &mut Context<Self>) {
+        if let Some(sender) = self.sender.take() {
+            let _ = sender.send(choice);
+        }
+        cx.emit(DismissEvent);
+    }
+}
+
+impl EventEmitter<DismissEvent> for UpdateDialog {}
+
+impl Focusable for UpdateDialog {
+    fn focus_handle(&self, _: &App) -> FocusHandle {
+        self.focus_handle.clone()
+    }
+}
+
+impl ModalView for UpdateDialog {}
+
+impl Render for UpdateDialog {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let strings = cx.t();
+        let sizes = window.sizes(cx);
+        let prompt = &self.prompt;
+        let version = |value: &Option<String>| {
+            value
+                .clone()
+                .unwrap_or_else(|| strings.mods_ui_no_version().to_owned())
+        };
+        let many = prompt.names.len() > 1;
+        let primary_tint = if prompt.relation == VersionRelation::Older {
+            TintColor::Warning
+        } else {
+            TintColor::Accent
+        };
+        div()
+            .track_focus(&self.focus_handle)
+            .on_action(cx.listener(|this, _: &Confirm, _, cx| {
+                this.finish(Some(UpdateChoice::Replace), cx)
+            }))
+            .child(
+                Modal::new("mods-update-dialog", None)
+                    .width(ModalWidth::Default)
+                    .header(ModalHeader::new().headline(prompt.headline(strings)))
+                    .when(many, |this| {
+                        this.section(
+                            h_flex().flex_wrap().gap(sizes.spacing_md).children(
+                                prompt.names.iter().enumerate().map(|(index, name)| {
+                                    Chip::new(name.clone())
+                                        .id(("mods-update-name", index))
+                                        .tone(ChipTone::Neutral)
+                                }),
+                            ),
+                        )
+                    })
+                    .when(prompt.shows_versions(), |this| {
+                        this.section(
+                            v_flex()
+                                .w_full()
+                                .child(KeyValueRow::new(
+                                    strings.mods_ui_installed_version(),
+                                    version(&prompt.installed_version),
+                                ))
+                                .child(KeyValueRow::new(
+                                    strings.mods_ui_incoming_version(),
+                                    version(&prompt.incoming_version),
+                                )),
+                        )
+                    })
+                    .section(
+                        Label::new(strings.mods_ui_update_keeps())
+                            .size(LabelSize::Small)
+                            .color(Color::Muted),
+                    )
+                    .footer(
+                        ModalFooter::new().end_slot(
+                            h_flex()
+                                .gap(sizes.spacing_sm)
+                                .child(
+                                    Button::new("mods-update-cancel", strings.action_cancel())
+                                        .style(ButtonStyle::Tinted(TintColor::Muted))
+                                        .on_click(cx.listener(|this, _, _, cx| this.finish(None, cx))),
+                                )
+                                .when(prompt.allow_copy, |row| {
+                                    row.child(
+                                        div().debug_selector(|| "mods-update-copy".to_owned()).child(
+                                            Button::new(
+                                                "mods-update-copy",
+                                                strings.mods_ui_install_copy_action(),
+                                            )
+                                            .style(ButtonStyle::Tinted(TintColor::Muted))
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                this.finish(Some(UpdateChoice::Copy), cx)
+                                            })),
+                                        ),
+                                    )
+                                })
+                                .child(
+                                    Button::new("mods-update-confirm", prompt.action(strings))
+                                        .style(ButtonStyle::Tinted(primary_tint))
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.finish(Some(UpdateChoice::Replace), cx)
+                                        })),
+                                ),
+                        ),
+                    ),
+            )
+    }
+}
+
+pub fn ask_update(
+    prompt: UpdatePrompt,
+    window: &mut Window,
+    cx: &mut App,
+) -> Task<Option<UpdateChoice>> {
+    let (sender, receiver) = oneshot::channel();
+    window.open_modal(cx, |_, cx| UpdateDialog {
+        prompt,
         sender: Some(sender),
         focus_handle: cx.focus_handle(),
     });
@@ -391,7 +565,40 @@ impl Render for BusyDialog {
 
 #[cfg(test)]
 mod tests {
+    use yp_ui::Locale;
+
     use super::*;
+
+    fn prompt(names: &[&str], relation: VersionRelation) -> UpdatePrompt {
+        UpdatePrompt {
+            names: names.iter().map(|name| (*name).to_owned()).collect(),
+            installed_version: Some("1.0".to_owned()),
+            incoming_version: None,
+            relation,
+            allow_copy: false,
+        }
+    }
+
+    #[test]
+    fn the_update_prompt_names_what_will_happen() {
+        let strings = Strings::for_locale(Locale::En);
+        let newer = prompt(&["Kimono"], VersionRelation::Newer);
+        assert!(newer.headline(strings).contains("Kimono"));
+        assert_eq!(newer.action(strings), strings.mods_ui_update_action());
+        assert!(newer.shows_versions());
+        assert_eq!(
+            prompt(&["Kimono"], VersionRelation::Older).action(strings),
+            strings.mods_ui_downgrade_action()
+        );
+        assert_eq!(
+            prompt(&["Kimono"], VersionRelation::Same).action(strings),
+            strings.mods_ui_reinstall_action()
+        );
+        let many = prompt(&["A", "B"], VersionRelation::Unknown);
+        assert_eq!(many.headline(strings), strings.mods_ui_many_installed_title());
+        assert_eq!(many.action(strings), strings.mods_ui_replace_action());
+        assert!(!many.shows_versions());
+    }
 
     #[test]
     fn mod_names_allow_letters_digits_space_underscore_and_dash_only() {

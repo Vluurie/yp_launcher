@@ -123,7 +123,6 @@ pub struct ModelSession {
     viewport: (u32, u32),
     playback: Entity<Playback>,
     motion_names: Vec<String>,
-    has_cloth: bool,
     last_motion_frame: Option<Instant>,
     _playback_subscription: Subscription,
     frame: Option<Arc<RenderImage>>,
@@ -140,7 +139,6 @@ struct Opened {
     summary: ModelSummary,
     selected_lod: u32,
     motion_names: Vec<String>,
-    has_cloth: bool,
     first_motion: Option<usize>,
 }
 
@@ -149,7 +147,6 @@ fn describe(session: &Session) -> Opened {
         summary: session.summary(),
         selected_lod: session.selected_lod(),
         motion_names: session.motion_names().map(str::to_owned).collect(),
-        has_cloth: session.cloth_group_count() > 0,
         first_motion: session.selected_motion(),
     }
 }
@@ -186,7 +183,6 @@ impl ModelSession {
             viewport: DEFAULT_VIEWPORT,
             playback,
             motion_names: Vec::new(),
-            has_cloth: false,
             last_motion_frame: None,
             _playback_subscription: subscription,
             frame: None,
@@ -235,7 +231,6 @@ impl ModelSession {
             Ok(opened) => {
                 self.meshes = opened.summary.meshes.clone();
                 self.selected_lod = opened.selected_lod;
-                self.has_cloth = opened.has_cloth;
                 if let Some(default) = opened.first_motion {
                     self.motion_names = opened.motion_names;
                     if self.motion_index(cx).is_none() {
@@ -429,9 +424,9 @@ impl ModelSession {
         }
     }
 
-    pub fn has_playback(&self) -> bool { self.has_cloth || !self.motion_names.is_empty() }
+    pub fn has_playback(&self) -> bool { !self.motion_names.is_empty() }
 
-    pub fn can_play(&self, cx: &App) -> bool { self.has_cloth || self.motion_index(cx).is_some() }
+    pub fn can_play(&self, cx: &App) -> bool { self.motion_index(cx).is_some() }
 
     pub fn motion_playing(&self, cx: &App) -> bool {
         self.can_play(cx) && self.playback.read(cx).playing
@@ -469,7 +464,7 @@ impl ModelSession {
                 session.select_motion(index);
             }
             let frame = session.render_playback(seconds, &camera, width, height, &style).map(to_image);
-            Some((frame, session.selected_motion(), session.cloth_group_count() > 0))
+            Some((frame, session.selected_motion()))
         });
         cx.notify();
         self.render_task = Some(cx.spawn(async move |this, cx| {
@@ -477,8 +472,7 @@ impl ModelSession {
             this.update(cx, |this, cx| {
                 this.rendering = false;
                 match outcome {
-                    Ok(Some((Ok(Some(image)), actual, has_cloth))) => {
-                        this.has_cloth = has_cloth;
+                    Ok(Some((Ok(Some(image)), actual))) => {
                         this.present(image, cx);
                         if actual != motion && this.motion_index(cx) == motion {
                             if let Some(index) = actual {
@@ -491,8 +485,7 @@ impl ModelSession {
                             }
                         }
                     }
-                    Ok(Some((Err(error), _, has_cloth))) => {
-                        this.has_cloth = has_cloth;
+                    Ok(Some((Err(error), _))) => {
                         cx.emit(ModelEvent::RenderFailed(error));
                     }
                     _ => {}

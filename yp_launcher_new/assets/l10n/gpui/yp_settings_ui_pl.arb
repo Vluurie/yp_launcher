@@ -1,0 +1,285 @@
+{
+  "settingsTomlErrorAt": "Wiersz {line}, kolumna {column}: {message}",
+  "@settingsTomlErrorAt": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigNotToml": "Plik {file} ma nieprawidłową składnię TOML. {detail}",
+  "@settingsConfigNotToml": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSettingsNotObject": "Plik {file} nie zawiera obiektu ustawień.",
+  "@settingsSettingsNotObject": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigLoadFailed": "Nie udało się odczytać ustawień. {detail}",
+  "@settingsConfigLoadFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigSaveFailed": "Nie udało się zapisać zmian. {detail}",
+  "@settingsConfigSaveFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigAutosaveFailed": "Nie udało się zapisać pliku {file}. {detail}",
+  "@settingsConfigAutosaveFailed": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigReloadFailed": "Ustawienia zmieniły się na dysku, ale nie udało się ich ponownie wczytać. {detail}",
+  "@settingsConfigReloadFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRemoveEntry": "Usuń",
+  "naiomKeyDisabled": "Wyłączone",
+  "lodmodUiCascadeLabel": "{label} – {cascade}",
+  "@lodmodUiCascadeLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "cascade": {
+        "type": "String"
+      }
+    }
+  },
+  "texturesUiFolderCount": "{folder} ({count})",
+  "@texturesUiFolderCount": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesUiNameWithOwner": "{name} ({owner})",
+  "@texturesUiNameWithOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewLodOption": "LOD: {name}",
+  "@modelViewLodOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewStats": "Wierzchołki: {vertices} · Trójkąty: {triangles}",
+  "@modelViewStats": {
+    "placeholders": {
+      "vertices": {
+        "type": "int"
+      },
+      "triangles": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrNoArchives": "W tych plikach nie ma modelu.",
+  "modelViewErrNoReadableArchive": "Nie udało się odczytać żadnego z plików modelu.",
+  "modelViewErrMissingArchive": "Brakuje pliku {side} tego modelu.",
+  "@modelViewErrMissingArchive": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewErrEntryMissing": "W pliku {side} nie ma już tego modelu. Plik zmienił się na dysku. Zamknij podgląd i otwórz go ponownie.",
+  "@modelViewErrEntryMissing": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewErrMeshMissing": "W tym modelu nie ma siatki {id}.",
+  "@modelViewErrMeshMissing": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrLodMissing": "W tym modelu nie ma poziomu szczegółowości {id}.",
+  "@modelViewErrLodMissing": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrRenderSize": "Nie można wyświetlić podglądu w rozmiarze {width}×{height}. Zmień rozmiar okna.",
+  "@modelViewErrRenderSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrModelUnreadable": "Nie udało się odczytać modelu: {detail}",
+  "@modelViewErrModelUnreadable": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewErrArchiveUnreadable": "Plik modelu jest uszkodzony lub ma nieoczekiwany format: {detail}",
+  "@modelViewErrArchiveUnreadable": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewWarningsTitle": "Nie udało się odczytać niektórych plików",
+  "modelViewWarnFileUnreadable": "{file}: {detail}",
+  "@modelViewWarnFileUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "graphicsBackendD3d12Experimental": "Direct3D 12 (eksperymentalny)",
+  "graphicsBackendD3d12Warning": "Obsługa Direct3D 12 jest eksperymentalna. Jeśli grafika wyświetla się niepoprawnie lub gra się nie uruchamia, wróć do Direct3D 11.",
+  "namsDllTitle": "Biblioteka DLL NAMS",
+  "namsDllDescription": "Tylko dla wydania gry z 2026 roku na Steam. Ta opcja uruchamia grę za pomocą nams.dll zamiast NAMS.exe. Przy każdym uruchomieniu program uruchamiający kopiuje tę bibliotekę do folderu gry jako dinput8.dll i uruchamia NieRAutomata.exe. Plik nams.dll można pobrać osobno z Nexus Mods lub GitHuba. Możesz też samodzielnie skopiować go do folderu gry pod nazwą dinput8.dll, dxgi.dll lub d3d11.dll i uruchomić grę przez Steam. Ewentualne konflikty z innymi pośredniczącymi bibliotekami DLL w folderze gry trzeba rozwiązać samodzielnie. Zalecaną metodą jest NAMS.exe, który oddziela środowisko modów od oryginalnej gry.",
+  "namsDllPick": "Wybierz nams.dll…",
+  "namsDllChange": "Zmień…",
+  "namsDllRemove": "Wróć do NAMS.exe",
+  "namsDllNotADll": "Wybrany plik nie jest biblioteką DLL NAMS.",
+  "namsDllUsedInPlace": "Biblioteka jest używana bezpośrednio z folderu gry.",
+  "namsDllCopiedAs": "Przy każdym uruchomieniu biblioteka jest kopiowana do folderu gry jako {file}.",
+  "@namsDllCopiedAs": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "namsDllConsole": "Otwórz konsolę",
+  "namsDllConsoleDescription": "Otwiera obok gry okno konsoli z komunikatami NAMS.",
+  "d3d12UpscalersTitle": "Biblioteki DLL superrozdzielczości D3D12",
+  "d3d12UpscalersDesc": "Opcjonalne biblioteki DLL pobierane na żądanie obok pliku NAMS.exe.",
+  "d3d12UpscalerDlssTitle": "NVIDIA DLSS (v310.9.16)",
+  "d3d12UpscalerDlssDesc": "Wymaga karty graficznej NVIDIA RTX i backendu D3D12 (nvngx_dlss.dll).",
+  "d3d12UpscalerFsrTitle": "AMD FSR 3.1+ (v2.4.0)",
+  "d3d12UpscalerFsrDesc": "Działa na dowolnej karcie D3D12 (amd_fidelityfx_loader_dx12.dll + amd_fidelityfx_upscaler_dx12.dll, ~55 MB).",
+  "d3d12UpscalerInstalled": "Zainstalowano",
+  "d3d12UpscalerNotInstalled": "Niezainstalowano",
+  "d3d12UpscalerDownload": "Pobierz",
+  "d3d12UpscalerRemove": "Usuń",
+  "d3d12UpscalerRemoving": "Usuwanie…",
+  "d3d12UpscalerDownloading": "Pobieranie {file} ({progress})",
+  "@d3d12UpscalerDownloading": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerRestartNotice": "NAMS jest obecnie uruchomiony. Uruchom grę ponownie, aby zmiany bibliotek DLL upscalera zaczęły obowiązywać.",
+  "d3d12UpscalerErrInUse": "Plik {file} jest obecnie używany. Zamknij grę i spróbuj ponownie.",
+  "@d3d12UpscalerErrInUse": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrHttp": "Nie udało się pobrać pliku {file} (HTTP {status}).",
+  "@d3d12UpscalerErrHttp": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "d3d12UpscalerErrInvalidPe": "Pobrany plik {file} nie jest prawidłową biblioteką Windows DLL (brak nagłówka MZ).",
+  "@d3d12UpscalerErrInvalidPe": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrNetwork": "Nie udało się pobrać pliku {file}: {detail}",
+  "@d3d12UpscalerErrNetwork": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrIo": "Nie udało się zaktualizować plików upscalera: {detail}",
+  "@d3d12UpscalerErrIo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  }
+}

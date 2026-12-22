@@ -127,13 +127,13 @@ A ConditionBlock can itself be switched off through its [attribute](02_action.md
 it holds nothing up: the lines below run as though it were not there. That is mostly useful
 while building something, to skip a step for a moment.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="ConditionBlock">0x606fe5c4</code>
-	<name eng="condition block">条件ブロック</name>
-	<id>0xa50f3443</id>
+	<name>example_condition_block</name>
+	<id>0x10000006</id>
 	<attribute>0x8</attribute>
 	<condition>
 		<type>2</type>
@@ -144,7 +144,7 @@ while building something, to skip a step for a moment.
 		<condition>
 			<state>
 				<label>MiscState.getSaveData</label>
-				<value>1000</value>
+				<value>100</value>
 			</state>
 			<pred>3</pred>
 		</condition>

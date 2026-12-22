@@ -1,13 +1,13 @@
 use std::collections::BTreeMap;
 
-use gpui::{Animation, AnimationExt, App, IntoElement, Window};
+use gpui::{Anchor, Animation, AnimationExt, App, IntoElement, Window};
 use yp_core::consts::APP_VERSION;
 use yp_i18n::{Locale, Strings};
 use yp_state::prefs::SIDEBAR_SECTION_COLLAPSED;
 use yp_state::prelude::*;
 use yp_state::{OverlayId, SidebarSection};
 use yp_ui::prelude::*;
-use yp_ui::{Chip, ChipTone, Sidebar, SidebarGroup, SidebarItem, easing};
+use yp_ui::{Chip, ChipTone, Sidebar, SidebarGroup, SidebarItem, Sizes, WindowExt, easing};
 
 use crate::ShellOptions;
 use crate::play_button::PlayButton;
@@ -129,6 +129,21 @@ pub fn visible_tabs(section: SidebarSection, optional: OptionalTabs) -> Vec<TabI
 fn footer(show_play: bool, show_labels: bool, window: &Window, cx: &App) -> impl IntoElement {
     let sizes = window.sizes(cx);
     let duration = cx.theme().motion.cross;
+    let history = window.toast_stack(cx).and_then(|stack| {
+        stack.read(cx).history_button_at(
+            stack.downgrade(),
+            cx,
+            Anchor::BottomLeft,
+            Anchor::TopLeft,
+            -Sizes::MENU_GAP,
+        )
+    });
+    let version = Chip::new(APP_VERSION)
+        .id("shell-version")
+        .tone(ChipTone::Accent)
+        .full_width()
+        .truncate()
+        .when(!show_labels, |chip| chip.tooltip_text(APP_VERSION));
     v_flex()
         .w_full()
         .gap(sizes.spacing_md)
@@ -144,14 +159,37 @@ fn footer(show_play: bool, show_labels: bool, window: &Window, cx: &App) -> impl
                     ),
             )
         })
-        .child(
-            Chip::new(APP_VERSION)
-                .id("shell-version")
-                .tone(ChipTone::Accent)
-                .full_width()
-                .truncate()
-                .when(!show_labels, |chip| chip.tooltip_text(APP_VERSION)),
-        )
+        .child(if show_labels {
+            h_flex()
+                .w_full()
+                .gap(sizes.spacing_sm)
+                .items_center()
+                .child(div().flex_1().min_w_0().child(version))
+                .when_some(history, |this, history| {
+                    this.child(
+                        div()
+                            .flex_none()
+                            .debug_selector(|| "sidebar-history".to_owned())
+                            .child(history),
+                    )
+                })
+                .into_any_element()
+        } else {
+            v_flex()
+                .w_full()
+                .items_center()
+                .gap(sizes.spacing_sm)
+                .when_some(history, |this, history| {
+                    this.child(
+                        div()
+                            .flex_none()
+                            .debug_selector(|| "sidebar-history".to_owned())
+                            .child(history),
+                    )
+                })
+                .child(version)
+                .into_any_element()
+        })
 }
 
 pub fn render(active: TabId, window: &Window, cx: &App) -> Sidebar {

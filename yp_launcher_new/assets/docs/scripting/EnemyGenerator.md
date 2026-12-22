@@ -332,20 +332,20 @@ enemy and is not part of the generator.
 
 Never used.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="EnemyGenerator">0x6f0fb5bd</code>
-	<name eng="enemy generator">敵発生機</name>
-	<id>0x17d4cb70</id>
+	<name>example_enemy_generator</name>
+	<id>0x10000011</id>
 	<attribute>0x0</attribute>
 	<points>
 		<attribute>0x0</attribute>
 		<nodes>
 			<size>1</size>
 			<value>
-				<point>7.87 0 -4.01</point>
+				<point>100 0 200</point>
 				<radius>1</radius>
 				<rate>0</rate>
 				<minDistance>0</minDistance>
@@ -355,7 +355,7 @@ Never used.
 	<items>
 		<size>1</size>
 		<value>
-			<objId>et0015</objId>
+			<objId>em0000</objId>
 			<rate>0</rate>
 		</value>
 	</items>
@@ -375,15 +375,15 @@ Never used.
 		<min>1</min>
 		<max>1</max>
 	</amountEachSpawn>
-	<cameraType>-1063256064</cameraType>
+	<cameraType>0</cameraType>
 	<relativeLevel>0</relativeLevel>
 	<area>
 		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>0 -4.95115 0</position>
+			<position>100 0 200</position>
 			<rotation>0 0 0</rotation>
-			<scale>22.096167 9.965706 13.306171</scale>
+			<scale>20 10 20</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>

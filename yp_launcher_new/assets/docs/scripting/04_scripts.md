@@ -17,7 +17,7 @@ in the world.
 ```ruby
 def shopkeeper_ON_TALK_ev0()
     mess_ex(:GREETING)
-    set_scene_state("q900/REQ")
+    set_scene_state("q990/REQ")
 end
 ```
 
@@ -48,7 +48,7 @@ A fourth argument names a scene state that must be set for the trigger to count,
 entity says different things at different points in the story:
 
 ```ruby
-event_trigger("shopkeeper_ON_TALK/ev1", "shopkeeper", "ON_TALK", "q900/REQ")
+event_trigger("shopkeeper_ON_TALK/ev1", "shopkeeper", "ON_TALK", "q990/REQ")
 ```
 
 ## Signals the game sends by itself
@@ -67,7 +67,7 @@ Handlers sit inside a fixed frame. Copy it and change only the marked parts:
 proxy = ScriptProxy.new()
 class << proxy
 
-    GREETING = [ "こんにちは", "Hello there", ... ]     # -- dialogue
+    GREETING = [ "Hello!", "Hello!", "Hello!", "Hello!", "Hello!", "Hello!", "Hello!", "Hello!" ]  # -- dialogue
 
     def shopkeeper_ON_TALK_ev0()                       # -- handlers
         mess_ex(:GREETING)
@@ -149,8 +149,8 @@ The constant's last underscore carries the **speaker**, and that is what the dia
 displays as the name:
 
 ```
-   M6020_S0010_G0090_300_resiwoman
-                         └── shown as the speaker
+   EXAMPLE_LINE_001_resiwoman
+                    └── shown as the speaker
 ```
 
 Common ones are `a2b`, `a9s`, `pod042`, `pod153`, `resiwoman`, `pascal`. Any identifier works.
@@ -196,13 +196,13 @@ A script is full of names, and it is not obvious which are yours and which belon
 | `GREETING`   | Yes                                                    |
 | `ev0`        | Yes, as long as handler and trigger still match       |
 | `ON_TALK`    | No, this is a [signal the game sends](_signals.md)     |
-| `q900/REQ`   | No, unless you defined it in the quest's `quest.toml` |
+| `q990/REQ`   | No, unless you defined it in the quest's `quest_<id>.toml` |
 | `update`     | No                                                     |
 | `# STOP`     | No                                                     |
 
 ## Nams
 
-Things the original game has no equivalent for:
+Additional NAMS runtime helpers available in scripts:
 
 ```ruby
 Nams.add_exp(500)
@@ -211,9 +211,15 @@ Nams.equip_outfit_mod("my_outfit")
 Nams.unequip_outfit_mod()
 Nams.equip_buddy_outfit_mod("my_outfit")
 Nams.reset_buddy_outfit_mod()
-Nams.tint_entity(scene_id, argb)
-Nams.color_mesh("mesh_name", scene_id, argb)
+entity = Nams.entity("0x10000001")
+if entity
+    entity.tint("#ffff4444")
+    entity.color_mesh("mesh_name", "#ffff4444")
+end
 ```
+
+`tint` and `color_mesh` are `EntityPuid` methods (usable on `Nams.entity("0x...")` or a
+`ScriptAction` entity variable) taking `#AARRGGBB` hex color strings.
 
 ---
 

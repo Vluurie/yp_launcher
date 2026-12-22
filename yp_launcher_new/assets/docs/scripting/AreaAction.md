@@ -47,8 +47,8 @@ nothing in the game.
 
 ## Watching it from a script
 
-The original game watches areas this way most of the time: a [script](04_scripts.md)
-registers a handler on one of the four states, exactly as it would for any other signal:
+A [script](04_scripts.md) usually watches areas by registering a handler on one of the four
+states, the same way it listens for any other signal:
 
 ```ruby
 self.event_trigger("area_1_HIT/a0", "area_1", "HIT")
@@ -59,18 +59,20 @@ to. Add a scene state as a fourth argument and the trigger only counts during th
 the story:
 
 ```ruby
-self.event_trigger("area0_INSIDE/h0", "area0", "INSIDE", "q802/REQ")
+self.event_trigger("area0_INSIDE/h0", "area0", "INSIDE", "q990/REQ")
 ```
 
 A script can also ask directly, without waiting for the state:
 
 ```ruby
 if @area_1.hit?
+	# player is inside the region
+end
 ```
 
 `hit?` answers whether the player is in the region at this moment, and it works on any action
-that carries an area, not just this one. The original game does not use it anywhere; the
-trigger above is the usual way.
+that carries an area, not just this one. Registering an `event_trigger` as above is the usual
+way to watch an area.
 
 ## Blocking
 
@@ -88,53 +90,29 @@ the player is in any of them. See [areas](_areas.md).
 If the group is off, the action still checks the region and reports `INSIDE` or `OUTSIDE`:
 once when the group goes off, and again after every reset.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="AreaAction">0x8cf2e32</code>
-	<name eng="area">エリア</name>
-	<id>0xcdc8e234</id>
+	<name>example_area</name>
+	<id>0x10000001</id>
 	<attribute>0x1b</attribute>
 	<area>
-		<size>5</size>
+		<size>2</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>830.677002 -25.546516 -221.779846</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>6.093229 24.436195 14.072188</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>10 5 10</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>794.349976 -42.68623 -257.606506</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>2.032006 24.436195 7.27856</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>877.194641 -35.157867 -305.657227</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>1.179235 26.448841 8.97479</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>797.069885 -42.68623 -267.372009</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>9.460578 24.436195 1.67835</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>804.274597 -42.68623 -254.893188</position>
-			<rotation>0 0.523599 0</rotation>
-			<scale>9.460578 24.436195 1.67835</scale>
+			<position>120 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>8 5 12</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>

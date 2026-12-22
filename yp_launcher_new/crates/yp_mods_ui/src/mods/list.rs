@@ -3,6 +3,8 @@ use std::path::Path;
 
 use gpui::Pixels;
 use yp_mods::grouping::{MOD_GROUP_ORDER, ModGroupKind, groups_for_mod};
+use yp_mods::manifest::plugin_name;
+use yp_mods::update::same_mod;
 use yp_mods::{DataSummary, InstalledMod, ModKind};
 
 const MODS_PREFIX: &str = "mods";
@@ -158,10 +160,36 @@ pub fn has_live_warnings(installed: &InstalledMod, is_disabled: &dyn Fn(&str) ->
         return false;
     }
     !installed.requires_missing.is_empty()
+        || installed.has_load_problems()
         || installed
             .conflicts
             .iter()
             .any(|conflict| !is_disabled(&mod_rel_path(&conflict.other_mod_id)))
+}
+
+pub fn available_plugins(
+    launcher_plugins: &HashSet<String>,
+    mods: &[InstalledMod],
+    is_disabled: &dyn Fn(&str) -> bool,
+) -> HashSet<String> {
+    let from_mods = mods
+        .iter()
+        .filter(|installed| !installed.plugin_missing && !is_disabled(&mod_rel_path(&installed.id)))
+        .filter_map(|installed| installed.manifest.as_ref()?.plugin.as_deref())
+        .filter_map(plugin_name);
+    launcher_plugins.iter().cloned().chain(from_mods).collect()
+}
+
+pub fn replaced_and_enabled<'a>(
+    installed: &InstalledMod,
+    replaced: &str,
+    mods: &'a [InstalledMod],
+    is_disabled: &dyn Fn(&str) -> bool,
+) -> Option<&'a InstalledMod> {
+    mods.iter()
+        .filter(|other| other.id != installed.id)
+        .filter(|other| !is_disabled(&mod_rel_path(&other.id)))
+        .find(|other| same_mod(other, replaced))
 }
 
 pub fn conflict_candidates(
@@ -220,7 +248,8 @@ mod tests {
     use gpui::px;
     use std::path::PathBuf;
     use yp_mods::{
-        DataCategory, DataDirEntry, ModConflict, ModConflictKind, NativeSummary, PlayerModelEntry,
+        DataCategory, DataDirEntry, ManifestInfo, ModConflict, ModConflictKind, NativeSummary,
+        PlayerModelEntry,
     };
 
     fn data_mod(id: &str, dir: &str, category: DataCategory) -> InstalledMod {
@@ -463,6 +492,57 @@ mod tests {
         assert!(!has_live_warnings(&outfit("clean", "pl000d.dat"), &|_| {
             false
         }));
+
+        let mut broken = outfit("broken", "pl000d.dat");
+        broken.plugin_missing = true;
+        assert!(has_live_warnings(&broken, &|_| false));
+        assert!(!has_live_warnings(&broken, &|rel| rel == "mods/broken"));
+    }
+
+    fn with_manifest(id: &str, plugin: Option<&str>, replaces: &[&str]) -> InstalledMod {
+        let mut installed = outfit(id, "pl000d.dat");
+        installed.manifest = Some(ManifestInfo {
+            id: Some(id.to_owned()),
+            plugin: plugin.map(str::to_owned),
+            replaces: replaces.iter().map(|id| (*id).to_owned()).collect(),
+            ..ManifestInfo::default()
+        });
+        installed
+    }
+
+    #[test]
+    fn plugins_come_from_the_launcher_and_enabled_mods() {
+        let launcher = HashSet::from(["yorha_protocol".to_owned()]);
+        let mut missing = with_manifest("ghost", Some("ghost.dll"), &[]);
+        missing.plugin_missing = true;
+        let mods = vec![
+            with_manifest("lifesteal", Some("bin/LifeSteal.dll"), &[]),
+            with_manifest("off", Some("off.dll"), &[]),
+            missing,
+        ];
+        let available = available_plugins(&launcher, &mods, &|rel| rel == "mods/off");
+        assert_eq!(
+            available,
+            HashSet::from(["yorha_protocol".to_owned(), "lifesteal".to_owned()])
+        );
+    }
+
+    #[test]
+    fn replaced_mods_that_are_still_on_are_listed() {
+        let new = with_manifest("new_hud", None, &["old_hud", "gone"]);
+        let mods = vec![
+            new.clone(),
+            with_manifest("old_hud", None, &[]),
+            outfit("gone_but_off", "pl000d.dat"),
+        ];
+        let on = |replaced: &str, off: &str| {
+            replaced_and_enabled(&new, replaced, &mods, &|rel| rel == off)
+                .map(|other| other.id.clone())
+        };
+        assert_eq!(on("old_hud", "").as_deref(), Some("old_hud"));
+        assert_eq!(on("old_hud", "mods/old_hud"), None);
+        assert_eq!(on("gone", ""), None);
+        assert_eq!(on("new_hud", ""), None);
     }
 
     #[test]

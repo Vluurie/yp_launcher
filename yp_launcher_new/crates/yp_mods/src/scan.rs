@@ -5,12 +5,13 @@ use jiff::Timestamp;
 use yp_core::{GamePaths, IoOp, IoResultExt};
 
 use crate::bundled;
+use crate::entities::scan_native;
 use crate::error::Result;
 use crate::fsx;
-use crate::manifest;
+use crate::manifest::{self, nams_id, plugin_file};
 use crate::model::{
     DataArchivePair, DataCategory, DataDirEntry, DataSummary, InstalledMod, ModConflict,
-    ModConflictKind, ModKind, NativeSummary, OutfitChoice, PlayerModelEntry,
+    ModConflictKind, ModKind, OutfitChoice, PlayerModelEntry,
 };
 use crate::normalize::misplaced_wax_config_dirs;
 use crate::probe::{
@@ -27,38 +28,6 @@ const OUTFIT_LISTS_BY_STEM: [(&str, [&str; 2]); 3] = [
 ];
 
 const CONDITIONALLY_MOUNTED_DIRS: [&str; 1] = ["pl"];
-
-const ID_BUNDLE_KINDS: [&str; 14] = [
-    "weapon_patch",
-    "voice_bank",
-    "shop_item",
-    "ruby_patch",
-    "char_name",
-    "hairspray",
-    "accessory",
-    "outfit",
-    "weapon",
-    "reward",
-    "quest",
-    "item",
-    "mail",
-    "shop",
-];
-
-const FIXED_ENTITY_KINDS: [(&str, &str); 12] = [
-    ("effects", "effect_area"),
-    ("hairspray", "hairspray"),
-    ("meshes", "mesh_visibility"),
-    ("music", "music"),
-    ("scenario", "scenario_variables"),
-    ("phase", "phase"),
-    ("graphics", "graphic_adjust"),
-    ("hap_groups", "hap_group"),
-    ("maps", "custom_map"),
-    ("shops", "shop"),
-    ("rubypatches", "ruby_patch"),
-    ("camera", "player_camera_settings"),
-];
 
 pub fn list_installed(game: &GamePaths) -> Result<Vec<InstalledMod>> {
     let mods_root = game.mods_dir();
@@ -82,6 +51,10 @@ fn scan_installed_mod(root_path: &Path, id: &str) -> InstalledMod {
     let kind = classify_kind(&content_root);
     let native = (kind == ModKind::Native).then(|| scan_native(&content_root.join("entities")));
     let data = scan_data_if_present(&content_root);
+    let plugin_missing = manifest
+        .as_ref()
+        .and_then(|manifest| manifest.plugin.as_deref())
+        .is_some_and(|plugin| plugin_file(&content_root, plugin).is_none());
     InstalledMod {
         id: id.to_owned(),
         display_name: manifest
@@ -91,6 +64,7 @@ fn scan_installed_mod(root_path: &Path, id: &str) -> InstalledMod {
         root_path: root_path.to_path_buf(),
         kind,
         manifest,
+        plugin_missing,
         native,
         data,
         requires_missing: Vec::new(),
@@ -115,86 +89,6 @@ pub(crate) fn scan_data_if_present(content_root: &Path) -> Option<DataSummary> {
         has_outfit_config(content_root),
         outfits,
     ))
-}
-
-pub(crate) fn scan_native(entities_dir: &Path) -> NativeSummary {
-    if !entities_dir.is_dir() {
-        return NativeSummary::default();
-    }
-    let mut counts: IndexMap<String, usize> = IndexMap::new();
-    let mut total = 0usize;
-    for file in fsx::walk_files(entities_dir) {
-        let is_toml = fsx::lower_path_ends_with(&file, ".toml");
-        let is_json = fsx::lower_path_ends_with(&file, ".json");
-        if !is_toml && !is_json {
-            continue;
-        }
-        total += 1;
-        let bucket = peek_bundle_kind(&file, is_toml).unwrap_or_else(|| "unknown".to_owned());
-        *counts.entry(bucket).or_insert(0) += 1;
-    }
-    NativeSummary {
-        bundles_by_kind: counts,
-        total_entity_files: total,
-    }
-}
-
-fn peek_bundle_kind(file: &Path, is_toml: bool) -> Option<String> {
-    if let Some(from_name) = bundle_kind_from_file_name(&fsx::file_name(file)) {
-        return Some(from_name);
-    }
-    if is_toml {
-        return None;
-    }
-    let text = std::fs::read_to_string(file).ok()?;
-    let decoded: serde_json::Value = serde_json::from_str(&text).ok()?;
-    match &decoded {
-        serde_json::Value::Object(map) => map
-            .get("kind")
-            .and_then(serde_json::Value::as_str)
-            .map(normalize_kind),
-        serde_json::Value::Array(items) => items
-            .first()
-            .and_then(serde_json::Value::as_object)
-            .and_then(|first| first.get("kind"))
-            .and_then(serde_json::Value::as_str)
-            .map(normalize_kind),
-        _ => None,
-    }
-}
-
-fn normalize_kind(kind: &str) -> String {
-    let lower = kind.to_lowercase();
-    match lower.strip_suffix("_bundle") {
-        Some(stripped) => stripped.to_owned(),
-        None => lower,
-    }
-}
-
-pub fn bundle_kind_from_file_name(file_name: &str) -> Option<String> {
-    let lower = file_name.to_lowercase();
-    let stem = strip_ascii_suffix(&lower, ".toml")
-        .or_else(|| strip_ascii_suffix(&lower, ".json"))
-        .unwrap_or(&lower);
-    if stem.is_empty() {
-        return None;
-    }
-    if let Some((_, fixed)) = FIXED_ENTITY_KINDS.iter().find(|(name, _)| *name == stem) {
-        return Some((*fixed).to_owned());
-    }
-    for kind in ID_BUNDLE_KINDS {
-        if stem == kind
-            || stem
-                .strip_prefix(kind)
-                .is_some_and(|rest| rest.starts_with('_'))
-        {
-            return Some(kind.to_owned());
-        }
-    }
-    let is_numbered_shop = stem
-        .strip_prefix("shop")
-        .is_some_and(|digits| !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit()));
-    is_numbered_shop.then(|| "shop".to_owned())
 }
 
 fn count_asset_entries(dir: &Path) -> usize {
@@ -475,8 +369,18 @@ fn compute_conflicts(mods: Vec<InstalledMod>) -> Vec<InstalledMod> {
         .iter()
         .map(|installed| collect_data_file_stamps(&installed.root_path))
         .collect();
-    let installed_ids: IndexSet<&str> =
-        mods.iter().map(|installed| installed.id.as_str()).collect();
+    let installed_ids: IndexSet<String> = mods
+        .iter()
+        .flat_map(|installed| {
+            let declared = installed
+                .manifest
+                .as_ref()
+                .and_then(|manifest| manifest.id.as_deref())
+                .map(nams_id);
+            [Some(nams_id(&installed.id)), declared]
+        })
+        .flatten()
+        .collect();
 
     let mut conflicts_by_mod: Vec<Vec<ModConflict>> = Vec::with_capacity(mods.len());
     let mut missing_by_mod: Vec<Vec<String>> = Vec::with_capacity(mods.len());
@@ -508,7 +412,7 @@ fn compute_conflicts(mods: Vec<InstalledMod>) -> Vec<InstalledMod> {
                 .map(|manifest| manifest.requires.as_slice())
                 .unwrap_or_default()
                 .iter()
-                .filter(|id| !installed_ids.contains(id.as_str()))
+                .filter(|id| !installed_ids.contains(&nams_id(id)))
                 .cloned()
                 .collect(),
         );
@@ -522,48 +426,4 @@ fn compute_conflicts(mods: Vec<InstalledMod>) -> Vec<InstalledMod> {
             ..installed
         })
         .collect()
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn bundle_kinds_from_file_names() {
-        assert_eq!(
-            bundle_kind_from_file_name("Effects.toml").as_deref(),
-            Some("effect_area")
-        );
-        assert_eq!(
-            bundle_kind_from_file_name("weapon_patch_01.toml").as_deref(),
-            Some("weapon_patch")
-        );
-        assert_eq!(
-            bundle_kind_from_file_name("weapon_sword.json").as_deref(),
-            Some("weapon")
-        );
-        assert_eq!(
-            bundle_kind_from_file_name("shop12.toml").as_deref(),
-            Some("shop")
-        );
-        assert_eq!(bundle_kind_from_file_name("shopx.toml"), None);
-        assert_eq!(bundle_kind_from_file_name("readme.txt"), None);
-        assert_eq!(bundle_kind_from_file_name(".toml"), None);
-    }
-
-    #[test]
-    fn json_kind_is_peeked_when_the_name_is_unknown() {
-        let dir = tempfile::tempdir().unwrap();
-        let entities = dir.path().join("entities");
-        std::fs::create_dir_all(entities.join("sub")).unwrap();
-        std::fs::write(entities.join("a.json"), r#"{"kind":"Quest_Bundle"}"#).unwrap();
-        std::fs::write(entities.join("sub").join("b.json"), r#"[{"kind":"mail"}]"#).unwrap();
-        std::fs::write(entities.join("c.toml"), "kind = \"x\"").unwrap();
-        std::fs::write(entities.join("d.txt"), "").unwrap();
-        let summary = scan_native(&entities);
-        assert_eq!(summary.total_entity_files, 3);
-        assert_eq!(summary.bundles_by_kind.get("quest"), Some(&1));
-        assert_eq!(summary.bundles_by_kind.get("mail"), Some(&1));
-        assert_eq!(summary.bundles_by_kind.get("unknown"), Some(&1));
-    }
 }

@@ -9,6 +9,7 @@ pub mod platform;
 pub mod reveal;
 pub mod session;
 pub mod shortcut;
+pub mod upscalers;
 pub mod vdf;
 pub mod win10_compat;
 pub mod wine;

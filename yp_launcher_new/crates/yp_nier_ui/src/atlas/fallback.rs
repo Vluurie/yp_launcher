@@ -8,14 +8,15 @@ use std::{
 };
 use unicode_segmentation::UnicodeSegmentation;
 
-pub(super) fn fonts() -> &'static [Vec<u8>; 2] {
-    static FONTS: OnceLock<[Vec<u8>; 2]> = OnceLock::new();
+pub(super) fn fonts() -> &'static [Vec<u8>; 3] {
+    static FONTS: OnceLock<[Vec<u8>; 3]> = OnceLock::new();
     FONTS.get_or_init(|| {
         [
             super::unpack_gzip(include_bytes!("../../assets/type/NotoSansThai.ttf.gz")),
             super::unpack_gzip(include_bytes!(
                 "../../assets/type/NotoSansCJKsc-menu.otf.gz"
             )),
+            super::unpack_gzip(include_bytes!("../../assets/type/NotoSansJP-menu.ttf.gz")),
         ]
     })
 }
@@ -38,6 +39,9 @@ impl FallbackFonts {
         for bytes in fonts() {
             db.load_font_source(fontdb::Source::Binary(Arc::new(bytes.as_slice())));
         }
+        db.load_font_data(super::unpack_gzip(include_bytes!(
+            "../../assets/type/Rajdhani-menu.ttf.gz"
+        )));
         db.set_sans_serif_family("Noto Sans CJK SC");
         Self {
             fonts: FontSystem::new_with_locale_and_db("en-US".into(), db),
@@ -53,6 +57,10 @@ impl FallbackFonts {
         }
         let family = if text.chars().any(|c| ('\u{e00}'..='\u{e7f}').contains(&c)) {
             Family::Name("Noto Sans Thai")
+        } else if text.chars().any(|c| ('\u{3040}'..='\u{30ff}').contains(&c)) {
+            Family::Name("Noto Sans JP Menu")
+        } else if text.chars().all(|c| !c.is_alphabetic() || c <= '\u{024f}') {
+            Family::Name("Rajdhani Menu")
         } else {
             Family::SansSerif
         };
@@ -111,10 +119,30 @@ mod tests {
     use super::*;
 
     #[test]
+    fn polish_letters_share_the_latin_face_without_a_game_atlas() {
+        let mut fonts = FallbackFonts::new();
+        let a = fonts.shape("A", 2, 76.);
+        let a_ogonek = fonts.shape("Ą", 2, 76.);
+        assert_eq!(
+            a.glyphs[0].cache_key.font_id,
+            a_ogonek.glyphs[0].cache_key.font_id
+        );
+        assert_eq!(a.glyphs[0].y, a_ogonek.glyphs[0].y);
+    }
+
+    #[test]
     fn localized_runs_resolve_without_installed_fonts() {
         let mut fonts = FallbackFonts::new();
-        for label in ["ตั้งค่า", "เปิดใช้งาน", "设置", "浏览文件夹"]
-        {
+        for label in [
+            "ตั้งค่า",
+            "เปิดใช้งาน",
+            "设置",
+            "浏览文件夹",
+            "日本語",
+            "ゲームを起動",
+            "Zażółć gęślą jaźń",
+            "ĄĆĘŁŃÓŚŹŻ",
+        ] {
             let run = fonts.shape(label, 36, 44.);
             assert!(run.width > 0.);
             assert!(!run.glyphs.is_empty());

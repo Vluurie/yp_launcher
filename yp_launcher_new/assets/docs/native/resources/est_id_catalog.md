@@ -4,7 +4,7 @@ An `EstId` is an index into `core.eff` (range `0..=665`) that the engine
 plays as a particle / visual effect. These are the values you put in
 `[effects].est_id_normal` and `[effects].est_id_berserk` in
 `weapon_*.toml` (see [the weapon page](../04_weapon.md)). Try them live
-with the **Effect Tester** panel in the egui overlay.
+in the **YoRHa Protocol** overlay (`F1`).
 
 The notes below were written down by hand while sweeping the slider in a
 running game. To know for sure what an id does, swap it in and swing.
@@ -17,7 +17,7 @@ running game. To know for sure what an id does, swap it in and swing.
 |---|---|
 | `1` – `50` | Enemy / boss death effects and attack telegraphs |
 | `80` – `130` | Mixed: energy bulbs, earthquakes, special clears |
-| `150` – `230` | Pod programs (phy-def, range-def, mirage, bulb, grafity) |
+| `150` – `230` | Pod programs (phy-def, range-def, mirage, bulb, gravity) |
 | `230` – `330` | Item use, hacking, explosions, velocity blurs, fire |
 | `410` – `520` | Motion blur, lightning, tornadoes, heals, hacking shockwaves |
 | `520` – `570` | Cubic/energetic absorption effects, hacking-style cubes |
@@ -182,7 +182,7 @@ These IDs will crash the game — **never ship a weapon with them**:
 
 ## How to extend this catalog
 
-1. Open the NAMS egui menu (Insert key).
+1. Open the YoRHa Protocol overlay (`F1`).
 2. Expand **Effect Tester (EstId override)**.
 3. Check the box, drag the slider, and attack with any weapon.
 4. Every swing plays the chosen `EstId`; the slider updates it live.

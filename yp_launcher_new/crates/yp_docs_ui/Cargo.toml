@@ -5,9 +5,10 @@ edition.workspace = true
 license.workspace = true
 
 [features]
-default = ["library", "tools"]
-library = []
-tools = ["dep:yp_builders", "dep:yp_formats"]
+default = ["library"]
+library = ["builders"]
+builders = ["dep:yp_builders", "dep:yp_formats"]
+tools = ["builders"]
 
 [dependencies]
 gpui.workspace = true

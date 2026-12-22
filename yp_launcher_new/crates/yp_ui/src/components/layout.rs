@@ -142,16 +142,17 @@ impl RenderOnce for PageHeader {
                     .border_color(theme.colors.border_light)
             })
             .children(self.start_slot)
-            .child(
+            .children((!heading_name.is_empty()).then(|| {
                 div()
                     .id("page-heading")
+                    .debug_selector(|| "page-heading".to_owned())
                     .role(gpui::Role::Heading)
                     .aria_level(1)
                     .aria_label(heading_name)
                     .min_w_0()
                     .max_w_full()
-                    .child(heading),
-            )
+                    .child(heading)
+            }))
             .when_some(self.info, |this, (tooltip, on_reveal)| {
                 let clickable = on_reveal.is_some();
                 let controller_blocked = clickable && ControllerMode::is_active(cx);

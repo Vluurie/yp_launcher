@@ -32,19 +32,19 @@ The `id` for a `@SceneState` token is the hashed name of the scene state, and fo
 An editor fills these in from the readable name.
 
 Both numbers are the plain [CRC32](_files.md#where-the-numbers-come-from) of the name, not the
-case-insensitive variant. One real token, exactly as the game writes it:
+case-insensitive variant. Example token:
 
 ```xml
 <tokens>
 	<size>1</size>
 	<value>
 		<code str="@SceneState">0x35c92545</code>
-		<id str="q020_1_2/REQ">0xc4753e3</id>
+		<id str="q990/REQ">0xbc7cdf91</id>
 	</value>
 </tokens>
 ```
 
-`0x35c92545` is `CRC32("@SceneState")` and `0xc4753e3` is `CRC32("q020_1_2/REQ")`. Get the
+`0x35c92545` is `CRC32("@SceneState")` and `0xbc7cdf91` is `CRC32("q990/REQ")`. Get the
 hash wrong and nothing complains: the group never switches on.
 
 ## Several tokens

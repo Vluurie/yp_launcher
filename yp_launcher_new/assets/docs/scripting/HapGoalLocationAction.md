@@ -42,9 +42,9 @@ The target is a **layout id**: the `id` of one `<value>` inside an
 ```xml
    the marker                        a command aimed at the same entity
 
-   <parentID>0x6aae9bcb</parentID>   <puid>
+   <parentID>0x10000020</parentID>   <puid>
                                          <code str="app::EntityLayout">0xd8efbb45</code>
-                                         <id>0x6aae9bcb</id>
+                                         <id>0x10000020</id>
                                      </puid>
 ```
 
@@ -71,16 +71,13 @@ Those live in `txt_core_add.tmd`, with one exception the game has hardcoded: 40,
 80 and 90 are looked up in `txt_core.tmd` instead. That is why the numbers in
 `txt_core_add.tmd` jump from 0030 to 0100.
 
-**Leave it out for a quest of your own.** Both files hold main story lines only, and there is
-no way to add to them, so the number cannot say anything about your quest. Without it the
-marker appears on its own, which is what the one vanilla side quest using this action does.
-
-The objective line of a side quest comes from `[run.N]` in its `quest_<id>.toml` instead, and
+**Leave it out for a side quest.** Without `purposeIdx`, the marker appears on its own. The
+objective line of a side quest comes from `[run.N]` in its `quest_<id>.toml` instead, and
 moves along with the `RUN_N` scene states.
 
-This could change one day. Custom phases of the game's own kind, `p500` and the like, would
-put main story content within reach and with it these texts, but that only becomes worth
-building once a lot of people are making quests.
+For custom phases (see [How to add a phase or a subphase](../native/25_phases.md))
+or custom objective headings, a Rust plugin can register `CORE_MAIN_SCENARIO_TITLE_<NNNN>` and
+`CORE_MAIN_SCENARIO_TEXT_<NNNN>` keys at runtime through `host_services().text.register_tmd`.
 
 ## icon
 
@@ -110,23 +107,23 @@ Adds an animated target icon on the minimap, on top of the plain marker.
 
 At most ten of these can be up at once. They disappear along with the marker.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="HapGoalLocationAction">0x7c4724ad</code>
-	<name eng="destination location">目的地ロケーション</name>
-	<id>0x883b60bd</id>
+	<name>example_goal_location</name>
+	<id>0x1000000e</id>
 	<attribute>0x10</attribute>
-	<parentID>0x6aae9bcb</parentID>
+	<parentID>0x10000020</parentID>
 	<location>
-		<position>1.857849 -54.710205 -47.842087</position>
-		<rotation>2.773025 -1.570796 -2.738465</rotation>
+		<position>100 0 200</position>
+		<rotation>0 0 0</rotation>
 		<parent>
 			<id>
 				<id>
 					<code str="app::EntityLayout">0xd8efbb45</code>
-					<id>0x188344c3</id>
+					<id>0x10000021</id>
 				</id>
 			</id>
 		</parent>
@@ -134,7 +131,7 @@ At most ten of these can be up at once. They disappear along with the marker.
 	<radius>0</radius>
 	<icon>1</icon>
 	<purposeIdx>130</purposeIdx>
-	<bunkerFlag>1</bunkerFlag>
+	<bunkerFlag>0</bunkerFlag>
 </action>
 ```
 

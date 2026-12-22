@@ -1,11 +1,13 @@
 mod support;
 
+use std::fs;
+
 use serde_json::json;
 use support::{put_bytes, put_json, temp};
 use yp_core::GamePaths;
 use yp_mods::detect::detect_texture_packs;
 use yp_mods::scan::list_installed;
-use yp_mods::{DataCategory, InstalledMod, ModConflictKind, ModKind};
+use yp_mods::{DataCategory, InstalledMod, ManifestProblem, ModConflictKind, ModKind};
 
 fn find<'a>(mods: &'a [InstalledMod], id: &str) -> &'a InstalledMod {
     mods.iter().find(|installed| installed.id == id).unwrap()
@@ -22,9 +24,9 @@ fn conflicts_need_a_shared_path_with_a_different_size() {
     put_bytes(&mods.join("beta"), "data/em/em1000.dat", 5, 2);
     put_bytes(&mods.join("alpha"), "data/pl/pl0000.dat", 5, 1);
     put_bytes(&mods.join("beta"), "data/pl/pl0000.dat", 9, 2);
-    std::fs::create_dir_all(mods.join("_hidden")).unwrap();
-    std::fs::create_dir_all(mods.join(".git")).unwrap();
-    std::fs::write(mods.join("stray.txt"), b"x").unwrap();
+    fs::create_dir_all(mods.join("_hidden")).unwrap();
+    fs::create_dir_all(mods.join(".git")).unwrap();
+    fs::write(mods.join("stray.txt"), b"x").unwrap();
 
     let listed = list_installed(&game).unwrap();
     assert_eq!(listed.len(), 2);
@@ -51,30 +53,46 @@ fn manifest_drives_names_and_missing_requirements() {
     let dir = temp("yp_scan_manifest_");
     let game = GamePaths::new(dir.path());
     let root = game.mods_dir().join("quest_pack");
-    std::fs::create_dir_all(root.join("entities")).unwrap();
-    std::fs::write(
+    fs::create_dir_all(root.join("entities")).unwrap();
+    fs::write(
         root.join("mod.toml"),
-        "[mod]\nid = \"quest_pack\"\ndisplay_name = \"Quest Pack\"\nrequires = [\"base_lib\", \"other\"]\n",
+        "id = \"quest_pack\"\ndisplay_name = \"Quest Pack\"\nplugin = \"quest_pack.dll\"\n\
+         requires = [\"base_lib\", \"other\", \"Renamed-Lib\"]\n",
     )
     .unwrap();
-    std::fs::write(root.join("entities").join("quest_01.toml"), "x = 1\n").unwrap();
-    std::fs::write(
+    fs::write(root.join("entities").join("quest_01.toml"), "name = \"q\"\n").unwrap();
+    fs::write(
         root.join("entities").join("weapons.json"),
-        r#"{"kind":"Weapon_Bundle"}"#,
+        r#"{"kind":"weapon_bundle"}"#,
     )
     .unwrap();
     put_bytes(&game.mods_dir().join("other"), "data/wp/wp0100.dat", 4, 0);
+    let lib = game.mods_dir().join("lib_folder");
+    fs::create_dir_all(&lib).unwrap();
+    fs::write(lib.join("mod.toml"), "[mod]\nid = \"renamed_lib\"\nplugin = \"lib.dll\"\n").unwrap();
+    fs::write(lib.join("lib.dll"), b"MZ").unwrap();
 
     let listed = list_installed(&game).unwrap();
     let installed = find(&listed, "quest_pack");
     assert_eq!(installed.display_name, "Quest Pack");
     assert_eq!(installed.kind, ModKind::Native);
     assert_eq!(installed.requires_missing, vec!["base_lib".to_owned()]);
+    assert!(installed.plugin_missing);
+    assert!(installed.has_warnings());
     let native = installed.native.as_ref().unwrap();
     assert_eq!(native.total_entity_files, 2);
-    assert_eq!(native.bundles_by_kind.get("quest"), Some(&1));
-    assert_eq!(native.bundles_by_kind.get("weapon"), Some(&1));
+    assert_eq!(native.entities_by_kind.get("quest"), Some(&1));
+    assert_eq!(native.entities_by_kind.get("weapon"), Some(&1));
+    assert!(native.problems.is_empty());
     assert_eq!(find(&listed, "other").display_name, "other");
+
+    let plugin_only = find(&listed, "lib_folder");
+    assert_eq!(plugin_only.kind, ModKind::Native);
+    assert!(!plugin_only.plugin_missing);
+    assert_eq!(
+        plugin_only.manifest_problem(),
+        Some(&ManifestProblem::NestedTable)
+    );
 }
 
 #[test]
@@ -197,12 +215,12 @@ fn every_native_outfit_is_indexed_even_without_a_data_archive() {
     let dir = temp("yp_multiple_native_outfits_");
     let game = GamePaths::new(dir.path());
     let entities = game.mods_dir().join("wardrobe").join("entities");
-    std::fs::create_dir_all(entities.join("alternate")).unwrap();
+    fs::create_dir_all(entities.join("alternate")).unwrap();
     for (file, id, name) in [
         ("outfit_base.toml", 7, "Uniform"),
         ("alternate/outfit_alt.toml", 15, "Evening Dress"),
     ] {
-        std::fs::write(
+        fs::write(
             entities.join(file),
             format!("character = \"2B\"\noutfit_id = {id}\nname = \"{name}\"\n"),
         )

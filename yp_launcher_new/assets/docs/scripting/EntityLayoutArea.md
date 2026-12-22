@@ -79,17 +79,17 @@ A blocking action waits for `DONE`; add `0x400` and it waits for `CREATED` inste
 `bForwardState`, the three difficulty lists, and `param` work exactly as they do on the
 plain action, and are described there.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="EntityLayoutArea">0xcf775473</code>
-	<name eng="Object placement area - lights out">オブジェ配置エリア-消灯</name>
-	<id>0xcf3c0130</id>
+	<name>example_entity_layout_area</name>
+	<id>0x1000000c</id>
 	<attribute>0x0</attribute>
 	<layouts>
 		<normal>
-			<id>0x350488ec</id>
+			<id>0x10000401</id>
 			<flags>0x0</flags>
 			<parent>
 				<id>
@@ -102,9 +102,9 @@ plain action, and are described there.
 			<layouts>
 				<size>1</size>
 				<value>
-					<id>0xe2825df0</id>
+					<id>0x10000410</id>
 					<location>
-						<position>-600 -300 570</position>
+						<position>100 0 200</position>
 					</location>
 					<objId>bg0260</objId>
 					<setRtn>5</setRtn>
@@ -112,7 +112,7 @@ plain action, and are described there.
 			</layouts>
 		</normal>
 		<hard>
-			<id>0x86a1d789</id>
+			<id>0x10000402</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>
@@ -127,7 +127,7 @@ plain action, and are described there.
 			</layouts>
 		</hard>
 		<extream>
-			<id>0x26f48d25</id>
+			<id>0x10000403</id>
 			<flags>0x1</flags>
 			<parent>
 				<id>

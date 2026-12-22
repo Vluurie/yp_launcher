@@ -1,7 +1,7 @@
 pub mod home;
 pub mod model;
 pub mod overlay;
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 pub mod tool_panel;
 
 pub use model::{
@@ -9,5 +9,5 @@ pub use model::{
     find_by_file_name, link_target, nav_entries, requested_page,
 };
 pub use overlay::DocsOverlay;
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 pub use tool_panel::ToolPanel;

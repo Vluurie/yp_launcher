@@ -1247,3 +1247,71 @@ fn the_texture_pack_flow_reports_how_the_install_ended(cx: &mut TestAppContext) 
         .join("one.dds")
         .is_file());
 }
+
+#[gpui::test]
+fn d3d12_upscaler_section_downloads_removes_and_auto_downloads_on_select(cx: &mut TestAppContext) {
+    use std::io::Cursor;
+    use std::sync::Arc;
+    use yp_host::upscalers::{FetchResponse, UpscalerKind, download_with};
+
+    let sandbox = Sandbox::new();
+    let stores = boot(&sandbox, cx);
+    stores
+        .config
+        .update(cx, |store, cx| store.set_now("nams.graphics_backend", json!("d3d12"), cx));
+    cx.run_until_parked();
+
+    stores.upscalers.update(cx, |store, _| {
+        store.set_downloader(Arc::new(|kind, dir, cancel, mut progress| {
+            download_with(
+                kind,
+                dir,
+                cancel,
+                move |p| progress(p),
+                |_, _| {
+                    let mut pe = vec![0u8; 2048];
+                    pe[0] = b'M';
+                    pe[1] = b'Z';
+                    Ok(FetchResponse {
+                        status: 200,
+                        content_length: Some(pe.len() as u64),
+                        body: Box::new(Cursor::new(pe)),
+                    })
+                },
+            )
+        }));
+    });
+
+    let (_, window) = cx.add_window_view(LodModTab::new);
+    window.simulate_resize(size(px(1400.), px(900.)));
+    settle(window);
+
+    let d3d12 = window
+        .debug_bounds("lod-category-graphics/d3d12")
+        .expect("d3d12 category");
+    window.simulate_click(d3d12.center(), gpui::Modifiers::none());
+    settle(window);
+
+    assert!(window.debug_bounds("d3d12-upscalers-section").is_some());
+    let dlss_download = window
+        .debug_bounds("upscaler-download-dlss")
+        .expect("dlss download button");
+    window.simulate_click(dlss_download.center(), gpui::Modifiers::none());
+    settle(window);
+
+    assert!(stores.upscalers.read_with(window, |u, _| u.is_installed(UpscalerKind::Dlss)));
+    let dlss_remove = window
+        .debug_bounds("upscaler-remove-dlss")
+        .expect("dlss remove button");
+    window.simulate_click(dlss_remove.center(), gpui::Modifiers::none());
+    settle(window);
+
+    assert!(!stores.upscalers.read_with(window, |u, _| u.is_installed(UpscalerKind::Dlss)));
+    assert!(window.debug_bounds("upscaler-download-dlss").is_some());
+
+    // Selecting "fsr" under lodmod.d3d12.upscaler triggers on-demand install automatically.
+    let sink = crate::schema_page::sink(&stores.config, crate::extras::D3D12_UPSCALER_ID);
+    window.update(|win, cx| sink(json!("fsr"), win, cx));
+    settle(window);
+    assert!(stores.upscalers.read_with(window, |u, _| u.is_installed(UpscalerKind::Fsr)));
+}

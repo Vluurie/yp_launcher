@@ -2,12 +2,13 @@ use gpui::{Font, FontFallbacks, FontFeatures, FontStyle, FontWeight, SharedStrin
 
 pub const UI_FONT_FAMILY: &str = "Rajdhani";
 pub const MONO_FONT_FAMILY: &str = "Consolas";
-pub const UI_FONT_FALLBACKS: [&str; 6] = [
+pub const UI_FONT_FALLBACKS: [&str; 7] = [
     "Segoe UI",
     "Microsoft YaHei UI",
     "Leelawadee UI",
     "Noto Sans",
     "Noto Sans CJK SC",
+    "Noto Sans JP Menu",
     "Noto Sans Thai",
 ];
 pub const MONO_FONT_FALLBACKS: [&str; 6] = [

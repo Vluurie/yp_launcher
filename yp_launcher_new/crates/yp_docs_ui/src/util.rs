@@ -3,7 +3,7 @@ use std::path::Path;
 use gpui::{IntoElement, Pixels, SharedString, prelude::*};
 use yp_ui::prelude::*;
 
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 pub(crate) use tool_helpers::*;
 
 pub(crate) fn path_text(path: &Path) -> SharedString {
@@ -14,7 +14,7 @@ pub(crate) fn clamped(max_width: Pixels, content: impl IntoElement) -> gpui::Div
     v_flex().w_full().child(div().max_w(max_width).child(content))
 }
 
-#[cfg(feature = "tools")]
+#[cfg(feature = "builders")]
 mod tool_helpers {
     use std::path::{Path, PathBuf};
 

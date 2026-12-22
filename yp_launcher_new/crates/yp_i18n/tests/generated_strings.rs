@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use support::{declared_placeholders, message_keys, read_arb};
 use yp_i18n::{ArgValue, Locale, Msg, MsgKey, Strings, icu, render};
 
-const SAMPLE_COUNTS: [i64; 7] = [0, 1, 2, 3, 5, 11, 21];
+const SAMPLE_COUNTS: [i64; 10] = [-1, 0, 1, 2, 3, 5, 11, 12, 21, 22];
 
 #[test]
 fn static_keys_return_the_arb_text_for_every_locale() {

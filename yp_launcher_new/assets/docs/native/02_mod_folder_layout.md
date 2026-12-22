@@ -4,13 +4,15 @@
 nams\mods\my_first_mod\
 ├── mod.toml           ← optional, but write one
 ├── entities\          ← your entity files
-│   └── item_9999.toml
+│   ├── item_9999.toml
+│   └── scripting\     ← optional: [[mod_script]] declarations
 ├── data\              ← optional: replacement files
 ├── textures\          ← optional: replacement textures
 ├── cutscenes\         ← optional: bundled cutscene videos
 ├── phase_data\        ← optional: files for one story phase group
 ├── effects\           ← optional: effect files
-└── ui\                ← optional: UI files
+├── ui\                ← optional: UI files
+└── scripts\           ← optional: .rb mod scripts
 ```
 
 - **`mod.toml`** - the mod's id, name and other details. Without it,
@@ -38,6 +40,9 @@ nams\mods\my_first_mod\
   `<mod id>:<file name>`.
 - **`ui\`** - `.uid` files, each registered under its file name, see
   [UI overrides](45_ui_override.md).
+- **`scripts\`** - `.rb` files referenced by `[[mod_script]]` entries
+  under `entities\scripting\`. Saving either the TOML or the `.rb` file
+  reloads the script live, see [mruby scripts](49_mruby_scripts.md).
 
 ## Filename → entity kind
 
@@ -86,7 +91,7 @@ such a file is read as that kind instead, unless it contains a
 | `requires_plugins` | no | Plugins that must be loaded, e.g. `["yorha_protocol"]`. If one is not loaded, the mod's entities and its `data\`, `phase_data\`, `effects\` and `ui\` folders are skipped. |
 | `requires` | no | Other mod ids. NAMS loads the mod either way; the launcher's mod details mark the ids that are not installed as missing. |
 | `replaces` | no | Mod ids this mod supersedes. NAMS does not act on it. |
-| `plugin` | no | Path of a plugin DLL inside the mod folder. NAMS loads it at startup. |
+| `plugin` | no | Path of a plugin DLL inside the mod folder. NAMS loads it at startup, see [Rust plugins (NAMS SDK)](50_plugin_sdk.md). |
 | `nams_min_version` | no | Lowest NAMS version, as `major.minor.patch`. Checked only for `plugin`: an older NAMS does not load the plugin and shows a message box. A value NAMS cannot read counts as met. |
 | `issues_url` | no | Named in the crash message when a crash is traced to the mod's plugin. |
 | `support_url` | no | Used in that message when `issues_url` is not set. |

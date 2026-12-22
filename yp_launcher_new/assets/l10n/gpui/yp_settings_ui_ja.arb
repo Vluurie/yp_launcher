@@ -1,0 +1,285 @@
+{
+  "settingsTomlErrorAt": "{line} 行 {column} 列：{message}",
+  "@settingsTomlErrorAt": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigNotToml": "{file} の TOML 形式が正しくありません。{detail}",
+  "@settingsConfigNotToml": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSettingsNotObject": "{file} に設定オブジェクトがありません。",
+  "@settingsSettingsNotObject": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigLoadFailed": "設定を読み込めませんでした。{detail}",
+  "@settingsConfigLoadFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigSaveFailed": "変更を保存できませんでした。{detail}",
+  "@settingsConfigSaveFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigAutosaveFailed": "{file} を保存できませんでした。{detail}",
+  "@settingsConfigAutosaveFailed": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfigReloadFailed": "ディスク上の設定が変更されましたが、再読み込みできませんでした。{detail}",
+  "@settingsConfigReloadFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRemoveEntry": "削除",
+  "naiomKeyDisabled": "無効",
+  "lodmodUiCascadeLabel": "{label} - {cascade}",
+  "@lodmodUiCascadeLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "cascade": {
+        "type": "String"
+      }
+    }
+  },
+  "texturesUiFolderCount": "{folder}（{count}）",
+  "@texturesUiFolderCount": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesUiNameWithOwner": "{name}（{owner}）",
+  "@texturesUiNameWithOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewLodOption": "LOD：{name}",
+  "@modelViewLodOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewStats": "頂点 {vertices} 個・三角形 {triangles} 個",
+  "@modelViewStats": {
+    "placeholders": {
+      "vertices": {
+        "type": "int"
+      },
+      "triangles": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrNoArchives": "これらのファイルにはモデルが含まれていません。",
+  "modelViewErrNoReadableArchive": "モデルファイルをひとつも読み込めませんでした。",
+  "modelViewErrMissingArchive": "このモデルの {side} ファイルが見つかりません。",
+  "@modelViewErrMissingArchive": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewErrEntryMissing": "{side} ファイル内にモデルが見つかりません。ディスク上のファイルが変更されたため、ビューアーを閉じて開き直してください。",
+  "@modelViewErrEntryMissing": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewErrMeshMissing": "このモデルにはメッシュ {id} がありません。",
+  "@modelViewErrMeshMissing": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrLodMissing": "このモデルには詳細レベル {id} がありません。",
+  "@modelViewErrLodMissing": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrRenderSize": "{width}×{height} ではプレビューを描画できません。ウィンドウのサイズを変更してください。",
+  "@modelViewErrRenderSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "modelViewErrModelUnreadable": "モデルを読み込めませんでした：{detail}",
+  "@modelViewErrModelUnreadable": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewErrArchiveUnreadable": "モデルファイルが破損しているか、形式が正しくありません：{detail}",
+  "@modelViewErrArchiveUnreadable": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "modelViewWarningsTitle": "一部のファイルを読み込めませんでした",
+  "modelViewWarnFileUnreadable": "{file}：{detail}",
+  "@modelViewWarnFileUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "graphicsBackendD3d12Experimental": "Direct3D 12（試験的）",
+  "graphicsBackendD3d12Warning": "Direct3D 12 は試験的な機能です。表示が乱れたりゲームが起動しなかったりする場合は、Direct3D 11 に戻してください。",
+  "namsDllTitle": "NAMS DLL",
+  "namsDllDescription": "Steam 2026 年版専用です。NAMS.exe の代わりに nams.dll を使ってゲームを起動します。起動のたびに、ランチャーはこの DLL を dinput8.dll としてゲームフォルダーにコピーし、NieRAutomata.exe を起動します。nams.dll は Nexus Mods または GitHub から個別にダウンロードできます。dinput8.dll、dxgi.dll、d3d11.dll のいずれかに名前を変えてゲームフォルダーに手動でコピーし、Steam から起動することもできます。フォルダー内の他のプロキシ DLL と競合する場合は、ご自身で解消してください。MOD 用の実行環境を元のゲームと分けて使える NAMS.exe での起動を推奨します。",
+  "namsDllPick": "nams.dll を選択…",
+  "namsDllChange": "変更…",
+  "namsDllRemove": "NAMS.exe に戻す",
+  "namsDllNotADll": "選択したファイルは NAMS DLL ではありません。",
+  "namsDllUsedInPlace": "ゲームフォルダー内のファイルを直接使用します。",
+  "namsDllCopiedAs": "起動のたびに {file} としてゲームフォルダーにコピーします。",
+  "@namsDllCopiedAs": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "namsDllConsole": "コンソールを開く",
+  "namsDllConsoleDescription": "ゲームと一緒にコンソールウィンドウを開き、NAMS の出力を表示します。",
+  "d3d12UpscalersTitle": "D3D12 超解像 DLL",
+  "d3d12UpscalersDesc": "必要に応じて NAMS.exe と同じフォルダにダウンロードされるオプションのランタイム DLL です。",
+  "d3d12UpscalerDlssTitle": "NVIDIA DLSS (v310.9.16)",
+  "d3d12UpscalerDlssDesc": "NVIDIA RTX GPU と D3D12 バックエンドが必要です (nvngx_dlss.dll)。",
+  "d3d12UpscalerFsrTitle": "AMD FSR 3.1+ (v2.4.0)",
+  "d3d12UpscalerFsrDesc": "すべての D3D12 GPU で動作します (amd_fidelityfx_loader_dx12.dll + amd_fidelityfx_upscaler_dx12.dll、約 55 MB)。",
+  "d3d12UpscalerInstalled": "インストール済み",
+  "d3d12UpscalerNotInstalled": "未インストール",
+  "d3d12UpscalerDownload": "ダウンロード",
+  "d3d12UpscalerRemove": "削除",
+  "d3d12UpscalerRemoving": "削除中…",
+  "d3d12UpscalerDownloading": "{file} をダウンロード中 ({progress})",
+  "@d3d12UpscalerDownloading": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerRestartNotice": "NAMS が実行中です。アップスケーラー DLL の変更を反映するにはゲームを再起動してください。",
+  "d3d12UpscalerErrInUse": "{file} は使用中です。ゲームを終了してから再試行してください。",
+  "@d3d12UpscalerErrInUse": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrHttp": "{file} のダウンロードに失敗しました (HTTP {status})。",
+  "@d3d12UpscalerErrHttp": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "d3d12UpscalerErrInvalidPe": "ダウンロードした {file} は有効な Windows DLL ではありません (MZ ヘッダーなし)。",
+  "@d3d12UpscalerErrInvalidPe": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrNetwork": "{file} をダウンロードできませんでした: {detail}",
+  "@d3d12UpscalerErrNetwork": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "d3d12UpscalerErrIo": "アップスケーラーファイルを更新できませんでした: {detail}",
+  "@d3d12UpscalerErrIo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  }
+}

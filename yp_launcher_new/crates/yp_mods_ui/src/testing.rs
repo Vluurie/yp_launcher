@@ -179,7 +179,7 @@ impl Sandbox {
     pub fn add_native_mod(&self, id: &str, display_name: &str, version: &str) -> PathBuf {
         let dir = self.mod_dir(id);
         let manifest = format!(
-            "[mod]\nid = \"{id}\"\ndisplay_name = \"{display_name}\"\nauthor = \"Vluurie\"\nversion = \"{version}\"\n"
+            "id = \"{id}\"\ndisplay_name = \"{display_name}\"\nauthor = \"Vluurie\"\nversion = \"{version}\"\n"
         );
         write(dir.join("mod.toml"), manifest.as_bytes());
         write(
@@ -209,7 +209,7 @@ impl Sandbox {
                 .join(", ")
         };
         let manifest = format!(
-            "[mod]\nid = \"{id}\"\ndisplay_name = \"{id}\"\nrequires = [{}]\nrequires_plugins = [{}]\n",
+            "id = \"{id}\"\ndisplay_name = \"{id}\"\nrequires = [{}]\nrequires_plugins = [{}]\n",
             list(requires),
             list(plugins)
         );
@@ -300,7 +300,7 @@ impl Sandbox {
         let dir = self.drop_dir(name);
         write(
             dir.join("mod.toml"),
-            format!("[mod]\nid = \"{id}\"\ndisplay_name = \"{name}\"\n").as_bytes(),
+            format!("id = \"{id}\"\ndisplay_name = \"{name}\"\n").as_bytes(),
         );
         write(
             dir.join("entities").join("item_one.toml"),

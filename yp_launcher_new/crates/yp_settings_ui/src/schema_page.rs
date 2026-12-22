@@ -4,7 +4,7 @@ use std::rc::Rc;
 use serde_json::Value as Json;
 use yp_config::schema::{PLUGIN_CATEGORY_PREFIX, is_in_category};
 use yp_config::{Category, ResetTarget, Schema, Setting};
-use yp_state::ConfigStore;
+use yp_state::{ConfigStore, StateExt};
 use yp_ui::prelude::*;
 use yp_ui::{
     Button, ButtonStyle, CollapsibleCard, ConfigErrorBanner, ConfirmOptions, ConfirmTone,
@@ -173,6 +173,14 @@ pub fn sink(config: &Entity<ConfigStore>, id: &str) -> ValueSink {
     let config = config.clone();
     let id = id.to_owned();
     Rc::new(move |value: Json, _, cx| {
+        if id == extras::D3D12_UPSCALER_ID
+            && let Some(kind) = value.as_str().and_then(yp_host::upscalers::UpscalerKind::from_code)
+        {
+            let upscalers = cx.stores().upscalers.clone();
+            if !upscalers.read(cx).is_installed(kind) && !upscalers.read(cx).is_busy(kind) {
+                upscalers.update(cx, |store, cx| store.install(kind, cx));
+            }
+        }
         config.update(cx, |store, cx| {
             let overrides = extras::overrides_to_clear(&id, store);
             store.set(&id, value, cx);

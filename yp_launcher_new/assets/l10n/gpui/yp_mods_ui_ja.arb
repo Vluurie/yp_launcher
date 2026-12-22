@@ -1,0 +1,339 @@
+{
+  "modsUiCatPlayer": "プレイヤーモデル",
+  "modsUiCatWeapon": "武器（wp）",
+  "modsUiCatEnemy": "敵（em）",
+  "modsUiCatAccessory": "アクセサリー・アイテム（et）",
+  "modsUiCatItem": "アイテム（it）",
+  "modsUiCatWorldProp": "フィールドオブジェクト（{dir}）",
+  "@modsUiCatWorldProp": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatModelVariant": "モデルのバリエーション（um）",
+  "modsUiCatMap": "マップ（{dir}）",
+  "@modsUiCatMap": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatScripting": "スクリプト（{dir}）",
+  "@modsUiCatScripting": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatLocalization": "翻訳（{dir}）",
+  "@modsUiCatLocalization": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatEffects": "エフェクト（{dir}）",
+  "@modsUiCatEffects": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatUi": "UI（{dir}）",
+  "@modsUiCatUi": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCatMisc": "その他のテクスチャ（misctex）",
+  "modsUiCatCutscenes": "カットシーン（movie）",
+  "modsUiCatAudio": "オーディオ（sound）",
+  "modsUiCatArchive": "CPK アーカイブ",
+  "modsUiCatOther": "その他（{dir}）",
+  "@modsUiCatOther": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiCodecMpeg": "MPEG-2",
+  "modsUiResolution": "{width}×{height}",
+  "@modsUiResolution": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "modsUiScanProgress": "USM：{scanned} / {total}",
+  "@modsUiScanProgress": {
+    "placeholders": {
+      "scanned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "modsUiCutsceneNameInvalid": "フォルダー名に使えない名前です。< > : \" / \\ | ? * を含む名前や、末尾にピリオドが付く名前は使えません。",
+  "modsUiCutsceneScanFailed": "カットシーンのフォルダーを読み込めませんでした。",
+  "modsUiCutsceneWriteFailed": "カットシーンのファイルを書き込めませんでした。ディスクの空き容量を確認し、ゲームが起動していれば終了してください。",
+  "modsUiDotJoin": "{first}・{second}",
+  "@modsUiDotJoin": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiLabelValue": "{label}：{value}",
+  "@modsUiLabelValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiTwoSentences": "{first}{second}",
+  "@modsUiTwoSentences": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiWithNote": "{text}（{note}）",
+  "@modsUiWithNote": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNone": "—",
+  "modsUiInstalling": "インストール中…",
+  "modsUiLodmodTitle": "LodMod を検出",
+  "modsUiLodmodImported": "LodMod の設定を「LodMod Ext」タブに取り込みました。",
+  "modsUiLodmodNotImported": "LodMod Ext はすでに有効なため、現在の設定を維持しました。",
+  "modsUiModsLoadFailed": "nams/mods を読み込めませんでした。ゲームフォルダーにアクセスできるか確認してください。",
+  "modsUiNameMigoto": "3DMigoto",
+  "modsUiNameReshade": "ReShade",
+  "modsUiOutfitFallback": "衣装 {id}",
+  "@modsUiOutfitFallback": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "modsUiReasonCancelled": "インストールをキャンセルしました。",
+  "modsUiReasonIo": "{path} の読み取りまたは書き込みができませんでした。",
+  "@modsUiReasonIo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonVariantMissing": "選択したオプションがアーカイブ内に見つかりません。",
+  "modsUiThirdPartyFailed": "処理に失敗しました。ゲームが起動している場合は終了してから、もう一度お試しください。",
+  "modsUiUninstallFailed": "「{id}」を削除できませんでした。ゲームが起動している場合は終了してから、もう一度お試しください。",
+  "@modsUiUninstallFailed": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiModId": "MOD ID",
+  "modsUiPlugin": "プラグイン",
+  "modsUiNotFound": "見つかりません",
+  "modsUiPluginMissingTooltip": "mod.toml に指定されたプラグインファイルがこの MOD のフォルダー内にないため、NAMS は読み込みません。",
+  "modsUiNamsMin": "必要な NAMS バージョン",
+  "modsUiNamsTooOld": "NAMS のバージョンが古すぎます",
+  "modsUiNamsTooOldTooltip": "現在の NAMS {version} では、この MOD のプラグインを読み込めません。NAMS を更新してください。",
+  "@modsUiNamsTooOldTooltip": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiIssues": "問題",
+  "modsUiSupport": "サポート",
+  "modsUiReplacesLabel": "置き換え対象",
+  "modsUiStillOn": "有効のまま",
+  "modsUiReplacesActiveTooltip": "この MOD は {id} を置き換えるものですが、両方が有効です。{id} を無効にしてください。",
+  "@modsUiReplacesActiveTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiRequiredPluginTooltip": "ランチャーの plugins フォルダーにも有効な MOD にも、この名前のプラグインがありません。プラグインがないと、NAMS はこの MOD のエンティティとデータを読み込みません。",
+  "modsUiManifestSkipped": "NAMS はこの MOD を読み込みません",
+  "modsUiManifestUnreadable": "mod.toml の TOML 形式が正しくありません。",
+  "modsUiManifestMissingId": "mod.toml に id がありません。",
+  "modsUiManifestNested": "mod.toml のフィールドが [mod] の下にあります。NAMS が読み込むのはファイルの最上位にあるフィールドのみです。",
+  "modsUiManifestUnknownKey": "mod.toml に NAMS が認識できないフィールドがあります：{key}",
+  "@modsUiManifestUnknownKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestWrongType": "mod.toml の {key} の型が正しくありません。",
+  "@modsUiManifestWrongType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestDocs": "mod.toml のフィールド",
+  "modsUiEntities": "エンティティ",
+  "modsUiEntitiesSkipped": "NAMS では読み込まれません",
+  "modsUiEntityUnreadable": "{file}：TOML または JSON として読み込めません",
+  "@modsUiEntityUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityExtension": "{file}：NAMS が読み込める拡張子は小文字の .toml と .json のみです",
+  "@modsUiEntityExtension": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNoKind": "{file}：「kind」フィールドがありません",
+  "@modsUiEntityNoKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKind": "{file}：エンティティのテーブルとして認識できません：{keys}",
+  "@modsUiEntityNotAKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKindTooltip": "最上位の項目は、[[quest]] や [music] など、NAMS のエンティティ種別を名前にしたテーブルにしてください。",
+  "modsUiUpdateTitle": "{name} を更新しますか？",
+  "@modsUiUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiInstalledTitle": "{name} はインストール済みです",
+  "@modsUiInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNewerInstalledTitle": "より新しいバージョンの {name} がインストール済みです",
+  "@modsUiNewerInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManyInstalledTitle": "すでにインストールされているものがあります",
+  "modsUiInstalledVersion": "インストール済み",
+  "modsUiIncomingVersion": "インストールするバージョン",
+  "modsUiNoVersion": "バージョン情報なし",
+  "modsUiUpdateKeeps": "有効・無効の状態、読み込み順、既定の衣装、カスタム名は引き継がれます。カメラ調整など、MOD フォルダー内で変更した内容は上書きされます。",
+  "modsUiUpdateAction": "更新",
+  "modsUiReinstallAction": "再インストール",
+  "modsUiDowngradeAction": "ダウングレード",
+  "modsUiReplaceAction": "置き換え",
+  "modsUiInstallCopyAction": "コピーとしてインストール",
+  "modsUiUpdated": "更新しました：{id}",
+  "@modsUiUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonInUse": "ファイルが使用中のため「{id}」を置き換えられませんでした。ゲームと、MOD のファイルを開いているアプリを終了してから、もう一度お試しください。",
+  "@modsUiReasonInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonUpToDate": "「{id}」のバージョン {version} はインストール済みです。",
+  "@modsUiReasonUpToDate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonNewerInstalled": "「{id}」のより新しいバージョン（{version}）がインストール済みです。",
+  "@modsUiReasonNewerInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonAlreadyInstalled": "「{id}」はインストール済みです。置き換えるには、この MOD を単独でインストールしてください。",
+  "@modsUiReasonAlreadyInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
+}

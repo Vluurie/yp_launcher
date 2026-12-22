@@ -169,5 +169,171 @@
         "type": "String"
       }
     }
+  },
+  "modsUiModId": "Mod ID",
+  "modsUiPlugin": "Plugin",
+  "modsUiNotFound": "not found",
+  "modsUiPluginMissingTooltip": "mod.toml names a plugin that isn't a file inside this mod's folder, so NAMS doesn't load it.",
+  "modsUiNamsMin": "Needs NAMS",
+  "modsUiNamsTooOld": "NAMS too old",
+  "modsUiNamsTooOldTooltip": "NAMS {version} is installed, so NAMS doesn't load this mod's plugin. Update NAMS.",
+  "@modsUiNamsTooOldTooltip": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiIssues": "Issues",
+  "modsUiSupport": "Support",
+  "modsUiReplacesLabel": "Replaces",
+  "modsUiStillOn": "still on",
+  "modsUiReplacesActiveTooltip": "This mod is meant to replace {id}, and both are on. Turn {id} off.",
+  "@modsUiReplacesActiveTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiRequiredPluginTooltip": "No plugin with this name is in the launcher's plugins or in an enabled mod. Without it, NAMS skips this mod's entities and data.",
+  "modsUiManifestSkipped": "NAMS skips this mod",
+  "modsUiManifestUnreadable": "mod.toml isn't valid TOML.",
+  "modsUiManifestMissingId": "mod.toml has no id.",
+  "modsUiManifestNested": "mod.toml puts its fields under [mod]. NAMS only reads them at the top level of the file.",
+  "modsUiManifestUnknownKey": "mod.toml has a field NAMS doesn't know: {key}.",
+  "@modsUiManifestUnknownKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestWrongType": "In mod.toml, {key} has the wrong type.",
+  "@modsUiManifestWrongType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestDocs": "mod.toml fields",
+  "modsUiEntities": "Entities",
+  "modsUiEntitiesSkipped": "Not loaded by NAMS",
+  "modsUiEntityUnreadable": "{file}: not valid TOML or JSON",
+  "@modsUiEntityUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityExtension": "{file}: NAMS only reads lower-case .toml and .json",
+  "@modsUiEntityExtension": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNoKind": "{file}: no \"kind\" field",
+  "@modsUiEntityNoKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKind": "{file}: not entity tables: {keys}",
+  "@modsUiEntityNotAKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKindTooltip": "Top-level entries must be tables named after a NAMS kind, like [[quest]] or [music].",
+  "modsUiUpdateTitle": "Update {name}?",
+  "@modsUiUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiInstalledTitle": "{name} is already installed",
+  "@modsUiInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNewerInstalledTitle": "A newer {name} is installed",
+  "@modsUiNewerInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManyInstalledTitle": "Some of these are already installed",
+  "modsUiInstalledVersion": "Installed",
+  "modsUiIncomingVersion": "New",
+  "modsUiNoVersion": "no version",
+  "modsUiUpdateKeeps": "On/off, load order, default outfits and the custom name stay. Anything changed inside the mod folder, like camera tweaks, is replaced.",
+  "modsUiUpdateAction": "Update",
+  "modsUiReinstallAction": "Reinstall",
+  "modsUiDowngradeAction": "Downgrade",
+  "modsUiReplaceAction": "Replace",
+  "modsUiInstallCopyAction": "Install as copy",
+  "modsUiUpdated": "Updated: {id}",
+  "@modsUiUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonInUse": "Couldn't replace \"{id}\" because its files are in use. Close the game and anything that has the mod's files open, then try again.",
+  "@modsUiReasonInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonUpToDate": "\"{id}\" {version} is already installed.",
+  "@modsUiReasonUpToDate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonNewerInstalled": "A newer \"{id}\" ({version}) is already installed.",
+  "@modsUiReasonNewerInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonAlreadyInstalled": "\"{id}\" is already installed. Install it on its own to replace it.",
+  "@modsUiReasonAlreadyInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

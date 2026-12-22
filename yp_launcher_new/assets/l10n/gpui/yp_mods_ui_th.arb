@@ -169,5 +169,171 @@
         "type": "String"
       }
     }
+  },
+  "modsUiModId": "รหัสม็อด",
+  "modsUiPlugin": "ปลั๊กอิน",
+  "modsUiNotFound": "ไม่พบ",
+  "modsUiPluginMissingTooltip": "mod.toml ระบุปลั๊กอินที่ไม่ใช่ไฟล์ในโฟลเดอร์ของม็อดนี้ NAMS จึงไม่โหลดปลั๊กอินนี้",
+  "modsUiNamsMin": "ต้องใช้ NAMS",
+  "modsUiNamsTooOld": "NAMS เก่าเกินไป",
+  "modsUiNamsTooOldTooltip": "ติดตั้ง NAMS {version} อยู่ NAMS จึงไม่โหลดปลั๊กอินของม็อดนี้ โปรดอัปเดต NAMS",
+  "@modsUiNamsTooOldTooltip": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiIssues": "แจ้งปัญหา",
+  "modsUiSupport": "ช่วยเหลือ",
+  "modsUiReplacesLabel": "แทนที่",
+  "modsUiStillOn": "ยังเปิดอยู่",
+  "modsUiReplacesActiveTooltip": "ม็อดนี้ใช้แทน {id} แต่ทั้งสองเปิดอยู่ โปรดปิด {id}",
+  "@modsUiReplacesActiveTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiRequiredPluginTooltip": "ไม่มีปลั๊กอินชื่อนี้ในปลั๊กอินของตัวเปิดเกมหรือในม็อดที่เปิดอยู่ หากไม่มีปลั๊กอินนี้ NAMS จะข้ามเอนทิตีและข้อมูลของม็อดนี้",
+  "modsUiManifestSkipped": "NAMS จะข้ามม็อดนี้",
+  "modsUiManifestUnreadable": "mod.toml ไม่ใช่ TOML ที่ถูกต้อง",
+  "modsUiManifestMissingId": "mod.toml ไม่มี id",
+  "modsUiManifestNested": "mod.toml ใส่ฟิลด์ไว้ใต้ [mod] แต่ NAMS อ่านเฉพาะฟิลด์ที่ระดับบนสุดของไฟล์",
+  "modsUiManifestUnknownKey": "mod.toml มีฟิลด์ที่ NAMS ไม่รู้จัก: {key}",
+  "@modsUiManifestUnknownKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestWrongType": "ใน mod.toml ค่า {key} มีชนิดข้อมูลไม่ถูกต้อง",
+  "@modsUiManifestWrongType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestDocs": "ฟิลด์ของ mod.toml",
+  "modsUiEntities": "เอนทิตี",
+  "modsUiEntitiesSkipped": "NAMS ไม่โหลด",
+  "modsUiEntityUnreadable": "{file}: ไม่ใช่ TOML หรือ JSON ที่ถูกต้อง",
+  "@modsUiEntityUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityExtension": "{file}: NAMS อ่านเฉพาะนามสกุล .toml และ .json ตัวพิมพ์เล็ก",
+  "@modsUiEntityExtension": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNoKind": "{file}: ไม่มีฟิลด์ \"kind\"",
+  "@modsUiEntityNoKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKind": "{file}: ไม่ใช่ตารางเอนทิตี: {keys}",
+  "@modsUiEntityNotAKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKindTooltip": "รายการระดับบนสุดต้องเป็นตารางที่ตั้งชื่อตามชนิดของ NAMS เช่น [[quest]] หรือ [music]",
+  "modsUiUpdateTitle": "อัปเดต {name} ไหม",
+  "@modsUiUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiInstalledTitle": "ติดตั้ง {name} แล้ว",
+  "@modsUiInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNewerInstalledTitle": "ติดตั้ง {name} เวอร์ชันที่ใหม่กว่าอยู่แล้ว",
+  "@modsUiNewerInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManyInstalledTitle": "บางรายการติดตั้งแล้ว",
+  "modsUiInstalledVersion": "ที่ติดตั้ง",
+  "modsUiIncomingVersion": "ใหม่",
+  "modsUiNoVersion": "ไม่มีเวอร์ชัน",
+  "modsUiUpdateKeeps": "สถานะเปิด/ปิด ลำดับการโหลด ชุดเริ่มต้น และชื่อที่ตั้งเองจะยังอยู่ แต่สิ่งที่แก้ไขในโฟลเดอร์ม็อด เช่น การปรับกล้อง จะถูกแทนที่",
+  "modsUiUpdateAction": "อัปเดต",
+  "modsUiReinstallAction": "ติดตั้งใหม่",
+  "modsUiDowngradeAction": "ดาวน์เกรด",
+  "modsUiReplaceAction": "แทนที่",
+  "modsUiInstallCopyAction": "ติดตั้งเป็นสำเนา",
+  "modsUiUpdated": "อัปเดตแล้ว: {id}",
+  "@modsUiUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonInUse": "แทนที่ \"{id}\" ไม่ได้เพราะไฟล์กำลังถูกใช้งาน ปิดเกมและโปรแกรมที่เปิดไฟล์ของม็อดอยู่ แล้วลองอีกครั้ง",
+  "@modsUiReasonInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonUpToDate": "ติดตั้ง \"{id}\" {version} แล้ว",
+  "@modsUiReasonUpToDate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonNewerInstalled": "ติดตั้ง \"{id}\" เวอร์ชันที่ใหม่กว่า ({version}) อยู่แล้ว",
+  "@modsUiReasonNewerInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonAlreadyInstalled": "ติดตั้ง \"{id}\" แล้ว ติดตั้งแยกทีละรายการเพื่อแทนที่",
+  "@modsUiReasonAlreadyInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

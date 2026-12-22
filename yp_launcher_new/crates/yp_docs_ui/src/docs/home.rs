@@ -22,18 +22,20 @@ const HERO_ANGLE: f32 = 135.;
 pub const NATIVE_README: &str = "README.md";
 pub const SCRIPTING_README: &str = "scripting/README.md";
 
-pub const NATIVE_GUIDES: [(&str, IconName); 8] = [
+pub const NATIVE_GUIDES: [(&str, IconName); 10] = [
     ("03_item.md", IconName::CategoryOutlined),
     ("04_weapon.md", IconName::GavelOutlined),
     ("05_outfit.md", IconName::CheckroomOutlined),
     ("06_accessory.md", IconName::AutoAwesomeOutlined),
     ("07_quest.md", IconName::FlagOutlined),
+    ("49_mruby_scripts.md", IconName::CodeOutlined),
+    ("50_plugin_sdk.md", IconName::ExtensionOutlined),
     ("27_custom_music.md", IconName::MusicNoteOutlined),
     ("12_translate.md", IconName::TranslateOutlined),
     ("18_cheat_sheet.md", IconName::BoltOutlined),
 ];
 
-pub const SCRIPTING_GUIDES: [(&str, IconName); 9] = [
+pub const SCRIPTING_GUIDES: [(&str, IconName); 11] = [
     (SCRIPTING_README, IconName::MenuBookOutlined),
     ("01_hap.md", IconName::ListAltOutlined),
     ("00_hap_system.md", IconName::SchemaOutlined),
@@ -43,6 +45,8 @@ pub const SCRIPTING_GUIDES: [(&str, IconName); 9] = [
     ("_signals.md", IconName::PodcastsOutlined),
     ("_layouts.md", IconName::GridViewOutlined),
     ("scripting.md", IconName::Functions),
+    ("_methods.md", IconName::HubOutlined),
+    ("NamsHapAutoRun.md", IconName::PlayLessonOutlined),
 ];
 
 pub type OpenFile = Rc<dyn Fn(&str, &mut Window, &mut App)>;

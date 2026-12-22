@@ -17,7 +17,7 @@ struct LocaleSpec {
     table: &'static str,
 }
 
-const LOCALES: [LocaleSpec; 4] = [
+const LOCALES: [LocaleSpec; 6] = [
     LocaleSpec {
         code: "en",
         variant: "En",
@@ -37,6 +37,16 @@ const LOCALES: [LocaleSpec; 4] = [
         code: "th",
         variant: "Th",
         table: "TH",
+    },
+    LocaleSpec {
+        code: "ja",
+        variant: "Ja",
+        table: "JA",
+    },
+    LocaleSpec {
+        code: "pl",
+        variant: "Pl",
+        table: "PL",
     },
 ];
 
@@ -190,7 +200,7 @@ fn extra_set_names(extra_dir: &Path, problems: &mut Vec<String>) -> BTreeSet<Str
                 sets.insert(set.to_owned());
             }
             None => problems.push(format!(
-                "gpui/{stem}.arb: file name must be <crate>_<en|de|zh|th>.arb"
+                "gpui/{stem}.arb: file name must be <crate>_<en|de|zh|th|ja|pl>.arb"
             )),
         }
     }
@@ -764,10 +774,7 @@ fn plural_expr(
         .cases
         .iter()
         .filter_map(|case| match case.selector {
-            icu::Selector::Category(category)
-                if case.selector.explicit_number().is_none()
-                    && category != PluralCategory::Other =>
-            {
+            icu::Selector::Category(category) if category != PluralCategory::Other => {
                 Some((category, &case.message))
             }
             _ => None,

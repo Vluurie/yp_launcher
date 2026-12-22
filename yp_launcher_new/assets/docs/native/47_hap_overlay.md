@@ -7,8 +7,9 @@ ScriptActions on the [ruby patches page](24_ruby_patches.md).
 
 A `[[hap_overlay]]` adds your own groups, lists and scripts to one
 container. A `[[hap_patch]]` changes one list that is already in it: it
-puts actions in or takes actions out. NAMS builds the changed container
-when it is loaded, and keeps it until your entity files change.
+puts actions in, replaces an action in place, or takes actions out. NAMS
+builds the changed container when it is loaded, and keeps it until your
+entity files change.
 
 Both go into a file in your mod's `entities` folder, see
 [How to lay out your mod folder](02_mod_folder_layout.md).
@@ -49,14 +50,16 @@ To put your groups under an existing group, write its id in `parent`.
 | `action` | A file with the `<action>` blocks to put in, in that order. |
 | `after` | Id of the action in the list that the new actions go after. In the YP Devkit: **Action ID**. |
 | `before` | Id of the action in the list that the new actions go before. |
+| `replace` | Id of an existing action in the list to replace in place. `action` must hold one `<action>` block with the same `<id>`. |
 | `remove` | Ids of the actions to take out of the list. |
 
-With `action`, give exactly one of `after` and `before`. A patch needs
-`action`, `remove` or both. NAMS takes the `remove` actions out first,
-then puts the new ones in.
+With `action`, give exactly one of `after`, `before`, and `replace`
+(`replace` cannot target an id that is also in `remove`). A patch needs
+`action`, `remove`, or both. NAMS takes the `remove` actions out first,
+then inserts or replaces the new ones.
 
-If the list, an id in `remove`, or the `after` or `before` action is not
-in the container, NAMS skips the whole patch.
+If the list, an id in `remove`, or the `after`, `before`, or `replace`
+action is not in the container, NAMS skips the whole patch.
 
 ## How do I see that it worked?
 
@@ -91,8 +94,10 @@ and the reason:
 | `is not compiled mruby (no RITE header)` | point `file` at the compiled script |
 | `needs a list id` | add `list` |
 | `needs an action to put in or ids to remove` | add `action` or `remove` |
+| `replace needs an action file and no before or after` | provide `action` and remove `before` and `after` |
+| `cannot remove and replace action 0x…` | do not put the `replace` id in `remove` |
 | `after and before need an action` | add `action`, or remove `after` and `before` |
-| `an action needs exactly one of after or before` | keep one of them |
+| `an action needs exactly one of after or before` | keep one of `after`, `before`, or `replace` |
 | `has no <action> block` | put the action inside `<action>` |
 | a file path, then an error while reading it | check the path, it starts at your mod folder |
 | `Two mods try to use the same hap_overlay number '…'` (or `hap_patch`) | give the block a name of its own |
@@ -105,7 +110,10 @@ file, so fix it before you look for other errors.
 | The log says | What happened |
 |---|---|
 | `[HapOverlay] hap_patch '…': … has no list 0x…` | the list is not in that container; check `list` and the container field |
-| `[HapOverlay] hap_patch '…': list has no action 0x…` | an id in `remove`, `after` or `before` is not in the list |
+| `[HapOverlay] hap_patch '…': list has no action 0x…` | an id in `remove`, `after`, `before`, or `replace` is not in the list |
+| `[HapOverlay] hap_patch '…': replace needs exactly one action in the action file` | put only one `<action>` block in the `action` file |
+| `[HapOverlay] hap_patch '…': replacement action must keep id 0x…` | set `<id>` in the replacement `<action>` to match `replace` |
+| `[HapOverlay] hap_patch '…': list contains multiple actions with id 0x…` | the list has duplicate ids; `replace` only targets a unique action id |
 | `a list has no <group>` | add `<group>` to the list; until then no block goes into that container |
 | `container has no _hap.pak` | that room, phase or quest has no HAP container |
 

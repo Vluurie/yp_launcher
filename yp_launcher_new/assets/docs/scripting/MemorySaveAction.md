@@ -46,13 +46,13 @@ Only `0x400` acts on this field. Set without that bit, the name sits there unuse
 
 A `MEMORY_SAVE` signal goes out once the snapshot is taken, so other actions can react to it.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="MemorySaveAction">0xbea4fc64</code>
-	<name eng="memory save">メモリセーブ</name>
-	<id>0x5cd07a90</id>
+	<name>example_memory_save</name>
+	<id>0x10000012</id>
 	<attribute>0x10</attribute>
 	<pointName>""</pointName>
 </action>

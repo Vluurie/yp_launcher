@@ -85,22 +85,50 @@ pub enum ModConflictKind {
     VanillaOutfitId,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ManifestProblem {
+    Unreadable,
+    MissingId,
+    NestedTable,
+    UnknownKey(String),
+    WrongType(String),
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ManifestInfo {
     pub id: Option<String>,
     pub display_name: Option<String>,
     pub author: Option<String>,
     pub version: Option<String>,
+    pub plugin: Option<String>,
     pub nams_min_version: Option<String>,
+    pub issues_url: Option<String>,
+    pub support_url: Option<String>,
     pub requires: Vec<String>,
     pub requires_plugins: Vec<String>,
     pub replaces: Vec<String>,
+    pub problem: Option<ManifestProblem>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EntityProblemKind {
+    Unreadable,
+    IgnoredExtension,
+    NoKind,
+    NotAKind(Vec<String>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EntityFileProblem {
+    pub file: String,
+    pub kind: EntityProblemKind,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct NativeSummary {
-    pub bundles_by_kind: IndexMap<String, usize>,
+    pub entities_by_kind: IndexMap<String, usize>,
     pub total_entity_files: usize,
+    pub problems: Vec<EntityFileProblem>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -176,6 +204,7 @@ pub struct InstalledMod {
     pub root_path: PathBuf,
     pub kind: ModKind,
     pub manifest: Option<ManifestInfo>,
+    pub plugin_missing: bool,
     pub native: Option<NativeSummary>,
     pub data: Option<DataSummary>,
     pub requires_missing: Vec<String>,
@@ -194,6 +223,7 @@ impl InstalledMod {
             root_path: root_path.into(),
             kind,
             manifest: None,
+            plugin_missing: false,
             native: None,
             data: None,
             requires_missing: Vec::new(),
@@ -210,8 +240,29 @@ impl InstalledMod {
             .is_some_and(|data| !data.entries.is_empty())
     }
 
+    pub fn version(&self) -> Option<&str> {
+        self.manifest.as_ref()?.version.as_deref()
+    }
+
+    pub fn manifest_problem(&self) -> Option<&ManifestProblem> {
+        self.manifest.as_ref()?.problem.as_ref()
+    }
+
+    pub fn entity_problems(&self) -> &[EntityFileProblem] {
+        self.native
+            .as_ref()
+            .map(|native| native.problems.as_slice())
+            .unwrap_or_default()
+    }
+
+    pub fn has_load_problems(&self) -> bool {
+        self.plugin_missing
+            || self.manifest_problem().is_some()
+            || !self.entity_problems().is_empty()
+    }
+
     pub fn has_warnings(&self) -> bool {
-        !self.conflicts.is_empty() || !self.requires_missing.is_empty()
+        !self.conflicts.is_empty() || !self.requires_missing.is_empty() || self.has_load_problems()
     }
 }
 
@@ -245,6 +296,8 @@ pub struct VariantInstallRequest {
     pub requested_name: String,
     pub variant_sub_path: PathBuf,
     pub texture_pack_sub_paths: Vec<PathBuf>,
+    pub replace_existing: bool,
+    pub update_if_newer: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -300,6 +353,7 @@ impl DetectedDrop {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Installed {
     pub id: String,
+    pub replaced: bool,
     pub side_installed_texture_packs: Vec<String>,
     pub unpaired_warnings: Vec<String>,
 }
@@ -310,6 +364,20 @@ pub enum InstallFailure {
     VariantMissing,
     Exists {
         id: String,
+    },
+    InUse {
+        id: String,
+    },
+    AlreadyInstalled {
+        id: String,
+    },
+    UpToDate {
+        id: String,
+        version: String,
+    },
+    NewerInstalled {
+        id: String,
+        version: String,
     },
     NativeEmpty,
     DataEmpty,

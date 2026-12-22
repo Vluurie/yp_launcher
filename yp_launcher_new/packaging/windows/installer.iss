@@ -25,7 +25,8 @@ DisableProgramGroupPage=yes
 OutputBaseFilename=YoRHa-Protocol-Launcher-{#AppVersion}-windows-x86_64-setup
 SetupIconFile=..\..\assets\icon\app_icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
-VersionInfoVersion={#AppVersion}
+VersionInfoVersion={#GetVersionNumbersString(AddBackslash(SourceDir) + AppExe)}
+VersionInfoTextVersion={#AppVersion}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma2
@@ -40,6 +41,8 @@ DisableWelcomePage=no
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "thai"; MessagesFile: "compiler:Languages\Thai.isl"
+Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 #ifdef ChineseIsl
 Name: "chinesesimplified"; MessagesFile: "{#ChineseIsl}"
 #endif
@@ -129,6 +132,10 @@ begin
     Lang := 'de'
   else if ActiveLanguage = 'thai' then
     Lang := 'th'
+  else if ActiveLanguage = 'japanese' then
+    Lang := 'ja'
+  else if ActiveLanguage = 'polish' then
+    Lang := 'pl'
   else if ActiveLanguage = 'chinesesimplified' then
     Lang := 'zh';
   if ForceDirectories(Dir) then

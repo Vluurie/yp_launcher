@@ -4,6 +4,7 @@ use indexmap::IndexMap;
 
 use crate::fsx;
 use crate::loose_paths::data_dir_for_loose_file;
+use crate::manifest::plugin_of;
 use crate::model::{DataCategory, ModKind};
 use crate::tables::{data_dir_category, is_data_dir_key};
 
@@ -92,11 +93,19 @@ pub(crate) fn classify_kind(content_root: &Path) -> ModKind {
     if has_data || has_compat || has_loose_dir || has_loose_files || has_cpk_files {
         return ModKind::Data;
     }
+    if has_plugin(content_root) {
+        return ModKind::Native;
+    }
     ModKind::Unknown
+}
+
+pub(crate) fn has_plugin(root: &Path) -> bool {
+    plugin_of(root).is_some()
 }
 
 pub(crate) fn has_nams_payload(root: &Path) -> bool {
     entities_has_content(&root.join("entities"))
+        || has_plugin(root)
         || root.join("wax").is_dir()
         || data_has_subdirs(&root.join("data"))
         || has_compat_config(root)

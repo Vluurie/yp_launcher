@@ -12,8 +12,8 @@ These carry layouts:
 |---|---|
 | [`EntityLayoutAction`](EntityLayoutAction.md) | places entities at fixed spots |
 | [`EntityLayoutArea`](EntityLayoutArea.md) | the same, tied to a region |
-| `EnemySetAction` | places enemies at fixed spots |
-| `EnemySetArea` | the same, tied to a region |
+| [`EnemySetAction`](EnemySetAction.md) | places enemies at fixed spots |
+| [`EnemySetArea`](EnemySetArea.md) | the same, tied to a region |
 | `SQ090_Layout` | a special case used by one quest |
 
 Two more place entities without using layouts.
@@ -84,36 +84,35 @@ These are the ones the game reads:
 
 ## What one layout looks like in the file
 
-This is the shape you see in the original content and write in hand-made XML. One `<value>`
-is one layout:
+One `<value>` is one layout:
 
 ```xml
 <value>
-	<id>0x5ee6f7dc</id>
+	<id>0x10000020</id>
 	<location>
-		<position>255 9.48 650</position>
-		<rotation>0 5.235988 0</rotation>
+		<position>100 0 200</position>
+		<rotation>0 1.570796 0</rotation>
 	</location>
-	<objId>em0007</objId>
-	<alias>em1</alias>
+	<objId>em0000</objId>
+	<alias>example_enemy</alias>
 	<param>
 		<count>0x2</count>
 		<value>
 			<name>Lv</name>
 			<code str="int">0x1451dab1</code>
-			<body>27</body>
+			<body>10</body>
 		</value>
 		<value>
 			<name>Lv_B</name>
 			<code str="int">0x1451dab1</code>
-			<body>45</body>
+			<body>20</body>
 		</value>
 	</param>
 </value>
 ```
 
 `objId` is which entity, `location` where it stands, and rotation is in radians rather than
-degrees: the `5.235988` above is 300°.
+degrees: the `1.570796` above is 90°.
 
 The named settings from the table sit in `param`, one `<value>` each, with `count` saying how
 many follow, and `body` carrying the value.

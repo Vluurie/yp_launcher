@@ -12,7 +12,17 @@ pub fn category(locale: Locale, count: i64) -> PluralCategory {
                 PluralCategory::Other
             }
         }
-        Locale::Zh | Locale::Th => PluralCategory::Other,
+        Locale::Zh | Locale::Th | Locale::Ja => PluralCategory::Other,
+        Locale::Pl => {
+            let n = count.unsigned_abs();
+            if n == 1 {
+                PluralCategory::One
+            } else if (2..=4).contains(&(n % 10)) && !(12..=14).contains(&(n % 100)) {
+                PluralCategory::Few
+            } else {
+                PluralCategory::Many
+            }
+        }
     }
 }
 
@@ -20,15 +30,9 @@ pub fn choose(plural: &Plural, locale: Locale, count: i64) -> &Message {
     if let Some(message) = plural.explicit(count) {
         return message;
     }
-    let category = category(locale, count);
-    let explicit_category = matches!(
-        category,
-        PluralCategory::Zero | PluralCategory::One | PluralCategory::Two
-    );
-    if !explicit_category && let Some(message) = plural.category(category) {
-        return message;
-    }
-    plural.other()
+    plural
+        .category(category(locale, count))
+        .unwrap_or_else(|| plural.other())
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

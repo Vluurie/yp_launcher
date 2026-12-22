@@ -28,6 +28,8 @@ pub const APP_THEME: SettingKey<String> = SettingKey::new("app_theme", String::n
 pub const ONBOARDING_COMPLETE: SettingKey<bool> = SettingKey::new("onboarding_complete", || false);
 pub const MINIMIZE_ON_LAUNCH: SettingKey<bool> = SettingKey::new("minimize_on_launch", || false);
 pub const OUTFIT_GUIDE_SHOWN: SettingKey<bool> = SettingKey::new("outfit_guide_shown", || false);
+pub const APPEARANCE_HINT_SEEN: SettingKey<bool> =
+    SettingKey::new("appearance_hint_seen", || false);
 pub const SIDEBAR_SECTION_COLLAPSED: SettingKey<BTreeMap<String, bool>> =
     SettingKey::new("sidebar_section_collapsed", BTreeMap::new);
 
@@ -273,6 +275,9 @@ pub(crate) fn bind_ui(host: &HostEnv, cx: &mut gpui::App) {
         let prefs = cx.global::<Prefs>();
         if saved_theme_id(prefs) != active {
             prefs.set_theme(active.code());
+        }
+        if active == ThemeId::NierNew && !prefs.get(&APPEARANCE_HINT_SEEN) {
+            prefs.set(&APPEARANCE_HINT_SEEN, &true);
         }
     })
     .detach();

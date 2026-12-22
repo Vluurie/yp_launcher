@@ -80,7 +80,7 @@ impl LauncherTab {
                         .flex_wrap()
                         .gap(px(8.))
                         .child(self.support_menu(cx))
-                        .child(ThemeToggle::new().id("shell-theme-toggle"))
+                        .child(self.theme_toggle(cx))
                         .child(LanguageSelector::new().id("shell-language")),
                 ),
             )

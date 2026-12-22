@@ -432,23 +432,23 @@ Without it the camera stays exactly on your line, walls included: in a closed ro
 end up inside the wall. With it the camera is pushed back out whenever something comes between
 it and the player, the way the ordinary camera behaves.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="PathCameraAction">0xae48b63f</code>
-	<name eng="pass camera">パスカメラ</name>
-	<id>0x49b1dbd6</id>
+	<name>example_path_camera</name>
+	<id>0x10000014</id>
 	<attribute>0x2</attribute>
 	<route>
-		<attribute>0x62503c0</attribute>
+		<attribute>0x0</attribute>
 		<nodes>
 			<size>2</size>
 			<value>
-				<point>490.965088 10.477245 -31.003338</point>
+				<point>100 10 200</point>
 			</value>
 			<value>
-				<point>514.272278 10.477245 -29.340782</point>
+				<point>120 10 200</point>
 			</value>
 		</nodes>
 		<resolution>8</resolution>
@@ -480,10 +480,10 @@ it and the player, the way the ordinary camera behaves.
 	<usePos>0</usePos>
 	<useTarget>0</useTarget>
 	<pos>
-		<position>494.166077 10.477215 -30.593132</position>
+		<position>105 10 200</position>
 	</pos>
 	<tar>
-		<position>494.166077 10.477215 -30.593132</position>
+		<position>105 10 200</position>
 	</tar>
 	<slideUp_>0.5</slideUp_>
 	<slideDown_>0.25</slideDown_>

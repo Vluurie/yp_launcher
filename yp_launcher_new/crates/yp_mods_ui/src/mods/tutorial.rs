@@ -11,26 +11,17 @@ pub const ANCHOR_PROFILES: &str = "mods.profiles";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum TutorialKind {
-    Ecosystem,
     InstallMod,
     Profiles,
-    Supporting,
 }
 
 impl TutorialKind {
-    pub const ALL: [TutorialKind; 4] = [
-        TutorialKind::Ecosystem,
-        TutorialKind::InstallMod,
-        TutorialKind::Profiles,
-        TutorialKind::Supporting,
-    ];
+    pub const ALL: [TutorialKind; 2] = [TutorialKind::InstallMod, TutorialKind::Profiles];
 
     pub fn key(self) -> &'static str {
         match self {
-            TutorialKind::Ecosystem => "ecosystem",
             TutorialKind::InstallMod => "install",
             TutorialKind::Profiles => "profiles",
-            TutorialKind::Supporting => "supporting",
         }
     }
 
@@ -40,19 +31,15 @@ impl TutorialKind {
 
     pub fn menu_label(self, strings: &Strings) -> &'static str {
         match self {
-            TutorialKind::Ecosystem => strings.mods_tutorial_menu_ecosystem(),
             TutorialKind::InstallMod => strings.mods_tutorial_menu_install(),
             TutorialKind::Profiles => strings.mods_tutorial_menu_profiles(),
-            TutorialKind::Supporting => strings.mods_tutorial_menu_supporting(),
         }
     }
 
     pub fn menu_icon(self) -> IconName {
         match self {
-            TutorialKind::Ecosystem => IconName::HubOutlined,
             TutorialKind::InstallMod => IconName::DownloadOutlined,
             TutorialKind::Profiles => IconName::LayersOutlined,
-            TutorialKind::Supporting => IconName::FavoriteOutline,
         }
     }
 }
@@ -82,55 +69,11 @@ fn anchored(anchor: &'static str, title: &'static str, body: &'static str) -> St
 
 pub fn step_specs(kind: TutorialKind, strings: &Strings) -> Vec<StepSpec> {
     match kind {
-        TutorialKind::Ecosystem => vec![
-            reading(
-                strings.mods_tutorial_ecosystem_step1_title(),
-                strings.mods_tutorial_ecosystem_step1_body(),
-            ),
-            reading(
-                strings.mods_tutorial_ecosystem_step2_title(),
-                strings.mods_tutorial_ecosystem_step2_body(),
-            ),
-            reading(
-                strings.mods_tutorial_ecosystem_step3_title(),
-                strings.mods_tutorial_ecosystem_step3_body(),
-            ),
-            reading(
-                strings.mods_tutorial_ecosystem_step4_title(),
-                strings.mods_tutorial_ecosystem_step4_body(),
-            ),
-        ],
-        TutorialKind::Supporting => vec![
-            reading(
-                strings.mods_tutorial_supporting_step1_title(),
-                strings.mods_tutorial_supporting_step1_body(),
-            ),
-            reading(
-                strings.mods_tutorial_supporting_step2_title(),
-                strings.mods_tutorial_supporting_step2_body(),
-            ),
-            reading(
-                strings.mods_tutorial_supporting_step3_title(),
-                strings.mods_tutorial_supporting_step3_body(),
-            ),
-            reading(
-                strings.mods_tutorial_supporting_step4_title(),
-                strings.mods_tutorial_supporting_step4_body(),
-            ),
-            reading(
-                strings.mods_tutorial_supporting_step5_title(),
-                strings.mods_tutorial_supporting_step5_body(),
-            ),
-        ],
         TutorialKind::InstallMod => vec![
             anchored(
                 ANCHOR_DROP_ZONE,
                 strings.mods_tutorial_install_step1_title(),
                 strings.mods_tutorial_install_step1_body(),
-            ),
-            reading(
-                strings.mods_tutorial_install_step2_title(),
-                strings.mods_tutorial_install_step2_body(),
             ),
             anchored(
                 ANCHOR_LIST,
@@ -235,18 +178,12 @@ mod tests {
             anchors,
             vec![
                 Some(ANCHOR_DROP_ZONE),
-                None,
                 Some(ANCHOR_LIST),
                 Some(ANCHOR_DETAIL),
                 Some("sidebar.tab.textures"),
                 Some("sidebar.tab.cutscenes"),
                 None,
             ]
-        );
-        assert!(
-            step_specs(TutorialKind::Ecosystem, strings)
-                .iter()
-                .all(|step| step.anchor.is_none())
         );
     }
 

@@ -99,5 +99,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "uiAppearanceNewDesign": "Appearance — New design available"
 }

@@ -78,65 +78,33 @@ Only for `type 1`: what the screen does during the jump.
 
 Forces the plain short loading screen and ignores everything in `param`.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="PhaseJumpAction">0x227440da</code>
-	<name eng="Phase jump - if you run away from an enemy">フェーズジャンプ-敵から逃走した場合</name>
-	<id>0xbb8cb203</id>
+	<name>example_phase_jump</name>
+	<id>0x10000017</id>
 	<attribute>0x0</attribute>
 	<area>
-		<size>5</size>
+		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>594.182495 -48.926048 -204.895599</position>
-			<rotation>0 0.525004 0</rotation>
-			<scale>12.451462 39.640797 2.170002</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>649.744324 -48.926048 -230.768036</position>
-			<rotation>0 0.525004 0</rotation>
-			<scale>51.406868 39.640797 4.019037</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>693.103394 -57.351124 -233.602509</position>
-			<rotation>0 0.525004 0</rotation>
-			<scale>3.538513 39.640797 31.690592</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>728.259338 -52.542961 -174.485748</position>
-			<rotation>0 0.525004 0</rotation>
-			<scale>7.318348 39.640797 52.917343</scale>
-			<points>-1 -1 1 -1 1 1 -1 1</points>
-			<height>1</height>
-		</value>
-		<value>
-			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>721.164063 -57.741013 -271.315308</position>
-			<rotation>0 0.610004 0</rotation>
-			<scale>29.528433 39.640797 5.773804</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>12 10 12</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>
 	</area>
 	<phase>0x200</phase>
-	<subPhase>60_07_B_King_of_the_forest_ev2</subPhase>
+	<subPhase>example_subphase</subPhase>
 	<type>1</type>
 	<param>
 		<color>0</color>
 		<speed>0</speed>
 		<type>5</type>
-		<bNoFade>-1845460992</bNoFade>
+		<bNoFade>0</bNoFade>
 	</param>
 </action>
 ```

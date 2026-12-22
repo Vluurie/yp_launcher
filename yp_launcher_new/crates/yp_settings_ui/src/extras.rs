@@ -94,6 +94,7 @@ pub enum Extra {
         label: Text,
         tooltip: Text,
     },
+    D3d12Upscalers,
 }
 
 pub struct Attached {
@@ -307,6 +308,10 @@ pub const AFTER: &[Attached] = &[
             when: When::Check(d3d12_active),
             text: Strings::graphics_backend_d3d12_warning,
         },
+    },
+    Attached {
+        id: D3D12_UPSCALER_ID,
+        extra: Extra::D3d12Upscalers,
     },
     comparison(
         "lodmod.enabled",
@@ -579,6 +584,8 @@ pub fn d3d12_active(store: &ConfigStore) -> bool {
 }
 
 const RTAO_ID: &str = "lodmod.d3d12.ambient_occlusion";
+pub const D3D12_UPSCALER_ID: &str = "lodmod.d3d12.upscaler";
+const D3D12_UPSCALER_PREFIX: &str = "lodmod.d3d12.upscaler";
 
 pub const CATEGORY_SHOWN: &[(&str, When)] = &[("graphics/d3d12", When::Check(d3d12_active))];
 
@@ -589,6 +596,7 @@ pub const ONLY_SHOWN: &[(&str, &[&str])] = &[(
         "lodmod.d3d12.ao_radius",
         "lodmod.d3d12.ao_strength",
         "lodmod.d3d12.ao_samples",
+        D3D12_UPSCALER_ID,
     ],
 )];
 
@@ -658,7 +666,10 @@ pub fn is_shown(setting: &Setting, store: &ConfigStore) -> bool {
         && ONLY_SHOWN
             .iter()
             .filter(|(category, _)| setting.category == *category)
-            .all(|(_, ids)| ids.contains(&setting.id.as_str()))
+            .all(|(_, ids)| {
+                ids.contains(&setting.id.as_str())
+                    || setting.id.starts_with(D3D12_UPSCALER_PREFIX)
+            })
         && SHOWN
             .iter()
             .filter(|rule| rule.id == setting.id)
@@ -768,6 +779,7 @@ pub fn render_extra(extra: Extra, store: &ConfigStore, window: &Window, cx: &App
                     .into_any_element(),
             )
         }
+        Extra::D3d12Upscalers => Some(crate::upscalers::section(window, cx)),
     }
 }
 

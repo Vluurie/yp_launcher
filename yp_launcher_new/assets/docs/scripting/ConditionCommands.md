@@ -129,13 +129,13 @@ condition is always judged on the present moment.
 Seconds to wait between the condition being decided and the commands going out. It applies
 to both branches, and zero means immediately.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="ConditionCommands">0x7d30118c</code>
-	<name eng="conditional command">条件コマンド</name>
-	<id>0xefe76dd1</id>
+	<name>example_condition_commands</name>
+	<id>0x10000007</id>
 	<attribute>0x1</attribute>
 	<condition>
 		<conditions>
@@ -143,7 +143,7 @@ to both branches, and zero means immediately.
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0x2c14ff3c</id>
+					<id>0x10000010</id>
 				</puid>
 				<condition>
 					<state>
@@ -161,7 +161,7 @@ to both branches, and zero means immediately.
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0x5dfb67e7</id>
+					<id>0x10000011</id>
 				</puid>
 				<command>
 					<command>
@@ -177,7 +177,7 @@ to both branches, and zero means immediately.
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0x5dfb67e7</id>
+					<id>0x10000011</id>
 				</puid>
 				<command>
 					<command>

@@ -1,7 +1,12 @@
 use image::GrayImage;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 const FACE: u16 = 0x8000;
+const POLISH_ACCENTS: [(char, char, &str, &str); 3] = [
+    ('˛', '\u{0328}', "AaEe", "ĄąĘę"),
+    ('´', '\u{0301}', "CcNnOoSsZz", "ĆćŃńÓóŚśŹź"),
+    ('.', '\u{0307}', "Zz", "Żż"),
+];
 const DEFAULT_METRICS: [f32; 3] = [16., 44., -5.];
 const METRICS: [(u16, [f32; 3]); 14] = [
     (0, [0., 4., -6.]),
@@ -35,11 +40,28 @@ pub(super) struct Glyph {
     pub advance: f32,
 }
 
+#[derive(Clone, Copy)]
+pub(super) struct Letter {
+    pub base: char,
+    pub body: Glyph,
+    pub accent: Option<Glyph>,
+}
+
+struct InkBounds {
+    left: i32,
+    right: i32,
+    top: i32,
+    bottom: i32,
+    top_right: i32,
+    bottom_right: i32,
+}
+
 #[derive(Default)]
 pub(super) struct Atlas {
     pixels: GrayImage,
     glyphs: HashMap<(u16, u16), Glyph>,
     kerning: HashMap<(u16, u16, u16), i16>,
+    accented: HashMap<(u16, char), Letter>,
 }
 
 impl Atlas {
@@ -70,11 +92,14 @@ impl Atlas {
             .into_iter()
             .map(|([font, left, right], value)| ((font, left, right), value))
             .collect();
-        Self {
+        let mut atlas = Self {
             pixels,
             glyphs,
             kerning,
-        }
+            accented: HashMap::new(),
+        };
+        atlas.add_polish_accents();
+        atlas
     }
 
     fn face(font: u16) -> u16 {
@@ -113,6 +138,107 @@ impl Atlas {
         ];
         glyph.advance = glyph.size[0] + advance_adjustment;
         Some(glyph)
+    }
+
+    fn glyph_with_ink(&self, font: u16, ch: char) -> Option<(Glyph, InkBounds)> {
+        let glyph = self.glyph(font, ch)?;
+        let mut bounds = InkBounds {
+            left: i32::MAX,
+            right: i32::MIN,
+            top: i32::MAX,
+            bottom: i32::MIN,
+            top_right: 0,
+            bottom_right: 0,
+        };
+        self.paint(glyph, 0., 0., |x, y, alpha| {
+            if alpha < 128 {
+                return;
+            }
+            bounds.left = bounds.left.min(x);
+            bounds.right = bounds.right.max(x);
+            if y <= bounds.top {
+                bounds.top = y;
+                bounds.top_right = x;
+            }
+            if y >= bounds.bottom {
+                bounds.bottom = y;
+                bounds.bottom_right = x;
+            }
+        });
+        (bounds.left <= bounds.right).then_some((glyph, bounds))
+    }
+
+    fn add_polish_accents(&mut self) {
+        let fonts: HashSet<_> = METRICS
+            .iter()
+            .map(|&(font, _)| font)
+            .chain(
+                self.glyphs
+                    .keys()
+                    .map(|&(font, _)| font)
+                    .filter(|font| *font < FACE),
+            )
+            .collect();
+        for font in fonts {
+            for (accent, _, bases, letters) in POLISH_ACCENTS {
+                let Some((mark, ink)) = self.glyph_with_ink(font, accent) else {
+                    continue;
+                };
+                for (base, ch) in bases.chars().zip(letters.chars()) {
+                    if self.glyph(font, ch).is_some() {
+                        continue;
+                    }
+                    let Some((body, bounds)) = self.glyph_with_ink(font, base) else {
+                        continue;
+                    };
+                    let (dx, dy) = if accent == '˛' {
+                        (bounds.bottom_right - ink.top_right, bounds.bottom - ink.top)
+                    } else {
+                        let gap = ((ink.bottom - ink.top + 1) / 3).max(1);
+                        (
+                            (bounds.left + bounds.right - ink.left - ink.right) / 2,
+                            bounds.top - gap - 1 - ink.bottom,
+                        )
+                    };
+                    let mut mark = mark;
+                    mark.offset[0] += dx as f32;
+                    mark.offset[1] += dy as f32;
+                    self.accented.insert(
+                        (font, ch),
+                        Letter {
+                            base,
+                            body,
+                            accent: Some(mark),
+                        },
+                    );
+                }
+            }
+        }
+    }
+
+    pub fn letter(&self, font: u16, cluster: &str) -> Option<Letter> {
+        let mut chars = cluster.chars();
+        let mut ch = chars.next()?;
+        if let Some(mark) = chars.next() {
+            if chars.next().is_some() {
+                return None;
+            }
+            let (_, _, bases, letters) = POLISH_ACCENTS
+                .iter()
+                .find(|(_, combining, _, _)| *combining == mark)?;
+            ch = bases
+                .chars()
+                .zip(letters.chars())
+                .find(|(base, _)| *base == ch)?
+                .1;
+        }
+        self.accented.get(&(font, ch)).copied().or_else(|| {
+            self.glyph(font, ch).map(|body| Letter {
+                base: ch,
+                body,
+                accent: None,
+            })
+        })
     }
 
     pub fn kern(&self, font: u16, prev: char, ch: char) -> f32 {
@@ -160,6 +286,7 @@ pub(super) mod tests {
             [
                 ((36, 'A' as u16), [0, 0, 4, 4], 3.),
                 ((36, 'V' as u16), [4, 0, 4, 4], 4.),
+                ((36, '˛' as u16), [8, 0, 4, 4], 3.),
                 ((FACE | 1, 'b' as u16), [8, 0, 4, 4], 5.),
                 ((FACE | 5, 'c' as u16), [8, 0, 4, 4], 5.),
                 ((36, 'X' as u16), [14, 6, 4, 4], 9.),

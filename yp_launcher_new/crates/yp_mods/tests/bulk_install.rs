@@ -1,16 +1,34 @@
 mod support;
 
+use std::fs;
 use std::path::{Path, PathBuf};
 
-use support::{dir_names, mod_dir, put_bytes, staging, temp};
+use support::{dir_names, install_with, mod_dir, put_bytes, staging, temp};
 use yp_core::{CancelToken, GamePaths, NoProgress};
 use yp_mods::bulk::{find_archives, install_archive, install_auto_named};
-use yp_mods::{DropRejection, InstallFailure, InstallResult};
+use yp_mods::bundled::SIDECAR_NAME;
+use yp_mods::{DropRejection, InstallFailure, InstallRequest, InstallResult};
 
 fn weapon_drop(root: &Path, name: &str) -> PathBuf {
     let drop = root.join(name);
     put_bytes(&drop, "data/wp/wp0100.dat", 8, 1);
     drop
+}
+
+fn versioned_drop(root: &Path, name: &str, version: Option<&str>, fill: u8) -> PathBuf {
+    let drop = weapon_drop(root, name);
+    put_bytes(&drop, "data/wp/wp0100.dat", 8, fill);
+    let version = version.map(|version| format!("version = \"{version}\"\n"));
+    fs::write(
+        drop.join("mod.toml"),
+        format!("id = \"blade\"\n{}", version.unwrap_or_default()),
+    )
+    .unwrap();
+    drop
+}
+
+fn wp0100(game_dir: &Path, id: &str) -> Vec<u8> {
+    fs::read(mod_dir(game_dir, id).join("data").join("wp").join("wp0100.dat")).unwrap()
 }
 
 fn auto_named(game_dir: &Path, source: &Path, base_name: &str) -> InstallResult {
@@ -113,9 +131,9 @@ fn gives_up_after_the_last_allowed_suffix() {
     let drops = temp("yp_bulk_full_");
     let game_dir = temp("yp_bulk_full_g_");
     let mods = GamePaths::new(game_dir.path()).mods_dir();
-    std::fs::create_dir_all(mods.join("pack")).unwrap();
+    fs::create_dir_all(mods.join("pack")).unwrap();
     for suffix in 2..=98 {
-        std::fs::create_dir_all(mods.join(format!("pack_{suffix}"))).unwrap();
+        fs::create_dir_all(mods.join(format!("pack_{suffix}"))).unwrap();
     }
     let drop = weapon_drop(drops.path(), "drop");
 
@@ -153,7 +171,7 @@ fn other_failures_are_returned_without_retrying() {
 fn bulk_install_of_a_plain_mod_uses_the_auto_naming() {
     let drops = temp("yp_bulk_plain_");
     let game_dir = temp("yp_bulk_plain_g_");
-    std::fs::create_dir_all(GamePaths::new(game_dir.path()).mods_dir().join("blade")).unwrap();
+    fs::create_dir_all(GamePaths::new(game_dir.path()).mods_dir().join("blade")).unwrap();
 
     let installed = bulk(game_dir.path(), &weapon_drop(drops.path(), "drop"), "Blade").unwrap();
 
@@ -205,4 +223,119 @@ fn a_cancelled_bulk_install_reports_cancellation() {
 
     assert_eq!(result, Err(InstallFailure::Cancelled));
     assert!(!GamePaths::new(game_dir.path()).mods_dir().exists());
+}
+
+#[test]
+fn bulk_updates_the_same_mod_only_when_the_new_version_is_newer() {
+    let drops = temp("yp_bulk_update_");
+    let game_dir = temp("yp_bulk_update_g_");
+    let game = GamePaths::new(game_dir.path());
+
+    let first = auto_named(
+        game_dir.path(),
+        &versioned_drop(drops.path(), "v1", Some("1.0"), 1),
+        "Blade Archive",
+    )
+    .unwrap();
+    assert_eq!(first.id, "blade_archive");
+    assert!(!first.replaced);
+
+    let updated = auto_named(
+        game_dir.path(),
+        &versioned_drop(drops.path(), "v2", Some("1.1"), 2),
+        "Blade v2",
+    )
+    .unwrap();
+    assert_eq!(updated.id, "blade_archive");
+    assert!(updated.replaced);
+    assert_eq!(dir_names(&game.mods_dir()), vec!["blade_archive"]);
+    assert_eq!(wp0100(game_dir.path(), "blade_archive"), vec![2; 8]);
+    assert!(dir_names(&game.scoped_temp_root()).is_empty());
+
+    let id = "blade_archive".to_owned();
+    assert_eq!(
+        auto_named(
+            game_dir.path(),
+            &versioned_drop(drops.path(), "same", Some("v1.1.0"), 3),
+            "Blade"
+        ),
+        Err(InstallFailure::UpToDate {
+            id: id.clone(),
+            version: "1.1".to_owned()
+        })
+    );
+    assert_eq!(
+        auto_named(
+            game_dir.path(),
+            &versioned_drop(drops.path(), "old", Some("0.9"), 4),
+            "Blade"
+        ),
+        Err(InstallFailure::NewerInstalled {
+            id: id.clone(),
+            version: "1.1".to_owned()
+        })
+    );
+    assert_eq!(
+        auto_named(
+            game_dir.path(),
+            &versioned_drop(drops.path(), "unknown", None, 5),
+            "Blade"
+        ),
+        Err(InstallFailure::AlreadyInstalled { id })
+    );
+    assert_eq!(dir_names(&game.mods_dir()), vec!["blade_archive"]);
+    assert_eq!(wp0100(game_dir.path(), "blade_archive"), vec![2; 8]);
+}
+
+#[test]
+fn an_explicit_replace_keeps_the_folder_name_and_its_bookkeeping() {
+    let drops = temp("yp_replace_");
+    let game_dir = temp("yp_replace_g_");
+    let game = GamePaths::new(game_dir.path());
+    let first = install_with(
+        game_dir.path(),
+        &versioned_drop(drops.path(), "v1", Some("1.0"), 1),
+        &InstallRequest::named("Cool"),
+    )
+    .unwrap();
+    assert_eq!(first.id, "cool");
+    fs::write(mod_dir(game_dir.path(), "cool").join(SIDECAR_NAME), r#"{"packs":["p"]}"#)
+        .unwrap();
+
+    let replaced = install_with(
+        game_dir.path(),
+        &versioned_drop(drops.path(), "v0", Some("0.5"), 7),
+        &InstallRequest::named("Something Else").replacing("cool"),
+    )
+    .unwrap();
+
+    assert_eq!(replaced.id, "cool");
+    assert!(replaced.replaced);
+    assert_eq!(dir_names(&game.mods_dir()), vec!["cool"]);
+    assert_eq!(wp0100(game_dir.path(), "cool"), vec![7; 8]);
+    assert!(mod_dir(game_dir.path(), "cool").join(SIDECAR_NAME).is_file());
+    assert!(dir_names(&game.scoped_temp_root()).is_empty());
+}
+
+#[test]
+fn a_plugin_only_mod_installs_as_a_native_mod() {
+    let drops = temp("yp_plugin_only_");
+    let game_dir = temp("yp_plugin_only_g_");
+    let drop = drops.path().join("lifesteal");
+    put_bytes(&drop, "bin/lifesteal.dll", 4, 0);
+    fs::write(
+        drop.join("mod.toml"),
+        "id = \"lifesteal\"\nplugin = \"bin/lifesteal.dll\"\n",
+    )
+    .unwrap();
+
+    let installed = install_with(game_dir.path(), &drop, &InstallRequest::default()).unwrap();
+
+    assert_eq!(installed.id, "lifesteal");
+    assert!(
+        mod_dir(game_dir.path(), "lifesteal")
+            .join("bin")
+            .join("lifesteal.dll")
+            .is_file()
+    );
 }

@@ -8,7 +8,7 @@ Alongside its instructions, a list carries a handful of values.
    ┌─ HAP ───────────────────────────────────────┐
    │  name       "bridge robot"                  │
    │  comment    "for the desert quest"          │
-   │  owner      "vluurie"                       │
+   │  owner      "mod_author"                    │
    │  priority   0                               │
    │  group      q900/REQ                        │
    │                                             │
@@ -85,25 +85,25 @@ would have to be kept in step by hand.
 
 ## Nested groups
 
-Groups sit inside other groups, so they form a tree. The resistance camp in the original
-game looks like this, with the scene states each group waits for written next to it:
+Groups sit inside other groups, so they form a tree. For example, a camp hub can split its
+groups by scene state like this:
 
 ```
-   Resistance Camp
-    ├─ Dying NPCs           on while RC_NPCLayout_dieNPC or RC_NPCLayout_noNPC is set
-    ├─ Surviving NPCs       on while RC_NPCLayout_noNPC is set
-    ├─ room lock command    on while RC_onRoom is set
-    ├─ resistance leader    on while q910/RUN is set
-    ├─ jukebox              on while StopJukeBox or Serious_RC is set
-    ├─ novel terminal       on while neither AneMemory_Lock nor AneMemory_Unlock is set
-    ├─ q720 flowers         on while none of q720/FIN, q720/CLR, q720/DONE is set
+   Camp Hub
+    ├─ Injured NPCs         on while camp_state_a or camp_state_b is set
+    ├─ Active NPCs          on while camp_state_b is set
+    ├─ room lock command    on while camp_room_open is set
+    ├─ camp leader          on while q990/RUN_1 is set
+    ├─ jukebox              on while stop_jukebox or camp_alert is set
+    ├─ archive terminal     on while neither terminal_lock nor terminal_open is set
+    ├─ garden quest         on while none of q991/FIN, q991/CLR, q991/DONE is set
     ├─ Warehouse
     └─ ladder
 ```
 
-Each group watches its own scene states, in its own direction. Setting `q910/RUN` switches on
-the resistance leader and nothing else, and the jukebox is unaffected by anything the flowers
-do.
+Each group watches its own scene states, in its own direction. Setting `q990/RUN_1` switches on
+the camp leader and nothing else, and the jukebox is unaffected by anything the garden quest
+does.
 
 Warehouse and ladder carry no scene states at all. Those are pure folders, there to keep
 related lists together.
@@ -151,18 +151,17 @@ written by hand.
 turn it on: a [SendCommand](SendCommand.md) aimed at the list, with `ENABLE` as the command.
 `DISABLE` switches it off again, and `RESET` sends it back to its first line.
 
-The background airship from the [ConditionBlock](ConditionBlock.md) pages ends exactly this
-way. The last line of its own list sends `DISABLE` to the list it sits in:
+For example, the last line of a one-shot list can send `DISABLE` to the list it sits in:
 
 ```xml
 <action>
 	<code str="SendCommand">0xa10e3dbc</code>
-	<name eng="Send command_airship disabled">コマンド送信_飛行船無効</name>
-	<id>0xdf2240e</id>
+	<name>example_disable_list</name>
+	<id>0x1000001f</id>
 	<attribute>0x0</attribute>
 	<puid>
 		<code str="hap::Hap">0x66a261b7</code>
-		<id>0x9b2cf837</id>
+		<id>0x10000100</id>
 	</puid>
 	<command>
 		<label>DISABLE</label>

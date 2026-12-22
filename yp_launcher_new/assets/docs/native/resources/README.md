@@ -2,6 +2,10 @@
 
 ## Vanilla id catalogs
 
+- [entity_classes.md](entity_classes.md) - plain-English map from characters,
+  bosses, NPCs, Pods, animals, and world objects (2B, 9S, A2, Emil, Pascal,
+  weapons, chests, camera) to `eObj` ids, `nierbindings` classes,
+  `nams_sdk::entities` aliases, and `gameext` modules.
 - [vanilla_item_ids.md](vanilla_item_ids.md) - all vanilla item ids and
   their human-readable names, grouped by category.
 - [vanilla_weapon_ids.md](vanilla_weapon_ids.md) - vanilla weapon
@@ -42,6 +46,6 @@
 
 ## Effect rule paths
 
-- [effect_paths.md](effect_paths.md) - the 19 valid `path` values for
-  `[effect.<name>]` rules, grouped by op (multipliers / flags / dodge
-  tuning).
+- [effect_paths.md](effect_paths.md) - all 27 valid effect rule `path`
+  values (multipliers, additions, switches, dodge tuning, flashlight
+  rules) plus the kept resource path (`player.flashlight.charge`).

@@ -16,8 +16,8 @@ fn english_and_german_split_one_from_other() {
 }
 
 #[test]
-fn chinese_and_thai_only_have_other() {
-    for locale in [Locale::Zh, Locale::Th] {
+fn chinese_thai_and_japanese_only_have_other() {
+    for locale in [Locale::Zh, Locale::Th, Locale::Ja] {
         for n in [0, 1, 2, 5, 21] {
             assert_eq!(category(locale, n), PluralCategory::Other);
         }
@@ -53,12 +53,29 @@ fn one_category_acts_as_exactly_one_like_flutter_intl() {
 }
 
 #[test]
-fn few_and_many_fall_back_to_other_in_supported_locales() {
+fn few_and_many_fall_back_to_other_in_locales_without_these_forms() {
     let source = "{n, plural, few{few} many{many} other{other}}";
-    for locale in Locale::ALL {
+    for locale in Locale::ALL
+        .into_iter()
+        .filter(|locale| *locale != Locale::Pl)
+    {
         for n in [0, 1, 3, 11, 25] {
             assert_eq!(pick(source, locale, n), "other");
         }
+    }
+}
+
+#[test]
+fn polish_integer_plurals_distinguish_few_from_many() {
+    let strings = Strings::for_locale(Locale::Pl);
+    for n in [-1, 1] {
+        assert_eq!(strings.mod_count_files(n), format!("{n} plik"));
+    }
+    for n in [-22, 2, 3, 4, 22, 24, 102, 124] {
+        assert_eq!(strings.mod_count_files(n), format!("{n} pliki"));
+    }
+    for n in [i64::MIN, -12, 0, 5, 11, 12, 13, 14, 21, 25, 101, 112, 114] {
+        assert_eq!(strings.mod_count_files(n), format!("{n} plików"));
     }
 }
 

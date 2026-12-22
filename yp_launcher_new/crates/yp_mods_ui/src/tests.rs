@@ -1,4 +1,5 @@
 use std::cell::RefCell;
+use std::fs;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Duration;
@@ -418,7 +419,7 @@ fn selection_follows_navigation_requests_and_drops_removed_mods(cx: &mut TestApp
     drop(reloading);
     assert_eq!(selected(&view, cx).as_deref(), Some("late_arrival"));
 
-    std::fs::remove_dir_all(sandbox.mod_dir("late_arrival")).unwrap();
+    fs::remove_dir_all(sandbox.mod_dir("late_arrival")).unwrap();
     let reloading = stores.mods.update(cx, |mods, cx| mods.reload(cx));
     settle(cx);
     drop(reloading);
@@ -450,7 +451,7 @@ fn a_filtered_library_keeps_the_selection_clear_until_the_next_search(cx: &mut T
     view.update_in(cx, |view, window, cx| view.set_filter("shared", window, cx));
     settle(cx);
 
-    std::fs::remove_dir_all(sandbox.mod_dir("first")).unwrap();
+    fs::remove_dir_all(sandbox.mod_dir("first")).unwrap();
     let reload = stores.mods.update(cx, |mods, cx| mods.reload(cx));
     settle(cx);
     drop(reload);
@@ -558,7 +559,7 @@ fn camera_sliders_save_into_the_mod_after_a_short_pause(cx: &mut TestAppContext)
     });
     cx.executor().advance_clock(Duration::from_millis(200));
     cx.run_until_parked();
-    let saved = std::fs::read_to_string(
+    let saved = fs::read_to_string(
         sandbox
             .mod_dir("bunker_free_cam")
             .join("entities")
@@ -678,6 +679,12 @@ async fn a_data_drop_asks_for_a_name_then_shows_the_outfit_guide_once(cx: &mut T
     cx.run_until_parked();
     assert!(has_modal(cx));
     assert_eq!(mod_ids(&stores, cx), vec![first.clone()]);
+    let copy = cx
+        .debug_bounds("mods-update-copy")
+        .expect("a same-name mod can be installed as a copy");
+    cx.simulate_click(copy.center(), Default::default());
+    cx.run_until_parked();
+    assert!(has_modal(cx));
     cx.simulate_input("Kimono Two");
     cx.simulate_keystrokes("enter");
     let report = installing.await;
@@ -686,6 +693,24 @@ async fn a_data_drop_asks_for_a_name_then_shows_the_outfit_guide_once(cx: &mut T
     assert_ne!(report.installed[0], first);
     assert_eq!(mod_ids(&stores, cx).len(), 2);
     assert!(!has_modal(cx));
+
+    let source = sandbox.write_outfit_drop("kimono_wax");
+    let installing = start_install(guided(vec![source]), cx);
+    cx.simulate_input("Kimono");
+    cx.simulate_keystrokes("enter");
+    cx.run_until_parked();
+    assert!(has_modal(cx));
+    cx.simulate_keystrokes("enter");
+    let report = installing.await;
+    settle(cx);
+    assert_eq!(report.installed, vec![first.clone()]);
+    assert_eq!(mod_ids(&stores, cx).len(), 2);
+    assert!(was_told(
+        &stores,
+        Msg::ModsUiUpdated { id: first.clone() },
+        Severity::Success,
+        cx
+    ));
 
     let source = sandbox.write_outfit_drop("kimono_wax");
     let installing = start_install(guided(vec![source.clone()]), cx);
@@ -736,6 +761,69 @@ async fn a_pack_with_variants_asks_which_ones_and_installs_each(cx: &mut TestApp
     let report = installing.await;
     assert!(report.cancelled);
     assert_eq!(mod_ids(&stores, cx).len(), 2);
+
+    let before = mod_ids(&stores, cx);
+    let source = sandbox.write_variant_drop("dress_pack", &["Red", "Blue"]);
+    let installing = start_install(guided(vec![source]), cx);
+    cx.simulate_keystrokes("enter");
+    cx.run_until_parked();
+    cx.simulate_input("Dress");
+    cx.simulate_keystrokes("enter");
+    cx.run_until_parked();
+    assert!(has_modal(cx));
+    cx.simulate_keystrokes("enter");
+    let report = installing.await;
+    settle(cx);
+    assert_eq!(report.installed.len(), 2, "{report:?}");
+    assert_eq!(mod_ids(&stores, cx), before);
+}
+
+#[gpui::test]
+async fn a_newer_drop_of_an_installed_mod_updates_it_in_place(cx: &mut TestAppContext) {
+    let sandbox = Sandbox::new();
+    let stores = boot(&sandbox, cx);
+    let (_view, cx) = open_tab::<ModsView>(TabId::Mods, cx);
+    let versioned = |name: &str, version: &str| {
+        let source = sandbox.write_native_drop(name, "bunker_thing");
+        fs::write(
+            source.join("mod.toml"),
+            format!("id = \"bunker_thing\"\nversion = \"{version}\"\n"),
+        )
+        .unwrap();
+        source
+    };
+    let installed_manifest =
+        || fs::read_to_string(sandbox.mod_dir("bunker_thing").join("mod.toml")).unwrap();
+
+    let report = start_install(guided(vec![versioned("Bunker v1", "1.0")]), cx).await;
+    settle(cx);
+    assert_eq!(report.installed, vec!["bunker_thing".to_owned()]);
+
+    let installing = start_install(guided(vec![versioned("Bunker v2", "1.1")]), cx);
+    assert!(has_modal(cx));
+    assert!(cx.debug_bounds("mods-update-copy").is_none());
+    cx.simulate_keystrokes("enter");
+    let report = installing.await;
+    settle(cx);
+    assert_eq!(report.installed, vec!["bunker_thing".to_owned()]);
+    assert_eq!(mod_ids(&stores, cx), vec!["bunker_thing".to_owned()]);
+    assert!(installed_manifest().contains("1.1"));
+    assert!(was_told(
+        &stores,
+        Msg::ModsUiUpdated {
+            id: "bunker_thing".to_owned()
+        },
+        Severity::Success,
+        cx
+    ));
+
+    let installing = start_install(guided(vec![versioned("Bunker v0", "0.9")]), cx);
+    assert!(has_modal(cx));
+    cx.simulate_keystrokes("escape");
+    let report = installing.await;
+    settle(cx);
+    assert!(report.cancelled);
+    assert!(installed_manifest().contains("1.1"));
 }
 
 #[gpui::test]
@@ -767,7 +855,7 @@ async fn bulk_and_loose_installs_report_empty_folders_and_install_real_ones(
     ));
 
     let empty = sandbox.drop_dir("empty_folder");
-    std::fs::create_dir_all(&empty).unwrap();
+    fs::create_dir_all(&empty).unwrap();
     let installing = cx.update(|window, cx| install::run_loose_folder(empty, window, cx));
     cx.run_until_parked();
     let report = installing.await;
@@ -781,9 +869,9 @@ async fn bulk_and_loose_installs_report_empty_folders_and_install_real_ones(
     ));
 
     let loose = sandbox.drop_dir("my_outfit");
-    std::fs::create_dir_all(&loose).unwrap();
-    std::fs::write(loose.join("pl000d.dat"), [0u8; 32]).unwrap();
-    std::fs::write(loose.join("pl000d.dtt"), [0u8; 32]).unwrap();
+    fs::create_dir_all(&loose).unwrap();
+    fs::write(loose.join("pl000d.dat"), [0u8; 32]).unwrap();
+    fs::write(loose.join("pl000d.dtt"), [0u8; 32]).unwrap();
     let installing = cx.update(|window, cx| install::run_loose_folder(loose, window, cx));
     cx.run_until_parked();
     let report = installing.await;
@@ -812,11 +900,11 @@ async fn loose_files_dropped_together_become_one_named_mod(cx: &mut TestAppConte
     let (_view, cx) = open_tab::<ModsView>(TabId::Mods, cx);
 
     let folder = sandbox.drop_dir("desktop");
-    std::fs::create_dir_all(&folder).unwrap();
+    fs::create_dir_all(&folder).unwrap();
     let dat = folder.join("pl000d.dat");
     let dtt = folder.join("pl000d.dtt");
-    std::fs::write(&dat, [0u8; 32]).unwrap();
-    std::fs::write(&dtt, [0u8; 32]).unwrap();
+    fs::write(&dat, [0u8; 32]).unwrap();
+    fs::write(&dtt, [0u8; 32]).unwrap();
 
     let installing = start_install(guided(vec![dat, dtt]), cx);
     assert!(has_modal(cx));
@@ -1273,7 +1361,7 @@ fn english(cx: &mut VisualTestContext) -> &'static yp_ui::Strings {
 }
 
 fn temp_leftovers(sandbox: &Sandbox) -> usize {
-    std::fs::read_dir(sandbox.game.scoped_temp_root())
+    fs::read_dir(sandbox.game.scoped_temp_root())
         .map(|entries| entries.count())
         .unwrap_or_default()
 }
@@ -1378,7 +1466,7 @@ async fn a_dropped_archive_installs_and_an_unreadable_one_says_why(cx: &mut Test
     let locked = sandbox.write_locked_archive(
         "Locked.zip",
         &[
-            ("mod.toml", b"[mod]\nid = \"locked\"\n"),
+            ("mod.toml", b"id = \"locked\"\n"),
             ("entities/item_one.toml", b"[item]\nid = 1\n"),
         ],
     );
@@ -1498,8 +1586,8 @@ fn install_cutscene_archive(archive: &str, cx: &mut TestAppContext) {
     let movie = sandbox.game.cutscenes_dir().join("From Archive").join("movie");
     for file in ["ev0000.usm", "ev0001.usm", "ev0002.usm"] {
         assert_eq!(
-            std::fs::read(movie.join(file)).unwrap(),
-            std::fs::read(folder.join("movie").join(file)).unwrap(),
+            fs::read(movie.join(file)).unwrap(),
+            fs::read(folder.join("movie").join(file)).unwrap(),
             "{file}"
         );
     }

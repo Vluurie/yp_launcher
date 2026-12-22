@@ -77,13 +77,13 @@ How long to hold on after the list passes, in seconds. Zero means release immedi
 
 Use it to leave a beat between the last enemy dying and the door opening.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="MultiConditionBlock">0xe58b4e99</code>
-	<name eng="conditional block list">条件ブロックリスト</name>
-	<id>0x98ed784f</id>
+	<name>example_multi_condition</name>
+	<id>0x10000013</id>
 	<attribute>0x8</attribute>
 	<condition>
 		<conditions>
@@ -91,7 +91,7 @@ Use it to leave a beat between the last enemy dying and the door opening.
 			<value>
 				<puid>
 					<code str="hap::Action">0xa6aaf7a4</code>
-					<id>0xc29aedd8</id>
+					<id>0x10000011</id>
 				</puid>
 				<condition>
 					<state>

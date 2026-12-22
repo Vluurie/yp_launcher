@@ -19,6 +19,7 @@ For normal authoring, use the bundle-style files such as
 - [How to make a quest](07_quest.md)
 - [Counters and switches for your quest](23_scenario_variables.md)
 - [Patching vanilla scripts (NPC dialogue, quest hooks)](24_ruby_patches.md)
+- [How to write mod scripts in Ruby (hooks, signals, hotkeys, live reload)](49_mruby_scripts.md)
 - [How to make a mail](08_mail.md)
 - [How to make a reward](09_reward.md)
 - [How to make voice lines](10_voice_lines.md)
@@ -53,6 +54,7 @@ For normal authoring, use the bundle-style files such as
 - [ReShade, 3DMigoto and DLL mods](35_third_party.md)
 - [Load order, default outfits, and reload behavior](20_runtime_configuration.md)
 - [The NAMS save file](43_nams_save_file.md)
+- [How to make a Rust plugin (NAMS SDK)](50_plugin_sdk.md)
 
 ## When things break
 

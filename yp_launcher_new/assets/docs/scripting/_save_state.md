@@ -137,9 +137,9 @@ and the marks follow:
 
 ```xml
 <value>
-	<id>0x96403d63</id>
+	<id>0x10000030</id>
 	<location>
-		<position>220.18 -1.11 -383.09</position>
+		<position>100 0 200</position>
 	</location>
 	<objId>ba2014</objId>
 	<param>
@@ -154,8 +154,8 @@ and the marks follow:
 ```
 
 `ba2014`, `ba2015` and `ba2016` are the containers, `it0000` is a loose pickup. The
-`ItemTable` body is an index into the drop tables; the values used by the original content
-run from `0xa00` to `0xa53`.
+`ItemTable` body is an index into the drop tables; built-in table indices run from `0xa00` to
+`0xa53`.
 
 ## What is not established
 

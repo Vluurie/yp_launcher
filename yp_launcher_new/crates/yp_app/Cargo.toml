@@ -9,7 +9,7 @@ name = "YoRHa-Protocol-Launcher"
 path = "src/main.rs"
 
 [features]
-default = ["settings", "mods"]
+default = ["settings", "mods", "docs", "embedded-docs"]
 settings = ["dep:yp_settings_ui"]
 mods = ["dep:yp_mods_ui", "dep:yp_docs_ui"]
 docs = ["dep:yp_docs_ui", "yp_docs_ui/library", "yp_ui/docs-library"]

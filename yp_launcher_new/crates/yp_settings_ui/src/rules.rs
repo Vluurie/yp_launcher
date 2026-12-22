@@ -24,6 +24,8 @@ pub const HIGH_GRIDS_ROOMS: [(u32, &str); 10] = [
 #[derive(Debug, Clone, PartialEq)]
 pub enum ColumnKind {
     Hex,
+    Float,
+    FloatList { length: usize },
     Text,
     Choice { options: Vec<i64>, hex: bool },
 }
@@ -34,6 +36,8 @@ pub struct RuleColumn {
     pub label: SharedString,
     pub kind: ColumnKind,
     pub fallback: Json,
+    pub optional: bool,
+    pub description: Option<SharedString>,
 }
 
 impl RuleColumn {
@@ -43,6 +47,8 @@ impl RuleColumn {
             label: label.into(),
             kind: ColumnKind::Hex,
             fallback: Json::from(fallback),
+            optional: false,
+            description: None,
         }
     }
 
@@ -52,6 +58,8 @@ impl RuleColumn {
             label: label.into(),
             kind: ColumnKind::Text,
             fallback: Json::String(String::new()),
+            optional: false,
+            description: None,
         }
     }
 
@@ -69,6 +77,8 @@ impl RuleColumn {
                 hex: false,
             },
             fallback: Json::from(fallback),
+            optional: false,
+            description: None,
         }
     }
 
@@ -83,6 +93,8 @@ impl RuleColumn {
             label: label.into(),
             kind: ColumnKind::Choice { options, hex: true },
             fallback: Json::from(fallback),
+            optional: false,
+            description: None,
         }
     }
 
@@ -92,6 +104,35 @@ impl RuleColumn {
             label: label.into(),
             kind: ColumnKind::Text,
             fallback: Json::String(String::new()),
+            optional: false,
+            description: None,
+        }
+    }
+
+    pub fn float_owned(key: &str, label: impl Into<SharedString>, fallback: f64) -> Self {
+        Self {
+            key: SharedString::from(key.to_owned()),
+            label: label.into(),
+            kind: ColumnKind::Float,
+            fallback: Json::from(fallback),
+            optional: false,
+            description: None,
+        }
+    }
+
+    pub fn float_list_owned(
+        key: &str,
+        label: impl Into<SharedString>,
+        length: usize,
+        fallback: f64,
+    ) -> Self {
+        Self {
+            key: SharedString::from(key.to_owned()),
+            label: label.into(),
+            kind: ColumnKind::FloatList { length },
+            fallback: Json::Array(vec![Json::from(fallback); length]),
+            optional: false,
+            description: None,
         }
     }
 
@@ -101,6 +142,8 @@ impl RuleColumn {
             label: label.into(),
             kind: ColumnKind::Choice { options, hex: false },
             fallback: Json::from(fallback),
+            optional: false,
+            description: None,
         }
     }
 
@@ -112,12 +155,15 @@ impl RuleColumn {
             label: label.into(),
             kind: ColumnKind::Choice { options, hex: true },
             fallback: Json::from(fallback),
+            optional: false,
+            description: None,
         }
     }
 
     fn weight(&self) -> f32 {
         match self.kind {
             ColumnKind::Text => 2.,
+            ColumnKind::FloatList { .. } => 3.,
             _ => 1.,
         }
     }
@@ -132,6 +178,16 @@ pub fn infer_columns(rules: &[Json]) -> Vec<RuleColumn> {
             }
             let (kind, fallback) = match value {
                 Json::String(_) => (ColumnKind::Text, Json::String(String::new())),
+                Json::Array(items) => {
+                    let length = items.len().max(1);
+                    (
+                        ColumnKind::FloatList { length },
+                        Json::Array(vec![Json::from(1.0); length]),
+                    )
+                }
+                Json::Number(number) if number.is_f64() && !number.is_i64() => {
+                    (ColumnKind::Float, Json::from(0.0))
+                }
                 _ => (ColumnKind::Hex, Json::from(0)),
             };
             columns.push(RuleColumn {
@@ -139,6 +195,8 @@ pub fn infer_columns(rules: &[Json]) -> Vec<RuleColumn> {
                 label: SharedString::from(key.clone()),
                 kind,
                 fallback,
+                optional: false,
+                description: None,
             });
         }
     }
@@ -164,7 +222,11 @@ fn into_values(rows: Vec<Map<String, Json>>) -> Vec<Json> {
 pub fn with_cell(rules: &[Json], index: usize, key: &str, value: Json) -> Vec<Json> {
     let mut rows = normalized(rules);
     if let Some(row) = rows.get_mut(index) {
-        row.insert(key.to_owned(), value);
+        if value.is_null() {
+            row.remove(key);
+        } else {
+            row.insert(key.to_owned(), value);
+        }
     }
     into_values(rows)
 }
@@ -174,6 +236,7 @@ pub fn with_added(rules: &[Json], columns: &[RuleColumn]) -> Vec<Json> {
     rows.push(
         columns
             .iter()
+            .filter(|column| !column.optional)
             .map(|column| (column.key.to_string(), column.fallback.clone()))
             .collect(),
     );
@@ -197,6 +260,21 @@ pub fn int_from(raw: Option<&Json>, fallback: i64) -> i64 {
         Some(Json::String(text)) => text.trim().parse().unwrap_or(fallback),
         _ => fallback,
     }
+}
+
+pub fn float_from(raw: Option<&Json>, fallback: f64) -> f64 {
+    match raw {
+        Some(Json::Number(number)) => number.as_f64().unwrap_or(fallback),
+        Some(Json::String(text)) => text.trim().parse().unwrap_or(fallback),
+        _ => fallback,
+    }
+}
+
+pub fn float_list_from(raw: Option<&Json>, length: usize, fallback: f64) -> Vec<f64> {
+    let items = raw.and_then(Json::as_array);
+    (0..length)
+        .map(|i| float_from(items.and_then(|arr| arr.get(i)), fallback))
+        .collect()
 }
 
 pub fn hex_label(value: i64) -> String {
@@ -363,6 +441,111 @@ impl RulesEditor {
     }
 }
 
+fn render_control(
+    cell_id: ElementId,
+    column: &RuleColumn,
+    row: &Map<String, Json>,
+    emit: std::rc::Rc<dyn Fn(Json, &mut Window, &mut App)>,
+) -> AnyElement {
+    match &column.kind {
+        ColumnKind::Text => {
+            let value = row
+                .get(column.key.as_ref())
+                .and_then(Json::as_str)
+                .map(str::to_owned)
+                .unwrap_or_else(|| column.fallback.as_str().unwrap_or_default().to_owned());
+            TextField::new(cell_id, value)
+                .mono()
+                .on_change(move |text, window, cx| emit(Json::String(text.to_owned()), window, cx))
+                .into_any_element()
+        }
+        ColumnKind::Hex => {
+            let fallback = column.fallback.as_i64().unwrap_or_default();
+            let value = int_from(row.get(column.key.as_ref()), fallback);
+            NumberField::new(cell_id, value as f64)
+                .kind(NumberKind::Hex)
+                .width(relative(1.))
+                .on_change(move |value, window, cx| {
+                    emit(Json::from(value.round() as i64), window, cx)
+                })
+                .into_any_element()
+        }
+        ColumnKind::Float => {
+            let fallback = column.fallback.as_f64().unwrap_or_default();
+            let value = float_from(row.get(column.key.as_ref()), fallback);
+            NumberField::new(cell_id, value)
+                .kind(NumberKind::Float { decimals: 2 })
+                .width(relative(1.))
+                .on_change(move |value, window, cx| emit(Json::from(*value), window, cx))
+                .into_any_element()
+        }
+        ColumnKind::FloatList { length } => {
+            let length = *length;
+            let fallback = column
+                .fallback
+                .as_array()
+                .and_then(|arr| arr.first())
+                .and_then(Json::as_f64)
+                .unwrap_or(1.0);
+            let values = float_list_from(row.get(column.key.as_ref()), length, fallback);
+            let mut inputs: Vec<AnyElement> = Vec::with_capacity(length);
+            for slot in 0..length {
+                let slot_values = values.clone();
+                let slot_emit = emit.clone();
+                let slot_id =
+                    ElementId::from((cell_id.clone(), SharedString::from(slot.to_string())));
+                inputs.push(
+                    div()
+                        .flex_1()
+                        .min_w(px(64.))
+                        .child(
+                            NumberField::new(slot_id, values[slot])
+                                .kind(NumberKind::Float { decimals: 2 })
+                                .width(relative(1.))
+                                .on_change(move |next, window, cx| {
+                                    let mut updated = slot_values.clone();
+                                    updated[slot] = *next;
+                                    slot_emit(
+                                        Json::Array(updated.into_iter().map(Json::from).collect()),
+                                        window,
+                                        cx,
+                                    );
+                                }),
+                        )
+                        .into_any_element(),
+                );
+            }
+            h_flex()
+                .w_full()
+                .min_w_0()
+                .gap(px(6.))
+                .children(inputs)
+                .into_any_element()
+        }
+        ColumnKind::Choice { options, hex } => {
+            let fallback = column.fallback.as_i64().unwrap_or_default();
+            let raw = int_from(row.get(column.key.as_ref()), fallback);
+            let value = if options.contains(&raw) {
+                raw
+            } else {
+                options.first().copied().unwrap_or(raw)
+            };
+            let hex = *hex;
+            Select::new(cell_id, option_label(value, hex))
+                .items(
+                    options
+                        .iter()
+                        .map(|option| SelectItem::new(option_label(*option, hex), *option)),
+                )
+                .selected_index(options.iter().position(|option| *option == value))
+                .highlight(true)
+                .full_width()
+                .on_select(move |option: &i64, window, cx| emit(Json::from(*option), window, cx))
+                .into_any_element()
+        }
+    }
+}
+
 impl RenderOnce for RulesEditor {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let strings = cx.t();
@@ -373,6 +556,7 @@ impl RenderOnce for RulesEditor {
         let add_label = SharedString::new_static(strings.grid_rule_add());
         let empty_label = SharedString::new_static(strings.grid_rule_empty());
         let sizes = window.sizes(cx);
+        let card_layout = columns.len() > 4;
         let total_weight: f32 = columns
             .iter()
             .map(RuleColumn::weight)
@@ -381,6 +565,155 @@ impl RenderOnce for RulesEditor {
         let mut rows: Vec<AnyElement> = Vec::with_capacity(rules.len());
         for index in 0..rules.len() {
             let row = row_at(&rules, index);
+            let remove_rules = rules.clone();
+            let remove_sink = sink.clone();
+            let remove = remove_button(ElementId::from((id.clone(), format!("remove-{index}"))), cx)
+                .on_click(move |_, window, cx| {
+                    if let Some(sink) = &remove_sink {
+                        sink(
+                            Json::Array(with_removed(&remove_rules, index)),
+                            window,
+                            cx,
+                        );
+                    }
+                });
+
+            if card_layout {
+                let theme = cx.theme().clone();
+                let mut active_fields: Vec<AnyElement> = Vec::new();
+                let mut available_fields: Vec<AnyElement> = Vec::new();
+                for column in &columns {
+                    let is_set = !column.optional || row.contains_key(column.key.as_ref());
+                    let key = column.key.clone();
+                    let cell_rules = rules.clone();
+                    let cell_sink = sink.clone();
+                    let emit: std::rc::Rc<dyn Fn(Json, &mut Window, &mut App)> =
+                        std::rc::Rc::new(move |value: Json, window: &mut Window, cx: &mut App| {
+                            if let Some(sink) = &cell_sink {
+                                sink(
+                                    Json::Array(with_cell(&cell_rules, index, &key, value)),
+                                    window,
+                                    cx,
+                                );
+                            }
+                        });
+                    if is_set {
+                        let cell_id = ElementId::from((
+                            id.clone(),
+                            SharedString::from(format!("{index}:{}", column.key)),
+                        ));
+                        let control = render_control(cell_id, column, &row, emit.clone());
+                        let is_wide = matches!(column.kind, ColumnKind::FloatList { .. });
+                        let clear_emit = emit.clone();
+                        let header = h_flex()
+                            .w_full()
+                            .justify_between()
+                            .items_center()
+                            .gap(sizes.spacing_xs)
+                            .child(
+                                Label::new(column.label.clone())
+                                    .size(LabelSize::XSmall)
+                                    .color(Color::Muted),
+                            )
+                            .when(column.optional, |this| {
+                                this.child(
+                                    IconButton::new(
+                                        ElementId::from((
+                                            id.clone(),
+                                            SharedString::from(format!(
+                                                "clear-{index}:{}",
+                                                column.key
+                                            )),
+                                        )),
+                                        IconName::Close,
+                                    )
+                                    .icon_size(IconSize::XSmall)
+                                    .icon_color(Color::Muted)
+                                    .size(ButtonSize::Compact)
+                                    .style(ButtonStyle::Transparent)
+                                    .on_click(move |_, window, cx| {
+                                        clear_emit(Json::Null, window, cx)
+                                    }),
+                                )
+                            });
+                        active_fields.push(
+                            v_flex()
+                                .min_w(if is_wide { px(280.) } else { px(160.) })
+                                .when(is_wide, |this| this.w_full())
+                                .when(!is_wide, |this| this.flex_basis(px(180.)).flex_grow_1())
+                                .gap(sizes.spacing_xs)
+                                .child(header)
+                                .child(control)
+                                .into_any_element(),
+                        );
+                    } else {
+                        let fallback = column.fallback.clone();
+                        let mut button = Button::new(
+                            ElementId::from((
+                                id.clone(),
+                                SharedString::from(format!("enable-{index}:{}", column.key)),
+                            )),
+                            column.label.clone(),
+                        )
+                        .start_icon(IconName::Add)
+                        .style(ButtonStyle::Outlined)
+                        .size(ButtonSize::Compact)
+                        .label_size(LabelSize::XSmall)
+                        .on_click(move |_, window, cx| emit(fallback.clone(), window, cx));
+                        if let Some(description) = &column.description {
+                            button = button.tooltip(Tooltip::text(description.clone()));
+                        }
+                        available_fields.push(button.into_any_element());
+                    }
+                }
+                rows.push(
+                    v_flex()
+                        .w_full()
+                        .gap(sizes.spacing_sm)
+                        .mb(sizes.spacing_sm)
+                        .px(sizes.padding_sm)
+                        .py(sizes.spacing_sm)
+                        .rounded(Sizes::ROW_RADIUS)
+                        .border_1()
+                        .border_color(theme.colors.border_light)
+                        .bg(theme.colors.surface_light)
+                        .child(
+                            h_flex()
+                                .w_full()
+                                .justify_between()
+                                .items_center()
+                                .child(
+                                    Label::new(format!("#{}", index + 1))
+                                        .size(LabelSize::XSmall)
+                                        .semibold()
+                                        .color(Color::Secondary),
+                                )
+                                .child(remove),
+                        )
+                        .when(!active_fields.is_empty(), |this| {
+                            this.child(
+                                h_flex()
+                                    .w_full()
+                                    .flex_wrap()
+                                    .items_end()
+                                    .gap(sizes.spacing_md)
+                                    .children(active_fields),
+                            )
+                        })
+                        .when(!available_fields.is_empty(), |this| {
+                            this.child(
+                                h_flex()
+                                    .w_full()
+                                    .flex_wrap()
+                                    .gap(sizes.spacing_xs)
+                                    .children(available_fields),
+                            )
+                        })
+                        .into_any_element(),
+                );
+                continue;
+            }
+
             let mut cells: Vec<AnyElement> = Vec::with_capacity(columns.len());
             for column in &columns {
                 let cell_id = ElementId::from((
@@ -390,66 +723,17 @@ impl RenderOnce for RulesEditor {
                 let key = column.key.clone();
                 let cell_rules = rules.clone();
                 let cell_sink = sink.clone();
-                let emit = move |value: Json, window: &mut Window, cx: &mut App| {
-                    if let Some(sink) = &cell_sink {
-                        sink(
-                            Json::Array(with_cell(&cell_rules, index, &key, value)),
-                            window,
-                            cx,
-                        );
-                    }
-                };
-                let control = match &column.kind {
-                    ColumnKind::Text => {
-                        let value = row
-                            .get(column.key.as_ref())
-                            .and_then(Json::as_str)
-                            .map(str::to_owned)
-                            .unwrap_or_else(|| {
-                                column.fallback.as_str().unwrap_or_default().to_owned()
-                            });
-                        TextField::new(cell_id, value)
-                            .mono()
-                            .on_change(move |text, window, cx| {
-                                emit(Json::String(text.to_owned()), window, cx)
-                            })
-                            .into_any_element()
-                    }
-                    ColumnKind::Hex => {
-                        let fallback = column.fallback.as_i64().unwrap_or_default();
-                        let value = int_from(row.get(column.key.as_ref()), fallback);
-                        NumberField::new(cell_id, value as f64)
-                            .kind(NumberKind::Hex)
-                            .width(relative(1.))
-                            .on_change(move |value, window, cx| {
-                                emit(Json::from(value.round() as i64), window, cx)
-                            })
-                            .into_any_element()
-                    }
-                    ColumnKind::Choice { options, hex } => {
-                        let fallback = column.fallback.as_i64().unwrap_or_default();
-                        let raw = int_from(row.get(column.key.as_ref()), fallback);
-                        let value = if options.contains(&raw) {
-                            raw
-                        } else {
-                            options.first().copied().unwrap_or(raw)
-                        };
-                        let hex = *hex;
-                        Select::new(cell_id, option_label(value, hex))
-                            .items(
-                                options
-                                    .iter()
-                                    .map(|option| SelectItem::new(option_label(*option, hex), *option)),
-                            )
-                            .selected_index(options.iter().position(|option| *option == value))
-                            .highlight(true)
-                            .full_width()
-                            .on_select(move |option: &i64, window, cx| {
-                                emit(Json::from(*option), window, cx)
-                            })
-                            .into_any_element()
-                    }
-                };
+                let emit: std::rc::Rc<dyn Fn(Json, &mut Window, &mut App)> =
+                    std::rc::Rc::new(move |value: Json, window: &mut Window, cx: &mut App| {
+                        if let Some(sink) = &cell_sink {
+                            sink(
+                                Json::Array(with_cell(&cell_rules, index, &key, value)),
+                                window,
+                                cx,
+                            );
+                        }
+                    });
+                let control = render_control(cell_id, column, &row, emit);
                 cells.push(
                     v_flex()
                         .min_w_0()
@@ -466,24 +750,11 @@ impl RenderOnce for RulesEditor {
                         .into_any_element(),
                 );
             }
-            let remove_rules = rules.clone();
-            let remove_sink = sink.clone();
             rows.push(
                 row_frame(window, cx)
                     .items_end()
                     .children(cells)
-                    .child(
-                        remove_button(ElementId::from((id.clone(), format!("remove-{index}"))), cx)
-                            .on_click(move |_, window, cx| {
-                                if let Some(sink) = &remove_sink {
-                                    sink(
-                                        Json::Array(with_removed(&remove_rules, index)),
-                                        window,
-                                        cx,
-                                    );
-                                }
-                            }),
-                    )
+                    .child(remove)
                     .into_any_element(),
             );
         }
@@ -683,6 +954,23 @@ mod tests {
         let row = row_at(&rules, 0);
         assert_eq!(row.get("room"), Some(&Json::from(0x100)));
         assert_eq!(row.get("rings"), Some(&Json::from(1)));
+
+        let mut opt_blur = RuleColumn::float_list_owned("shadow_blur_scale", "Blur", 4, 1.0);
+        opt_blur.optional = true;
+        let opt_rules = with_added(&[], &[opt_blur]);
+        assert!(row_at(&opt_rules, 0).is_empty());
+        let set_blur = with_cell(
+            &opt_rules,
+            0,
+            "shadow_blur_scale",
+            serde_json::json!([1.0, 1.5, 1.0, 1.0]),
+        );
+        assert_eq!(
+            float_list_from(row_at(&set_blur, 0).get("shadow_blur_scale"), 4, 1.0),
+            vec![1.0, 1.5, 1.0, 1.0]
+        );
+        let cleared = with_cell(&set_blur, 0, "shadow_blur_scale", Json::Null);
+        assert!(row_at(&cleared, 0).is_empty());
     }
 
     #[test]

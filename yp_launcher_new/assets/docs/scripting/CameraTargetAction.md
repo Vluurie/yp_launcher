@@ -53,24 +53,24 @@ Pulls the camera in towards the player during the gaze.
 While the gaze runs, the player's camera control is switched off, and switched back on when it
 ends. [Attribute](02_action.md) `0x400` leaves the control with the player instead.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="CameraTargetAction">0x4f925d24</code>
-	<name eng="Camera gaze_for missile gaze">カメラ注視_ミサイル注視用</name>
-	<id>0xc43a0cb3</id>
+	<name>example_camera_target</name>
+	<id>0x10000005</id>
 	<attribute>0x10</attribute>
 	<location>
-		<position>322.176147 -39.931694 958.190613</position>
+		<position>100 10 240</position>
 	</location>
 	<area>
 		<size>1</size>
 		<value>
 			<code str="app::area::BoxArea">0x18cffd98</code>
-			<position>430.805115 -85.980217 829.037964</position>
-			<rotation>0 -0.76 0</rotation>
-			<scale>10.127424 25.671255 5.922655</scale>
+			<position>100 0 200</position>
+			<rotation>0 0 0</rotation>
+			<scale>10 10 10</scale>
 			<points>-1 -1 1 -1 1 1 -1 1</points>
 			<height>1</height>
 		</value>

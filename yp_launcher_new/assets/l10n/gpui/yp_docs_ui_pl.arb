@@ -1,0 +1,49 @@
+{
+  "docsUnavailable": "W tej instalacji brakuje dokumentacji.",
+  "docsPageFailed": "Nie udało się otworzyć strony: {detail}",
+  "@docsPageFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "docsSaveFailed": "Nie udało się zapisać strony: {detail}",
+  "@docsSaveFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "docsSaveShortcut": "Ctrl+S",
+  "docsLinkBroken": "Odnośnik prowadzi do strony, która nie istnieje: {target}",
+  "@docsLinkBroken": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "errWeaponStemUnreadable": "Nazwa pliku nie wskazuje na broń. Oczekiwana nazwa to np. wp0003.",
+  "errWeaponStemLengthMismatch": "Nowa nazwa broni ma inną długość niż poprzednia, więc nie można zmienić nazw plików.",
+  "errWeaponSameStem": "Ta broń jest już w tym slocie.",
+  "outfitBuilderPreviewFailed": "Nie można wyświetlić podglądu modelu. {detail}",
+  "@outfitBuilderPreviewFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "weaponConvertSlot": "Wolny slot",
+  "toolsWeaponConvertNextStep": "Model jest już na miejscu. Aby dodać go jako osobną broń, utwórz ją w kreatorze broni i ustaw obj_id na {objId}.",
+  "@toolsWeaponConvertNextStep": {
+    "placeholders": {
+      "objId": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsOpenWeaponBuilder": "Otwórz kreator broni"
+}

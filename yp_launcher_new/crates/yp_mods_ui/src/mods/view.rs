@@ -8,6 +8,7 @@ use gpui::{
 };
 use yp_mods::camera::{CameraField, CameraFile, CameraSettings};
 use yp_mods::grouping::ModGroupKind;
+use yp_mods::manifest::plugin_names;
 use yp_mods::{InstalledMod, ModKind};
 use yp_state::prelude::*;
 use yp_state::{ModInstallMode, ModInstallRequest, ModsEvent, NavigationEvent, Stores};
@@ -84,6 +85,8 @@ pub struct ModsView {
     pub(crate) previews: Vec<(yp_state::inspector::ArchivePaths, AnyView)>,
     pub(crate) camera: Option<CameraEditor>,
     camera_load: Option<Task<()>>,
+    pub(crate) launcher_plugins: HashSet<String>,
+    plugins_load: Option<Task<()>>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -104,8 +107,14 @@ impl ModsView {
                         this.select(None, cx);
                     }
                     ModsEvent::Changed | ModsEvent::Installed { .. } => {
+                        if let ModsEvent::Installed { ids } = event
+                            && this.selected_id.as_ref().is_some_and(|id| ids.contains(id))
+                        {
+                            this.reload_selected(cx);
+                        }
                         this.resolve_pending_selection(cx);
                         this.drop_missing_selection(cx);
+                        this.load_launcher_plugins(cx);
                     }
                     _ => {}
                 }
@@ -151,10 +160,31 @@ impl ModsView {
             previews: Vec::new(),
             camera: None,
             camera_load: None,
+            launcher_plugins: HashSet::new(),
+            plugins_load: None,
             _subscriptions: subscriptions,
         };
         view.take_navigation_selection(cx);
+        view.load_launcher_plugins(cx);
         view
+    }
+
+    fn load_launcher_plugins(&mut self, cx: &mut Context<Self>) {
+        let dir = cx.env().paths.plugins_dir();
+        self.plugins_load = Some(cx.spawn(async move |this, cx| {
+            let names = cx
+                .background_executor()
+                .spawn(async move { plugin_names(&dir) })
+                .await;
+            this.update(cx, |this, cx| {
+                let names: HashSet<String> = names.into_iter().collect();
+                if this.launcher_plugins != names {
+                    this.launcher_plugins = names;
+                    cx.notify();
+                }
+            })
+            .ok();
+        }));
     }
 
     pub fn selected_id(&self) -> Option<&str> {
@@ -212,6 +242,13 @@ impl ModsView {
         self.detail_scroll.set_offset(gpui::point(px(0.), px(0.)));
         self.load_camera(cx);
         cx.notify();
+    }
+
+    fn reload_selected(&mut self, cx: &mut Context<Self>) {
+        self.previews.clear();
+        self.camera = None;
+        self.camera_load = None;
+        self.load_camera(cx);
     }
 
     fn take_navigation_selection(&mut self, cx: &mut Context<Self>) {

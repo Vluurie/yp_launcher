@@ -23,10 +23,12 @@ never gets combat setup - it floats and does nothing.
 | `0x30400` - `0x305FF` | Spear | `2` |
 | `0x30600` - `0x307FF` | Combat Bracer | `3` |
 
-The `category` field in your weapon TOML must agree with the range
-your `obj_id` falls into - NAMS rejects the weapon at boot if they
-disagree. Each range has ~512 ids; subtracting vanilla and wpmask ids
-leaves at least ~400 free slots per category.
+The `category` field in your weapon TOML should agree with the range
+your `obj_id` falls into. NAMS does not reject a mismatched pair at
+boot, so verify both values yourself (`category` sets the weapon's
+class and default `[effects]` pair, while `obj_id` controls combat
+setup). Each range has 512 ids; subtracting built-in weapon and
+`wpmask` ids leaves over 490 free slots per category.
 
 ## Taken / unavailable
 

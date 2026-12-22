@@ -65,7 +65,6 @@ file that stays does not; that takes effect at the next start.
 - **The field of view stays as it is.** While the field of view plus
   `fov_offset` would be 0° or less, or 180° or more, the offset is left
   out.
-- **During a multiplayer round** the camera settings are not applied.
 
 ## What does each field do?
 

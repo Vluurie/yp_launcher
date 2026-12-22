@@ -169,5 +169,171 @@
         "type": "String"
       }
     }
+  },
+  "modsUiModId": "模组 ID",
+  "modsUiPlugin": "插件",
+  "modsUiNotFound": "未找到",
+  "modsUiPluginMissingTooltip": "mod.toml 指定的插件不是此模组文件夹内的文件，因此 NAMS 不会加载它。",
+  "modsUiNamsMin": "需要 NAMS",
+  "modsUiNamsTooOld": "NAMS 版本过旧",
+  "modsUiNamsTooOldTooltip": "当前安装的是 NAMS {version}，因此 NAMS 不会加载此模组的插件。请更新 NAMS。",
+  "@modsUiNamsTooOldTooltip": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiIssues": "问题反馈",
+  "modsUiSupport": "支持",
+  "modsUiReplacesLabel": "替代",
+  "modsUiStillOn": "仍已启用",
+  "modsUiReplacesActiveTooltip": "此模组用于替代 {id}，但两者都已启用。请关闭 {id}。",
+  "@modsUiReplacesActiveTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiRequiredPluginTooltip": "启动器插件和已启用的模组中都没有此名称的插件。缺少它时，NAMS 会跳过此模组的实体和数据。",
+  "modsUiManifestSkipped": "NAMS 会跳过此模组",
+  "modsUiManifestUnreadable": "mod.toml 不是有效的 TOML。",
+  "modsUiManifestMissingId": "mod.toml 缺少 id。",
+  "modsUiManifestNested": "mod.toml 把字段写在 [mod] 下。NAMS 只读取文件顶层的字段。",
+  "modsUiManifestUnknownKey": "mod.toml 包含 NAMS 无法识别的字段：{key}。",
+  "@modsUiManifestUnknownKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestWrongType": "mod.toml 中 {key} 的类型不正确。",
+  "@modsUiManifestWrongType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManifestDocs": "mod.toml 字段",
+  "modsUiEntities": "实体",
+  "modsUiEntitiesSkipped": "NAMS 不会加载",
+  "modsUiEntityUnreadable": "{file}：不是有效的 TOML 或 JSON",
+  "@modsUiEntityUnreadable": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityExtension": "{file}：NAMS 只读取小写的 .toml 和 .json 扩展名",
+  "@modsUiEntityExtension": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNoKind": "{file}：缺少 \"kind\" 字段",
+  "@modsUiEntityNoKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKind": "{file}：不是实体表：{keys}",
+  "@modsUiEntityNotAKind": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiEntityNotAKindTooltip": "顶层条目必须是以 NAMS 类型命名的表，例如 [[quest]] 或 [music]。",
+  "modsUiUpdateTitle": "更新 {name}？",
+  "@modsUiUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiInstalledTitle": "{name} 已安装",
+  "@modsUiInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiNewerInstalledTitle": "已安装更新版本的 {name}",
+  "@modsUiNewerInstalledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiManyInstalledTitle": "其中一些已安装",
+  "modsUiInstalledVersion": "已安装",
+  "modsUiIncomingVersion": "新",
+  "modsUiNoVersion": "无版本",
+  "modsUiUpdateKeeps": "启用状态、加载顺序、默认服装和自定义名称都会保留。模组文件夹内的改动（例如镜头调整）会被替换。",
+  "modsUiUpdateAction": "更新",
+  "modsUiReinstallAction": "重新安装",
+  "modsUiDowngradeAction": "降级",
+  "modsUiReplaceAction": "替换",
+  "modsUiInstallCopyAction": "作为副本安装",
+  "modsUiUpdated": "已更新：{id}",
+  "@modsUiUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonInUse": "无法替换“{id}”，因为其文件正在使用中。请关闭游戏以及打开了该模组文件的程序，然后重试。",
+  "@modsUiReasonInUse": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonUpToDate": "“{id}” {version} 已安装。",
+  "@modsUiReasonUpToDate": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonNewerInstalled": "已安装更新版本的“{id}”（{version}）。",
+  "@modsUiReasonNewerInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "modsUiReasonAlreadyInstalled": "“{id}”已安装。请单独安装它以进行替换。",
+  "@modsUiReasonAlreadyInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

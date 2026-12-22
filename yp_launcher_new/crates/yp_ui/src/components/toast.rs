@@ -190,14 +190,25 @@ impl ToastStack {
         cx: &App,
         opens_up: bool,
     ) -> Option<gpui::AnyElement> {
-        if !self.has_history() {
-            return None;
-        }
         let (anchor, attach, gap) = if opens_up {
             (Anchor::BottomRight, Anchor::TopRight, -Sizes::MENU_GAP)
         } else {
             (Anchor::TopRight, Anchor::BottomRight, Sizes::MENU_GAP)
         };
+        self.history_button_at(stack, cx, anchor, attach, gap)
+    }
+
+    pub fn history_button_at(
+        &self,
+        stack: WeakEntity<Self>,
+        cx: &App,
+        anchor: Anchor,
+        attach: Anchor,
+        gap: gpui::Pixels,
+    ) -> Option<gpui::AnyElement> {
+        if !self.has_history() {
+            return None;
+        }
         let title = cx.t().toast_history_title();
         Some(PopoverMenu::new("yp-toast-history-popover")
             .with_handle(self.history_view.clone())

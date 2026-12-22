@@ -91,13 +91,13 @@ A command that answers no leaves the action without any state at all.
                         send again next frame
 ```
 
-One from the game:
+For example:
 
 ```
    ┌─ SendCommand ───────────────────────────────┐
    │   attribute  0x418                          │
    │   command    SceneStateSystem.reset         │
-   │   args       PV_NPCLayout_1_2               │
+   │   args       q990/STEP_1                    │
    └─────────────────────────────────────────────┘
 ```
 
@@ -116,11 +116,11 @@ scene state name sets that scene state, and that is what switches on the next gr
    ┌─ SendCommand ───────────────────────────────┐
    │   puid      the scene state system          │
    │   command   SceneStateSystem.set            │
-   │   args      q900/CLR                        │
+   │   args      q990/CLR                        │
    └─────────────────────────────────────────────┘
              │
              ▼
-      scene state q900/CLR is set
+      scene state q990/CLR is set
              │
              ▼
       the group waiting for it switches on
@@ -128,17 +128,17 @@ scene state name sets that scene state, and that is what switches on the next gr
 
 This is the line that moves a quest from one stage to the next.
 
-## A real one from the game
+## Example
 
 ```xml
 <action>
 	<code str="SendCommand">0xa10e3dbc</code>
-	<name eng="Send command (3)">コマンド送信(3)</name>
-	<id>0xe99ad4ff</id>
+	<name>example_send_command</name>
+	<id>0x1000001a</id>
 	<attribute>0x2</attribute>
 	<puid>
 		<code str="app::EntityLayout">0xd8efbb45</code>
-		<id>0x59bf4998</id>
+		<id>0x10000020</id>
 	</puid>
 	<command>
 		<label>HackingEnemy.setMoveSpeedRate</label>

@@ -38,14 +38,13 @@ The group turns its content off. The question is when, and how hard.
 comes on. `0x10` is the same switch read the other way round, and the pair of them is what
 swaps a place from one version to another with a single scene state.
 
-The names in the original game say it directly. This group is off whenever the player is in
-the bunker room:
+For example, this group is off whenever the player is in the bunker room (`0x550`):
 
 ```xml
 <group>
-	<id>0xfcb689f6</id>
-	<name eng="disabled in bunker">バンカーで無効</name>
-	<parent>0x94163e31</parent>
+	<id>0x10000101</id>
+	<name>disabled_in_bunker</name>
+	<parent>0x10000100</parent>
 	<tokens>
 		<size>1</size>
 		<value>
@@ -57,15 +56,15 @@ the bunker room:
 </group>
 ```
 
-And this one pauses its content in six particular rooms:
+And this one pauses its content in two particular rooms:
 
 ```xml
 <group>
-	<id>0x3b7fcae0</id>
-	<name eng="Stop during special stage">特殊ステージ中停止</name>
-	<parent>0x864df678</parent>
+	<id>0x10000102</id>
+	<name>pause_in_special_rooms</name>
+	<parent>0x10000100</parent>
 	<tokens>
-		<size>6</size>
+		<size>2</size>
 		<value>
 			<code str="GlobalRoom">0x5cda8ece</code>
 			<id>0x502</id>
@@ -74,30 +73,14 @@ And this one pauses its content in six particular rooms:
 			<code str="GlobalRoom">0x5cda8ece</code>
 			<id>0x503</id>
 		</value>
-		<value>
-			<code str="GlobalRoom">0x5cda8ece</code>
-			<id>0x530</id>
-		</value>
-		<value>
-			<code str="GlobalRoom">0x5cda8ece</code>
-			<id>0x5a8</id>
-		</value>
-		<value>
-			<code str="GlobalRoom">0x5cda8ece</code>
-			<id>0x5a9</id>
-		</value>
-		<value>
-			<code str="GlobalRoom">0x5cda8ece</code>
-			<id>0x5aa</id>
-		</value>
 	</tokens>
 	<attribute>0x20</attribute>
 </group>
 ```
 
-Several tokens mean *any of them*: one loaded room out of the six is enough.
+Several tokens mean *any of them*: either loaded room is enough.
 
-`0x30` is valid but the original game never uses it.
+`0x30` is valid as well, pausing the group whenever none of its tokens are present.
 
 ## Off and paused are not the same
 
@@ -109,9 +92,8 @@ back, the list continues where it stood, or starts over if the list is marked to
 **Paused** only freezes. Nothing is told anything; when the group comes back, everything
 carries on mid-step as if no time had passed.
 
-That is why the hacking groups in the original game pause (停止) rather than disable: after
-hacking a fight resumes exactly where it was, instead of every enemy announcing its end and
-coming back reset.
+That is why hacking groups pause rather than disable: after hacking, a fight resumes exactly
+where it was instead of every enemy announcing its end and coming back reset.
 
 ## Parents
 

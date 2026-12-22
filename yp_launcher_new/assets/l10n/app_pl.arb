@@ -1,0 +1,2873 @@
+{
+  "@@locale": "pl",
+  "toastHistoryTitle": "Ostatnie komunikaty",
+  "toastHistoryCopy": "Kopiuj komunikaty",
+  "appTitle": "YoRHa Protocol Launcher",
+  "tooltipLauncherSource": "Kod źródłowy programu uruchamiającego",
+  "tooltipGuide": "Poradnik",
+  "tooltipDiscord": "Discord",
+  "themeToggleToNierNew": "Przełącz na nowy motyw NieR",
+  "motionClip": "Animacja",
+  "motionPlay": "Odtwórz animację",
+  "motionPause": "Wstrzymaj animację",
+  "clothPlay": "Uruchom symulację tkanin",
+  "clothPause": "Wstrzymaj symulację tkanin",
+  "menuModelControls": "Sterowanie modelem",
+  "menuReduceMotion": "Ogranicz animacje",
+  "menuAppearance": "Wygląd",
+  "menuInstalledMods": "Zainstalowane mody",
+  "menuInstallMod": "Zainstaluj mod",
+  "menuInstallHelp": "Poradnik instalacji",
+  "menuInstallArchive": "Z archiwum moda…",
+  "menuInstallFolder": "Z folderu moda…",
+  "menuOpenModsDirectory": "Otwórz folder zainstalowanych modów",
+  "menuDropHint": "Upuść tutaj archiwum lub folder moda albo wybierz „Zainstaluj mod”.",
+  "menuModActions": "Zarządzanie modami",
+  "menuSupport": "Pomoc",
+  "menuGameInstallation": "Instalacja gry",
+  "menuGameStatus": "Stan gry",
+  "menuFilteredModCount": "{shown} z {total}",
+  "@menuFilteredModCount": {
+    "placeholders": {
+      "shown": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "statusReShadeDetected": "Wykryto ReShade",
+  "statusReShadeAbsent": "Brak ReShade",
+  "menuGameSettings": "Ustawienia gry",
+  "menuGraphics": "Grafika",
+  "menuBrowseSections": "Przeglądaj sekcje",
+  "menuResources": "Zasoby",
+  "menuTextSize": "Rozmiar tekstu",
+  "menuIconActions": "Operacje na ikonach",
+  "menuModelArchive": "Archiwum modeli",
+  "menuModels": "Modele",
+  "menuChooseModel": "Wybierz model do obejrzenia.",
+  "menuSelect": "Wybierz",
+  "menuRotate": "Obróć",
+  "menuEquipment": "Zmień ekwipunek",
+  "menuEnabled": "Włączone",
+  "menuChangeInstallation": "Zmień folder instalacji gry",
+  "menuLibrary": "Biblioteka",
+  "lodSearchSettings": "Szukaj w ustawieniach grafiki…",
+  "lodCategories": "Wszystkie kategorie",
+  "lodNoSettings": "Brak ustawień pasujących do wyszukiwania.",
+  "lodSettingsCount": "{count, plural, one{{count} ustawienie} few{{count} ustawienia} many{{count} ustawień} other{{count} ustawienia}}",
+  "@lodSettingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "themeToggleToNier": "Przełącz na motyw NieR",
+  "themeToggleToDark": "Przełącz na ciemny motyw",
+  "tooltipLanguage": "Język",
+  "languageSupportNotice": "Tłumaczenia tworzy społeczność lub powstają one automatycznie, dlatego mogą zawierać błędy. Zespół projektu udziela pomocy wyłącznie w języku angielskim. Pytania prosimy zadawać po angielsku.",
+  "tooltipCopyCommand": "Skopiuj polecenie NAMS do schowka. Możesz je wkleić w terminalu, aby ręcznie uruchomić grę.",
+  "notificationCommandCopied": "Skopiowano polecenie uruchomienia. Wklej je w terminalu, aby ręcznie uruchomić grę.",
+  "notificationCommandNotReady": "Nie udało się utworzyć polecenia uruchomienia. Pliki wykonywalne programu nie są jeszcze gotowe.",
+  "notificationSteamOptionCopied": "Skopiowano opcję uruchamiania. Wklej ją w opcjach uruchamiania NieR:Automata na Steamie.",
+  "textureAutoRecommended": "Automatycznie (zalecane)",
+  "detectionDlcPresent": "DLC: wykryto",
+  "detectionDlcNotDetected": "DLC: nie wykryto",
+  "detectionDlcPresentTooltip": "Znaleziono plik DLC data100.cpk. Pliki strojów przeznaczone wyłącznie do DLC (pl000d, pl010d, pl020d) zostaną zainstalowane pod oryginalnymi nazwami.",
+  "detectionDlcNotDetectedTooltip": "Nie wykryto DLC. Pliki strojów przeznaczone wyłącznie do DLC (pl000d, pl010d, pl020d) zostaną zainstalowane pod nazwami z podstawowej gry (pl0000, pl0100, pl0200), aby stroje były widoczne w grze.",
+  "detectionExeWolfLimitBreak": "EXE: Wolf Limit Break",
+  "detectionExeOriginal": "EXE: oryginalny",
+  "detectionExeMissing": "EXE: brak pliku",
+  "detectionExeUnrecognised": "EXE: nierozpoznany",
+  "detectionExeUnrecognisedTooltip": "Znaleziono plik NieRAutomata.exe, ale jego suma kontrolna nie odpowiada żadnej ze znanych wersji. NAMS nadal będzie działać. Tej wersji gry jeszcze nie sprawdziliśmy.",
+  "detectionExeWolfLimitBreakTooltip": "Wykryto plik NieRAutomata.exe z poprawką Wolf Limit Break. NAMS jej nie wymaga i nie był z nią testowany. Gra może się uruchomić, ale możliwe są problemy z wydajnością, awarie związane z pamięcią lub niezgodność modów. Aby korzystać z w pełni obsługiwanej wersji, przywróć oryginalny plik wykonywalny, sprawdzając spójność plików gry na Steamie.",
+  "detectionExeLegacyWin7": "EXE: wersja dla Windows 7",
+  "detectionExeLegacyWin7Tooltip": "To starsza wersja pliku NieRAutomata.exe dla Windows 7/8. NAMS wymaga wersji ze Steama dla Windows 10/11 i nie może uruchomić tej gry. Ten problem jest częsty w systemie Linux z Protonem, ponieważ Steam czasami pobiera plik wykonywalny dla Windows 7.\n\nAby rozwiązać problem:\n1. Usuń wszystkie pliki .exe z folderu gry NieRAutomata.\n2. Na Steamie kliknij grę prawym przyciskiem, wybierz Właściwości > Zgodność i ustaw „Proton Experimental”.\n3. Kliknij grę prawym przyciskiem i wybierz Właściwości > Zainstalowane pliki > Sprawdź spójność plików gry.\n4. Uruchom grę raz przez Steam, aby zachował właściwy plik wykonywalny, a następnie ponownie skorzystaj z programu uruchamiającego.",
+  "launchOptionsTitle": "OPCJE URUCHAMIANIA",
+  "controllerNavigationTitle": "Nawigacja kontrolerem",
+  "controllerRequiresKeyboard": "Użyj myszy lub klawiatury, aby obsłużyć ten element.",
+  "controllerNavigationDescription": "Krzyżak / lewy drążek: nawigacja. A / krzyżyk: zatwierdź. B / kółko: wstecz. LB / RB (L1 / R1): zmień kartę. Prawy drążek: przewijaj. Sterowanie działa tylko wtedy, gdy okno programu uruchamiającego jest aktywne.",
+  "launchWrapperTitle": "POLECENIE POPRZEDZAJĄCE URUCHOMIENIE (LINUX)",
+  "launchWrapperDesc": "Podaj polecenie, które poprzedzi uruchomienie gry, np. gamescope lub mangohud. Program sam uruchamia grę przez Proton, więc dodatkowe polecenia wpisuj tutaj zamiast w opcjach uruchamiania na Steamie. Pozostaw puste, aby uruchomić grę normalnie. Zmiana zadziała przy następnym uruchomieniu.",
+  "launchWrapperHint": "gamescope -w 2560 -h 1440 -f --",
+  "launchWrapperExample": "Przykłady:\ngamescope -w 2560 -h 1440 -f --\nmangohud\ngamemoderun",
+  "steamOverlayTitle": "NAKŁADKA STEAM I CZAS GRY (LINUX)",
+  "steamOverlayDesc": "Steam wyświetla nakładkę i zlicza czas gry tylko wtedy, gdy sam uruchomi grę. Aby korzystać z obu funkcji, skopiuj poniższy wiersz do Steam → NieR:Automata → Właściwości → Opcje uruchamiania, a następnie uruchom NieR:Automata ze Steama. Steam otworzy program uruchamiający, a gra uruchomiona z tego okna będzie korzystać z nakładki Steam.",
+  "steamOverlayCopy": "Kopiuj opcję uruchamiania",
+  "steamOverlayActive": "Uruchomiono przez Steam — nakładka aktywna",
+  "tabLauncherSettings": "Rozwiązywanie problemów",
+  "troubleWrongExeTitle": "Niewłaściwa wersja gry",
+  "troubleWrongExeSummary": "To starsza wersja pliku NieRAutomata.exe dla Windows 7/8. NAMS nie może jej uruchomić.",
+  "troubleMissingFilesTitle": "Brakujące pliki programu uruchamiającego",
+  "troubleMissingFilesSummary": "Brakujące pliki: {files}",
+  "@troubleMissingFilesSummary": { "placeholders": { "files": { "type": "String" } } },
+  "troubleMissingFilesDesc": "Brakuje plików dołączonych do przenośnej wersji programu. Prawdopodobnie antywirus (zwykle Windows Defender) przeniósł je do kwarantanny. Dodaj folder programu do wyjątków antywirusa i przywróć pliki lub pobierz program ponownie.",
+  "troubleRecentErrorsTitle": "Ostatnie błędy NAMS",
+  "troubleFoldersTitle": "Otwórz foldery",
+  "troubleFoldersDesc": "Skróty do folderów, o których otwarcie może poprosić zespół projektu.",
+  "troubleOpenGame": "Folder gry",
+  "troubleOpenNamsConfig": "Konfiguracja NAMS",
+  "troubleOpenLogs": "Dzienniki",
+  "troubleOpenBins": "Folder programu uruchamiającego",
+  "troubleClearCacheTitle": "Wyczyść pamięć podręczną",
+  "troubleClearCacheDesc": "Usuń dane, które mogą być nieaktualne: dzienniki, pamięć podręczną wykrywania, plik ustawień NAMS moda (settings.json) i znacznik rozpakowania środowiska uruchomieniowego. Pliki gry i modów pozostaną bez zmian.",
+  "troubleClearCacheButton": "Wyczyść pamięć podręczną",
+  "troubleClearCacheConfirm": "Spowoduje to usunięcie dzienników, pamięci podręcznej wykrywania i pliku settings.json z ustawieniami moda w grze. Przy następnym uruchomieniu środowisko uruchomieniowe zostanie ponownie rozpakowane. Pliki gry i modów pozostaną bez zmian. Kontynuować?",
+  "troubleClearCacheDone": "Wyczyszczono pamięć podręczną. Liczba usuniętych plików dziennika: {count}.",
+  "@troubleClearCacheDone": { "placeholders": { "count": { "type": "int" } } },
+  "verifyInstallTitle": "DIAGNOSTYKA INSTALACJI",
+  "verifyInstallDesc": "Uruchom wbudowaną diagnostykę NAMS, aby sprawdzić, dlaczego gra się nie uruchamia (np. niewłaściwa wersja gry dla Windows, brakujące pliki Steam lub problemy z uprawnieniami).",
+  "verifyInstallButton": "Sprawdź instalację",
+  "verifyInstallRunning": "Sprawdzanie…",
+  "verifyInstallOk": "Wszystkie testy zakończyły się pomyślnie.",
+  "verifyInstallFailed": "Niektóre testy wykazały problemy. Szczegóły znajdziesz poniżej.",
+  "verifyNoRuntime": "Nie można sprawdzić instalacji. Nie znaleziono dla niej środowiska Proton ani Wine.",
+  "verifySteamNotRunning": "Nie można sprawdzić instalacji. Steam musi działać, a gra musi być przypisana do zalogowanego konta.",
+  "verifyTimedOut": "Nie można sprawdzić instalacji. NAMS nie odpowiedział w ciągu 30 sekund.",
+  "verifyTimedOutLinux": "Nie można sprawdzić instalacji. NAMS nie odpowiedział w ciągu 30 sekund. Prawdopodobnie Proton przestał odpowiadać. Często dzieje się tak, gdy gra znajduje się na dysku NTFS. Zwykle pomaga przeniesienie gry na dysk z linuksowym systemem plików.",
+  "verifyInstallError": "Nie udało się przeprowadzić testu. Sprawdź, czy wybrano folder gry.",
+  "verifyInstallNoGameDir": "Najpierw wybierz folder gry.",
+  "verifyCheckSteamInstall": "Instalacja Steam",
+  "verifyCheckNierExe": "Plik wykonywalny gry",
+  "verifyCheckSteamApi64": "Biblioteka API Steam",
+  "verifyCheckRuntimeWritable": "Możliwość zapisu w środowisku uruchomieniowym",
+  "verifyCheckRuntimeCached": "Biblioteka środowiska uruchomieniowego w pamięci podręcznej",
+  "launchOptionMinimizeOnLaunch": "Minimalizuj program uruchamiający na czas gry",
+  "launchOptionPreferDedicatedGpu": "Preferuj dedykowaną kartę graficzną",
+  "launchOptionPreferDedicatedGpuTooltip": "System będzie uruchamiał grę na dedykowanej karcie graficznej zamiast na energooszczędnej. Ma to znaczenie tylko na komputerach z dwoma układami graficznymi, np. na laptopach do gier.",
+  "launchOptionVanilla": "Uruchom czystą grę (bez modów, do diagnostyki)",
+  "launchOptionVanillaTooltip": "Uruchamia grę NieR przez NAMS bez modułu wczytywania modów. Mody, wtyczki, dodatkowe tekstury i nakładka pozostają wyłączone. Sprawdź w ten sposób, czy problem występuje także w czystej grze. Opcja wyłącza się po ponownym uruchomieniu programu.",
+  "failTitlePanic": "Awaria NAMS",
+  "failTitleUnknown": "Nie udało się uruchomić gry",
+  "failExplanationPanic": "Przed uruchomieniem gry w NAMS wystąpił błąd uniemożliwiający dalsze działanie. Prawie zawsze oznacza to usterkę programu. Przekaż poniższy raport zespołowi projektu.",
+  "failHintPanicShare": "Skopiuj cały raport poniżej i wyślij go zespołowi projektu.",
+  "failHintPanicReboot": "Uruchom ponownie komputer i spróbuj jeszcze raz. Czasami pomaga to zwolnić zablokowany uchwyt.",
+  "failTitleNamsFailure": "NAMS zgłosił błąd",
+  "failExplanationNamsFailure": "Jeden z testów NAMS zakończył się niepowodzeniem przed uruchomieniem gry. Szczegóły znajdziesz w raporcie poniżej.",
+  "failHintShareReport": "Skopiuj cały raport poniżej i przekaż go do analizy.",
+  "failTitleInstallNotFound": "Nie znaleziono instalacji NieR:Automata",
+  "failExplanationInstallNotFound": "NAMS nie znalazł instalacji NieR:Automata. Zapisana ścieżka może być nieprawidłowa lub automatyczne wykrywanie instalacji ze Steama mogło się nie powieść.",
+  "failHintRepickDirectory": "Wybierz ponownie folder gry w programie uruchamiającym, aby odświeżyć zapisaną ścieżkę.",
+  "failHintVerifyFiles": "Sprawdź spójność plików gry na Steamie (Biblioteka → NieR:Automata → Właściwości → Zainstalowane pliki → Sprawdź spójność plików gry).",
+  "failTitleFolderCreate": "Nie udało się utworzyć wymaganego folderu",
+  "failExplanationFolderCreate": "NAMS nie mógł utworzyć folderu obok pliku NAMS.exe. Folder instalacji może być tylko do odczytu.",
+  "failHintWritableFolder": "Upewnij się, że masz uprawnienia do zapisu w folderze programu uruchamiającego (tam, gdzie znajduje się NAMS.exe).",
+  "failHintProgramFiles": "Jeśli folder jest w Program Files lub synchronizuje go OneDrive, przenieś program do zwykłego folderu. W OneDrive możesz też kliknąć folder prawym przyciskiem i wybrać „Zawsze zachowuj na tym urządzeniu”.",
+  "failTitleRuntimePrep": "Nie udało się przygotować środowiska uruchomieniowego",
+  "failExplanationRuntimePrep": "NAMS nie mógł przygotować środowiska uruchomieniowego (game.bin / steam_api64.dll). Zwykle przyczyną jest brak uprawnień do zapisu lub działanie antywirusa.",
+  "failHintAntivirusExclusions": "Dodaj do wyjątków antywirusa zarówno folder programu uruchamiającego, jak i folder gry, a następnie spróbuj ponownie.",
+  "failHintWritableCache": "Sprawdź uprawnienia do zapisu w folderze instalacji. Są potrzebne do utworzenia pamięci podręcznej środowiska uruchomieniowego.",
+  "failTitleHostFailure": "Błąd procesu hosta NAMS",
+  "failExplanationHostFailure": "NAMS nie zdołał wczytać i uruchomić procesu hosta gry (game.bin). Zwykle przyczyną jest problem ze środowiskiem lub uszkodzony plik.",
+  "failHintReboot": "Uruchom ponownie komputer i spróbuj jeszcze raz. Czasami pomaga to zwolnić zablokowany uchwyt.",
+  "failHintPersistShare": "Jeśli problem będzie się powtarzał, skopiuj cały raport i wyślij go zespołowi projektu.",
+  "failTitleSteamNotRunning": "Steam nie działa lub użytkownik nie jest zalogowany",
+  "failExplanationSteamNotRunning": "NAMS nie mógł połączyć się z aktywną sesją Steam. Uruchom Steam i zaloguj się.",
+  "failHintStartSteam": "Uruchom Steam, zaloguj się i spróbuj ponownie uruchomić grę.",
+  "failTitleSteamNotOwned": "Konto Steam nie ma gry NieR:Automata",
+  "failExplanationSteamNotOwned": "Gra NieR:Automata nie jest przypisana do konta zalogowanego na Steamie.",
+  "failHintSignInOwner": "Zaloguj się na konto Steam, do którego przypisana jest gra NieR:Automata.",
+  "failTitleSteamCheckFailed": "Weryfikacja na Steamie nie powiodła się",
+  "failExplanationSteamCheckFailed": "W NAMS wystąpił błąd wewnętrzny podczas sprawdzania, czy konto Steam ma licencję na grę.",
+  "failHintRestartSteam": "Uruchom ponownie Steam i program uruchamiający, a następnie spróbuj jeszcze raz.",
+  "failTitleInvalidArgs": "Nieprawidłowe argumenty uruchomienia",
+  "failExplanationInvalidArgs": "Program uruchamiający przekazał argumenty, których NAMS nie mógł odczytać. To błąd programu uruchamiającego.",
+  "failTitleExitedUnexpectedly": "Gra nieoczekiwanie zakończyła działanie",
+  "failExplanationExitedUnexpectedly": "NAMS uruchomił grę, ale zakończyła działanie z kodem różnym od zera. Mogło dojść do awarii.",
+  "failHintCheckLogViewer": "Sprawdź szczegóły awarii w dzienniku nams.log w przeglądarce dzienników programu.",
+  "failHeadlinePanicked": "Błąd krytyczny NAMS",
+  "failSectionWhatHappened": "Co się stało",
+  "failSectionReportedByNams": "Komunikat NAMS",
+  "failSectionTryThis": "Możliwe rozwiązania",
+  "failSectionDiagnosticDetail": "Szczegóły diagnostyczne",
+  "failSectionLaunchManually": "Uruchom grę ręcznie z terminala",
+  "failSectionRawOutput": "Surowe dane wyjściowe",
+  "failManualCommandHint": "Jeśli uruchamianie gry z interfejsu programu nadal się nie udaje, wklej poniższe polecenie w terminalu. To samo polecenie wykonuje przycisk „Graj”.",
+  "failDetailOs": "System operacyjny",
+  "failDetailCause": "Przyczyna",
+  "failDetailSuggested": "Zalecane działanie",
+  "failActionCopyReport": "Kopiuj raport",
+  "failActionOpenLogFile": "Otwórz plik dziennika",
+  "logDetailOs": "System operacyjny",
+  "logDetailLocale": "Ustawienia regionalne",
+  "logNoModsInstalled": "Brak zainstalowanych modów.",
+  "logSectionSystem": "System",
+  "logSectionModsNams": "Mody (NAMS)",
+  "logSectionCutscenes": "Przerywniki filmowe",
+  "logSectionTextures": "Tekstury",
+  "tooltipOpenInModManager": "Otwórz w menedżerze modów",
+  "tooltipOpenInCutscenesTab": "Otwórz na karcie Przerywniki filmowe",
+  "tooltipOpenInTexturesTab": "{name}\n\nOtwórz na karcie Tekstury",
+  "@tooltipOpenInTexturesTab": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCancel": "Anuluj",
+  "tooltipMinimize": "Minimalizuj",
+  "tooltipMaximize": "Maksymalizuj",
+  "tooltipRestore": "Przywróć",
+  "tooltipClose": "Zamknij",
+  "infoText": "Wybierz grę i kliknij „Graj”. Gotowe!",
+  "helpDiscord": "Discord",
+  "helpOnDiscord": "Uzyskaj pomoc na Discordzie",
+  "noFileSelected": "Nie wybrano pliku",
+  "selectButton": "WYBIERZ",
+  "filePickerTitle": "Wybierz plik wykonywalny gry",
+  "playButton": "GRAJ",
+  "stopGameConfirmation": "Czy na pewno chcesz zatrzymać grę? Niezapisane zmiany zostaną utracone.",
+  "stopButton": "ZATRZYMAJ",
+  "statusReady": "Można uruchomić grę!",
+  "statusSelectGame": "Aby rozpocząć, wybierz plik wykonywalny gry.",
+  "statusPreparing": "Przygotowywanie plików programu uruchamiającego…",
+  "statusLaunching": "Uruchamianie gry…",
+  "statusRunning": "Gra jest uruchomiona.",
+  "statusStopped": "Gra została zatrzymana.",
+  "statusStopping": "Zatrzymywanie gry…",
+  "errorInvalidExe": "Wygląda na to, że to nie jest NieR:Automata. Upewnij się, że masz najnowszą wersję ze Steama.",
+  "errorFileNotExist": "Wybrany plik nie istnieje",
+  "errorSelectFailed": "Nie udało się wybrać pliku",
+  "errorStartFailed": "Nie udało się uruchomić gry.",
+  "errorStopFailed": "Nie udało się zatrzymać gry.",
+  "errorFilesQuarantined": "Brakujące pliki programu uruchamiającego: {files}. Częstą przyczyną jest antywirus. Wczytywanie modów podczas działania gry to typowa praktyka, ale może powodować fałszywe alarmy. Przywróć pliki z kwarantanny lub ponownie pobierz program, a następnie dodaj jego folder instalacji (z plikiem NAMS.exe) do wyjątków antywirusa.",
+  "@errorFilesQuarantined": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyFilesQuarantined": "Wykryto brakujące pliki programu uruchamiającego. Częstą przyczyną jest antywirus. Wczytywanie modów podczas działania gry to typowa praktyka, ale może powodować fałszywe alarmy. Przywróć pliki z kwarantanny lub ponownie pobierz program, a następnie dodaj jego folder instalacji (z plikiem NAMS.exe) do wyjątków antywirusa.",
+  "featureReshade": "ReShade — masz go już zainstalowanego? YP wykryje go automatycznie.",
+  "featureTextures": "Tekstury HD — umieść je w nams/inject/textures/. Tekstury z SK_Res/ są wykrywane automatycznie.",
+  "featureLodMod": "LOD Mod Ext — wbudowane ulepszenia grafiki, m.in. cieni, szczegółowości i płynności pojawiania się obiektów. Domyślnie wyłączone.",
+  "tooltipEditConfigs": "Zmień ustawienia grafiki bez edycji plików",
+  "tooltipOpenLogs": "Otwórz folder dzienników w Eksploratorze plików",
+  "tooltipCreateShortcut": "Utwórz skrót na pulpicie do uruchamiania gry przez YoRHa Protocol",
+  "shortcutName": "NieR Automata (YoRHa Protocol)",
+  "shortcutDescription": "Uruchom NieR:Automata przez YoRHa Protocol",
+  "notifyShortcutCreated": "Utworzono skrót na pulpicie!",
+  "notifyShortcutFailed": "Nie udało się utworzyć skrótu na pulpicie.",
+  "notifyLodModMigrated": "Znaleziono stare ustawienia LodMod.ini. Zaimportowano je do lodmod.toml i włączono LodMod Ext.",
+  "notifyReShadeDetected": "Wykryto ReShade. Jest domyślnie wyłączony. NAMS zawiera już poprawioną wersję wbudowanego efektu głębi ostrości, więc ReShade jest opcjonalny. Aby go włączyć, wyłącz opcję „Wyłącz wczytywanie ReShade” na karcie ustawień NAMS.",
+  "notifyNaiomMigrated": "Znaleziono stare ustawienia NAIOM i zaimportowano je do naiom.toml. Sprawdź kartę NAIOM. Możesz usunąć z folderu gry stare pliki NAIOM (dinput8.dll i NAIOM.ini).",
+  "notifyNaiomSkipped": "Nie zaimportowano części przypisań NAIOM, ponieważ NAMS nie obsługuje użytych klawiszy: {entries}. Przypisz je ponownie na karcie NAIOM.",
+  "@notifyNaiomSkipped": {
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyThirdPartyMigrated": "Mody innych autorów zostały przeniesione do {path}. Aktualizacje programu uruchamiającego nie będą już ich usuwać.",
+  "@notifyThirdPartyMigrated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyPlatformUnsupported": "Na platformie {platform} nie znaleziono warstwy zgodności z Windows, więc nie można stąd uruchomić gry. Nadal możesz zarządzać modami, teksturami i ustawieniami. Aby uruchamiać grę, zainstaluj CrossOver i umieść NieR:Automata w jego butelce.",
+  "@notifyPlatformUnsupported": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyReShadeIncompatible": "Wykryto niezgodną wersję ReShade z obsługą dodatków/ImGui. Użyj standardowej wersji ReShade bez obsługi dodatków.",
+  "notifyTexturesDetected": "Znaleziono tekstury HD w {folder}. Zostaną wczytane przy uruchomieniu gry.",
+  "@notifyTexturesDetected": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "errorAppDataNotFound": "Nie znaleziono zmiennej środowiskowej APPDATA",
+  "errorWinePrefixNotFound": "Nie znaleziono prefiksu Wine. Ustaw zmienną środowiskową WINEPREFIX.",
+  "errorHomeNotFound": "Nie znaleziono zmiennej środowiskowej HOME",
+  "errorNoWineUser": "Nie znaleziono folderu użytkownika w prefiksie Wine",
+  "errorWineUsersNotFound": "Nie znaleziono folderu drive_c/users w prefiksie Wine: {prefix}",
+  "@errorWineUsersNotFound": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "errorPlatformNotSupported": "Platforma {os} nie jest obsługiwana",
+  "@errorPlatformNotSupported": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      }
+    }
+  },
+  "errorExeNotFound": "Nie znaleziono NieRAutomata.exe w {dir}",
+  "@errorExeNotFound": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDirNotWritable": "Folder programu uruchamiającego jest tylko do odczytu",
+  "errorDirNotWritableBody": "Nie można zapisywać plików w folderze YP Launcher:\n{dir}\n\nNAMS zapisuje pamięć podręczną środowiska uruchomieniowego, wtyczki i dzienniki obok pliku NAMS.exe, dlatego potrzebuje uprawnień do zapisu w tym folderze.\n\nAby rozwiązać problem:\n1. Zamknij program uruchamiający.\n2. Przenieś cały rozpakowany folder YP Launcher z Program Files (lub innej chronionej lokalizacji) do własnego folderu, np. na Pulpit, do Dokumentów lub do D:\\Games\\YP Launcher.\n3. Uruchom program z nowej lokalizacji.\n\nMożesz też kliknąć plik .exe programu prawym przyciskiem i wybrać „Uruchom jako administrator”, aby umożliwić zapis w bieżącej lokalizacji.",
+  "@errorDirNotWritableBody": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGameDirNotWritable": "Folder gry jest tylko do odczytu",
+  "errorGameDirNotWritableBody": "Nie można zapisywać plików w folderze gry:\n{gameDir}\n\nNAMS zapisuje mody i ustawienia w:\n{namsDir}\nale nie może tam utworzyć plików. Gra prawdopodobnie znajduje się w chronionym przez Windows folderze C:\\Program Files (x86)\\Steam.\n\nZalecane rozwiązanie: przenieś bibliotekę Steam poza Program Files.\n1. Otwórz Steam > Ustawienia > Miejsce na dysku.\n2. Rozwiń listę dysków, wybierz „Dodaj dysk” i wskaż folder na innym dysku (np. D:\\SteamLibrary).\n3. W bibliotece kliknij prawym przyciskiem NieR:Automata, wybierz Właściwości > Zainstalowane pliki > „Przenieś folder instalacyjny” i przenieś grę do nowej biblioteki.\n4. Wybierz grę ponownie w tym programie i kliknij „Graj”.\n\nSzybsza alternatywa: kliknij prawym przyciskiem plik .exe programu i wybierz „Uruchom jako administrator”, aby zezwolić na zapis w Program Files. Na dłuższą metę lepiej przenieść bibliotekę.",
+  "@errorGameDirNotWritableBody": {
+    "placeholders": {
+      "gameDir": {
+        "type": "String"
+      },
+      "namsDir": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNoCompatLayer": "Nie znaleziono CrossOver",
+  "errorNoCompatLayerBody": "Do uruchomienia NieR:Automata na tym systemie potrzebny jest CrossOver, który umożliwia uruchamianie programów Windows na macOS. Nie znaleziono go w /Applications.\n\nBez niego nadal możesz zarządzać modami, teksturami i ustawieniami. Niedostępne jest tylko uruchamianie gry.\n\nAby rozwiązać problem:\n1. Zainstaluj CrossOver ze strony codeweavers.com.\n2. Zainstaluj Steam i NieR:Automata w butelce CrossOver.\n3. W programie uruchamiającym wybierz plik NieRAutomata.exe z tej butelki.",
+  "errorNoCompatLayerLinux": "Nie znaleziono Protona ani Wine",
+  "errorNoCompatLayerLinuxBody": "Do uruchomienia NieR:Automata na Linuksie potrzebny jest Proton (zalecany) lub Wine. Nie znaleziono żadnego z nich.\n\nNadal możesz zarządzać modami, teksturami i ustawieniami. Niedostępne jest tylko uruchamianie gry.\n\nAby rozwiązać problem:\n1. Zainstaluj jedną z wersji Protona przez Steam (dobrze sprawdza się Proton Experimental). Jeśli znajduje się na innym dysku, program sprawdzi wszystkie biblioteki Steam.\n2. Upewnij się, że wybrano plik NieRAutomata.exe z biblioteki Steam (ścieżka powinna zawierać steamapps/common).\n3. Możesz też przed uruchomieniem programu ustawić YP_PROTON_PATH na ścieżkę do pliku wykonywalnego Protona, np. YP_PROTON_PATH=\"$HOME/.steam/steam/steamapps/common/Proton - Experimental/proton\".",
+  "errorProtonMissing": "Nie znaleziono Protona",
+  "errorProtonMissingBody": "Nie znaleziono skonfigurowanego środowiska Proton pod ścieżką:\n{path}\n\nZainstaluj ponownie Proton przez Steam lub przed uruchomieniem programu ustaw YP_PROTON_PATH na ścieżkę do prawidłowego pliku wykonywalnego Protona.",
+  "@errorProtonMissingBody": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNoZDrive": "W prefiksie Wine brakuje dysku Z:",
+  "errorNoZDriveBody": "Wine mapuje dysk Z: na system plików gospodarza. W ten sposób program uruchamiający udostępnia grze plik NAMS.exe. W tym prefiksie brakuje wpisu dosdevices/z::\n{prefix}\n\nTo domyślne mapowanie w CrossOver, więc butelka prawdopodobnie została zmodyfikowana. Najszybszym rozwiązaniem jest utworzenie nowej butelki i ponowna instalacja gry.",
+  "@errorNoZDriveBody": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "errorExeOutsidePrefix": "Wybrany plik wykonywalny znajduje się poza butelką",
+  "errorExeOutsidePrefixBody": "Program uruchamia grę przez CrossOver, dlatego {exeName} musi się znajdować wewnątrz butelki CrossOver:\n{path}\n\nZainstaluj grę w butelce i wybierz znajdujący się w niej plik wykonywalny.",
+  "@errorExeOutsidePrefixBody": {
+    "placeholders": {
+      "exeName": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "headerNams": "NAMS",
+  "headerLodMod": "LOD MOD EXT",
+  "headerTextures": "TEKSTURY",
+  "headerYorhaProtocol": "YORHA PROTOCOL",
+  "headerNaiom": "NAIOM",
+  "headerCutscenes": "PRZERYWNIKI FILMOWE",
+  "tooltipEditsNamsToml": "Edytuje nams/nams.toml",
+  "tooltipEditsLodmodToml": "Edytuje nams/lodmod.toml",
+  "tooltipEditsTextureInjectionToml": "Edytuje nams/texture_injection.toml",
+  "tooltipEditsSettingsJson": "Edytuje nams\\_internal\\cache\\settings.json",
+  "tooltipEditsNaiom": "Edytuje nams/naiom.toml. Zmiany są zapisywane od razu i stosowane w grze bez ponownego uruchamiania.",
+  "tooltipCutscenesLocation": "Mody: nams/cutscenes/<mod_name>/movie/*.usm",
+  "cardGeneral": "OGÓLNE",
+  "cardLoading": "WCZYTYWANIE",
+  "cardPerformance": "WYDAJNOŚĆ",
+  "performanceCardNote": "Pierwsze dwie opcje pomagają tylko wtedy, gdy wydajność ogranicza procesor. W takim przypadku włączenie obu może poprawić wydajność nawet o 20%. Jeśli ograniczeniem jest karta graficzna, nie będzie różnicy. Trzecia opcja ogranicza przycięcia podczas wczytywania mapy i nie wpływa na liczbę klatek na sekundę.",
+  "cardLevelOfDetail": "POZIOM SZCZEGÓŁOWOŚCI",
+  "cardAmbientOcclusion": "OKLUZJA OTOCZENIA",
+  "cardPostProcessing": "PRZETWARZANIE KOŃCOWE",
+  "cardShadows": "CIENIE",
+  "cardGlobalIllumination": "OŚWIETLENIE GLOBALNE",
+  "cardPreloading": "WCZYTYWANIE WSTĘPNE",
+  "cardTextureConfig": "KONFIGURACJA",
+  "cardInstallTextures": "INSTALACJA TEKSTUR",
+  "cardKeybinds": "PRZYPISANIA KLAWISZY",
+  "cardWorkspace": "OBSZAR ROBOCZY",
+  "cardCheats": "KODY",
+  "cardRandomizer": "RANDOMIZACJA",
+  "cardThirdPersonCamera": "KAMERA TRZECIOOSOBOWA",
+  "cardPodAiming": "POD I CELOWANIE",
+  "cardMisc": "RÓŻNE",
+  "cardMovementBindings": "STEROWANIE RUCHEM",
+  "cardCombatBindings": "STEROWANIE W WALCE",
+  "cardNonStandardBindings": "NIESTANDARDOWE PRZYPISANIA",
+  "cardMenuNavigation": "NAWIGACJA PO MENU",
+  "buttonSave": "ZAPISZ",
+  "buttonDiscard": "ODRZUĆ",
+  "buttonCancel": "ANULUJ",
+  "buttonInstall": "ZAINSTALUJ",
+  "buttonDelete": "USUŃ",
+  "buttonYes": "Tak",
+  "buttonNo": "Nie",
+  "buttonContinue": "Dalej",
+  "buttonBack": "Wstecz",
+  "buttonGetStarted": "Rozpocznij",
+  "buttonAutoDetect": "Wykryj automatycznie",
+  "buttonSelectManually": "Wybierz ręcznie",
+  "buttonGoToLauncher": "Przejdź do programu uruchamiającego",
+  "unsavedChangesTitle": "Niezapisane zmiany",
+  "unsavedChangesMessage": "Masz niezapisane zmiany. Odrzucić je?",
+  "stay": "ZOSTAŃ",
+  "discard": "ODRZUĆ",
+  "enterValidNumber": "Wprowadź poprawną liczbę",
+  "pressKey": "Naciśnij…",
+  "tabLauncher": "Program uruchamiający",
+  "tabYorhaProtocol": "YP Devkit",
+  "tabNams": "NAMS",
+  "cardChangedCount": "Zmieniono: {count}",
+  "@cardChangedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "cardChangedTooltipHeader": "Ustawienia zmienione względem domyślnych:",
+  "tabLodMod": "LOD Mod Ext",
+  "tabNaiom": "NAIOM",
+  "tabTextures": "Tekstury",
+  "tabMods": "Menedżer modów",
+  "tabCutscenes": "Przerywniki filmowe",
+  "tabThirdParty": "Mody zewnętrzne",
+  "tabDocs": "Tworzenie modów",
+  "tabTools": "Narzędzia",
+  "toolsIconsTitle": "IKONY",
+  "toolsIconsDesc": "Wszystkie ikony misctex dołączone do twoich modów. Możesz wymienić obraz lub zmienić jego rozmiar. Gra wyszukuje ikonę po nazwie, dlatego zachowaj jej nazwę.",
+  "toolsIconsHotReload": "Nie musisz uruchamiać gry ponownie. Wymień ikonę w trakcie gry, a następnie zamknij i ponownie otwórz ekwipunek, aby zobaczyć nowy obraz.",
+  "toolsIconsEmpty": "Nie ma jeszcze ikon. Utwórz ikonę w kreatorze przedmiotów lub broni na karcie Tworzenie modów albo dodaj ją poniżej.",
+  "toolsIconsAdd": "Dodaj ikonę z obrazu",
+  "toolsIconsConvert": "Przekonwertuj obraz",
+  "toolsIconsAdjust": "Dostosuj ikonę",
+  "toolsIconsNotMisctex": "To nie jest plik ikony. Wybierz plik misctex_*.dat.",
+  "toolsIconsPick": "Wybierz istniejącą ikonę",
+  "toolsIconsNewTitle": "Nowa ikona",
+  "toolsIconsNewMod": "Folder moda",
+  "toolsIconsNewNoMods": "Nie ma jeszcze folderów modów. Najpierw utwórz mod.",
+  "toolsIconsNewName": "Nazwa tekstury",
+  "toolsIconsNewNameHint": "item_thumb_8500",
+  "toolsIconsNewHint": "Gra wyszukuje ikonę po tej nazwie.",
+  "toolsIconsNewCreate": "Dalej",
+  "toolsIconsNew": "Nowa ikona",
+  "toolsIconsReplace": "Zastąp",
+  "toolsIconsDelete": "Usuń",
+  "toolsIconsDeleteConfirm": "Usunąć {name}? Pliki .dat i .dtt zostaną usunięte. Przedmioty korzystające z tej ikony będą wyświetlać ikonę zastępczą.",
+  "@toolsIconsDeleteConfirm": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "toolsIconsCount": "{count, plural, one{{count} ikona} few{{count} ikony} many{{count} ikon} other{{count} ikony}}",
+  "@toolsIconsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "toolsNeedsGameDir": "Najpierw wybierz folder gry w programie uruchamiającym.",
+  "docsSearchHint": "Szukaj w dokumentacji",
+  "docsNoResults": "Nic nie znaleziono.",
+  "docsResultCount": "{count, plural, one{{count} wynik} few{{count} wyniki} many{{count} wyników} other{{count} wyniku}}",
+  "@docsResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "docsCategoryNative": "Poradnik tworzenia modów",
+  "docsCategoryScripting": "Pisanie skryptów",
+  "docsCategoryResources": "Tabele referencyjne",
+  "docsCategoryAuthoring": "Tworzenie narzędzi",
+  "docsOnThisPage": "Na tej stronie",
+  "docsHome": "Zacznij tutaj",
+  "docsHeroTitle": "Stwórz własny mod",
+  "docsHeroBody": "Nowe przedmioty, bronie, stroje, zadania, a nawet całe oskryptowane sceny. Na początek nie musisz umieć programować. Wszystko, czego potrzebujesz, znajdziesz na tej stronie.",
+  "docsHeroCta": "Twój pierwszy mod w 5 minut",
+  "docsHeroTime": "5 min",
+  "docsPathBeginner": "Zaczynam od zera",
+  "docsPathBeginnerBody": "Zacznij od jednego nowego przedmiotu, a potem poznaj strukturę folderu moda.",
+  "docsPathContent": "Dodaj nową zawartość do gry",
+  "docsPathContentBody": "Przedmioty, bronie, stroje, akcesoria, zadania, poczta, muzyka i wiele więcej.",
+  "docsPathScripting": "Steruj światem gry za pomocą skryptów",
+  "docsPathScriptingBody": "Określ, kiedy pojawią się postacie, zadziałają wyzwalacze, przełączą się kamery lub rozpoczną się przerywniki filmowe.",
+  "docsSectionGuides": "Poradniki",
+  "docsEnglishOnly": "Dokumentacja jest dostępna tylko po angielsku.",
+  "docsBackToLauncher": "Wróć do programu uruchamiającego",
+  "docsEdit": "Edytuj tę stronę",
+  "docsLinkCopied": "Nie udało się otworzyć przeglądarki. Skopiowano odnośnik: {url}",
+  "@docsLinkCopied": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "docsReload": "Wczytaj ponownie z dysku",
+  "docsSaveFile": "Zapisz do pliku",
+  "docsPreview": "Odśwież podgląd",
+  "thumbnailTitle": "Ikona",
+  "thumbnailDrop": "Upuść tutaj obraz",
+  "thumbnailDropHint": "PNG, JPEG, WebP, BMP lub TGA. Obraz zostanie automatycznie przekonwertowany.",
+  "thumbnailSize": "Rozmiar",
+  "thumbnailSizeHint": "Przeciągnij narożnik, aby zmienić rozmiar. Format DXT5 wymaga wymiarów podzielnych przez 4.",
+  "thumbnailSizeFixed": "Rozmiar jest stały dla tego typu obrazu. Przy innym rozmiarze obraz wykracza poza swoje pole w grze.",
+  "thumbnailScaled": "Podgląd w skali {percent}%. Ikona zostanie zapisana w pełnym rozmiarze.",
+  "@thumbnailScaled": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "thumbnailCreate": "Utwórz ikonę",
+  "thumbnailUse": "Użyj tego obrazu",
+  "thumbnailPending": "Ikona jest gotowa. Zostanie zapisana przy tworzeniu przedmiotu.",
+  "thumbnailHotReload": "Aby zobaczyć zmienioną ikonę, zamknij i ponownie otwórz ekwipunek w grze. Ponowne uruchomienie gry nie jest konieczne.",
+  "thumbnailOpen": "Ustaw ikonę",
+  "thumbnailChange": "Zmień ikonę",
+  "thumbnailReplace": "Zastąp",
+  "thumbnailRemove": "Usuń",
+  "thumbnailDone": "Zapisano ikonę obok pliku przedmiotu.",
+  "thumbnailWorking": "Konwertowanie…",
+  "thumbnailNoItem": "Najpierw utwórz przedmiot, a potem przypisz mu ikonę.",
+  "errTextureUnreadable": "Nie udało się odczytać ikony. Plik może być uszkodzony lub mieć nieobsługiwany format.",
+  "errImageUnreadable": "Nie udało się odczytać pliku jako obrazu. Wybierz plik PNG, JPEG, WebP, BMP lub TGA.",
+  "errImageSizeOutOfRange": "Rozmiar musi mieścić się w zakresie od 4 do 4096 pikseli.",
+  "errImageSizeNotMultipleOfFour": "Szerokość i wysokość muszą być podzielne przez 4.",
+  "errArchiveEmpty": "Nie ma plików do spakowania.",
+  "errArchiveExtensionTooLong": "Rozszerzenie pliku {name} ma więcej niż trzy znaki.",
+  "@errArchiveExtensionTooLong": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "errWeaponNothingToConvert": "Ten mod nie zawiera modelu ani tekstur do konwersji. Potrzebny jest plik .dat zawierający wta oraz plik .dtt zawierający wmb.",
+  "errWeaponClassMismatch": "Broń może zastąpić tylko inną broń tej samej klasy. Włócznia nie może stać się mieczem, ponieważ gra zachowuje animacje zastępowanej broni.",
+  "errFileReadFailed": "Nie udało się odczytać pliku: {detail}",
+  "@errFileReadFailed": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "errFileWriteFailed": "Nie udało się zapisać pliku: {detail}",
+  "@errFileWriteFailed": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "errDirectoryCreateFailed": "Nie udało się utworzyć folderu: {detail}",
+  "@errDirectoryCreateFailed": {
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "errUnknownCode": "Wystąpił błąd (kod {code}). {detail}",
+  "@errUnknownCode": {
+    "placeholders": {
+      "code": { "type": "int" },
+      "detail": { "type": "String" }
+    }
+  },
+  "itemBuilderTitle": "Utwórz przedmiot",
+  "itemBuilderBody": "Wypełnij pola, a program uruchamiający utworzy plik. Poniżej możesz zobaczyć jego zawartość, a później zmienić ją ręcznie.",
+  "itemBuilderName": "Nazwa w menu",
+  "itemBuilderNameHint": "Zardzewiała śruba",
+  "itemBuilderDescription": "Opis",
+  "itemBuilderDescriptionHint": "Śruba. Czasy świetności ma już za sobą.",
+  "itemBuilderModId": "Folder moda",
+  "itemBuilderCarry": "Ile sztuk może nosić gracz",
+  "itemBuilderSellable": "Można sprzedać",
+  "itemBuilderSellPrice": "Cena sprzedaży",
+  "itemBuilderAutoGive": "Automatycznie dodaj przedmiot do ekwipunku gracza",
+  "itemBuilderAutoGiveHint": "W przeciwnym razie przedmiot trzeba udostępnić w sklepie lub jako nagrodę za zadanie.",
+  "itemBuilderIdLabel": "Identyfikator przedmiotu",
+  "itemBuilderIdHint": "Wybrany automatycznie. Każdy przedmiot potrzebuje unikatowego identyfikatora.",
+  "itemBuilderPreview": "Zawartość pliku do zapisania",
+  "itemBuilderCreate": "Utwórz przedmiot",
+  "itemBuilderCreated": "Zapisano w {path}",
+  "@itemBuilderCreated": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  },
+  "itemBuilderNeedsName": "Najpierw podaj nazwę.",
+  "itemBuilderNeedsGameDir": "Najpierw wybierz folder gry w programie uruchamiającym.",
+  "itemBuilderExists": "Ten identyfikator jest już zajęty. Wybierz inny.",
+  "itemBuilderOpenFolder": "Pokaż plik",
+  "firstModTitle": "Twórz mod w trakcie czytania",
+  "firstModBody": "Każdy krok zapisuje rzeczywisty plik w folderze gry. Po wykonaniu wszystkich kroków otrzymasz działający mod.",
+  "firstModStep1": "Utwórz folder moda",
+  "firstModStep1Detail": "nams\\mods\\my_first_mod\\entities\\",
+  "firstModEdit": "Otwórz edytor",
+  "firstModExplainManifest": "Ten plik to wizytówka twojego moda. NAMS odczytuje go jako pierwszy, aby wykryć mod. Możesz dowolnie zmienić display_name i author. Wartość id musi pozostać zapisana małymi literami, bez spacji, ponieważ inne mody używają jej do wskazywania twojego moda.",
+  "firstModExplainItem": "Nazwa pliku określa jego zawartość: item_9999.toml oznacza przedmiot o identyfikatorze 9999. Zmieniając nazwę pliku, zmieniasz identyfikator. Pole [text.name] zawiera nazwę widoczną w menu, a [text.help] — opis. Spróbuj zmienić nazwę przed zapisaniem pliku.",
+  "tomlEditorValid": "Poprawny format TOML. NAMS odczyta następujące dane:",
+  "tomlEditorInvalid": "Format TOML jest niepoprawny. NAMS pominąłby ten plik.",
+  "tomlEditorReset": "Przywróć przykład",
+  "tomlEditorWrite": "Zapisz plik",
+  "firstModStep2": "Zapisz mod.toml",
+  "firstModStep2Detail": "Wizytówka moda, którą NAMS odczytuje jako pierwszą.",
+  "firstModStep3": "Dodaj kamyk testowy (Test Pebble)",
+  "firstModStep3Detail": "entities\\item_9999.toml",
+  "firstModStep4": "Sprawdź, czy NAMS wykrywa mod",
+  "firstModStep4Detail": "Uruchamia weryfikację NAMS dla twojej instalacji.",
+  "firstModDo": "Wykonaj",
+  "firstModDone": "Gotowe",
+  "firstModRedo": "Zapisz ponownie",
+  "firstModVerify": "Sprawdź",
+  "firstModOpenFolder": "Otwórz folder",
+  "firstModReset": "Usuń ten mod",
+  "firstModNoGameDir": "Najpierw wybierz folder gry w programie uruchamiającym.",
+  "firstModFinished": "Mod jest gotowy. Uruchom grę ponownie, a w ekwipunku znajdziesz kamyk testowy (Test Pebble).",
+  "firstModFailed": "Nie udało się zapisać plików: {error}",
+  "@firstModFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "docsCopy": "Kopiuj",
+  "docsCopied": "Skopiowano",
+  "docsNativeBlurb": "Opisz w pliku tekstowym, co chcesz dodać do gry, a NAMS to wczyta. Tak powstaje większość modów.",
+  "docsScriptingBlurb": "Gdy coś ma się wydarzyć w określonym momencie: pojawienie się postaci, uruchomienie wyzwalacza, zmiana kamery lub cała oskryptowana scena.",
+  "docsSectionReference": "Tabele referencyjne",
+  "docsReferenceBody": "Sprawdź identyfikatory przedmiotów, broni, chipów, efektów i siatek.",
+  "docsBrowseAll": "Przeglądaj wszystkie strony",
+  "docsPagesCount": "{count, plural, one{{count} strona} few{{count} strony} many{{count} stron} other{{count} strony}}",
+  "@docsPagesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "thirdPartyTitle": "Zewnętrzne środowiska uruchomieniowe",
+  "thirdPartySubtitle": "NAMS wczytuje ReShade i 3DMigoto z zarządzanego folderu. Nie trzeba zmieniać nazw plików i nie ma konfliktów bibliotek DLL.",
+  "thirdPartyReShadeHeader": "RESHADE",
+  "thirdPartyMigotoHeader": "3DMIGOTO",
+  "thirdPartyReShadeHowto": "Zainstaluj ReShade w folderze NieRAutomata jak zwykle (wybierz dxgi jako API). Program uruchamiający przeniesie go do NAMS i skonfiguruje ścieżki.",
+  "thirdPartyMigotoHowto": "Aby zainstalować archiwum moda shaderów 3DMigoto, upuść je w polu na górze. Program uruchamiający ustawi cel ładowania, aby NAMS mógł podłączyć 3DMigoto.",
+  "thirdPartyGameModsHeader": "MODY DO GRY",
+  "thirdPartyGameModsHowto": "Mody w postaci bibliotek DLL do oryginalnej gry, takie jak liczniki czasu do speedrunów, trainery i podobne narzędzia, instalujesz przez pole na górze. Program skonfiguruje je do działania z NAMS, ale nie może sprawdzić, co rzeczywiście robi dany mod. Każdy z nich może spowodować awarię gry. Dodawaj tylko zaufane pliki. Jeśli gra zacznie działać nieprawidłowo, możesz wyłączyć mod poniżej.",
+  "thirdPartyGameModsNone": "Brak zainstalowanych modów do gry",
+  "thirdPartyGameModsCount": "{count, plural, =0{Brak bibliotek DLL} one{{count} biblioteka DLL} few{{count} biblioteki DLL} many{{count} bibliotek DLL} other{{count} biblioteki DLL}}",
+  "@thirdPartyGameModsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thirdPartyGameModsDisabledChip": "Wyłączony",
+  "thirdPartyGameModsToggleHint": "Wyłącz ten mod bez usuwania jego plików.",
+  "thirdPartyGameModsRemoveOne": "Usuń ten mod",
+  "thirdPartyGraphicModsHeader": "BIBLIOTEKI POŚREDNICZĄCE GRAFIKI",
+  "thirdPartyGraphicModsHowto": "Biblioteki pośredniczące Direct3D (d3d11.dll, dxgi.dll) przejmują wywołania renderowania gry. NAMS wczytuje je z nams/thirdparty/graphic i przekazuje przez nie wywołania Direct3D. Kopia w folderze gry nigdy nie jest wczytywana. ReShade i 3DMigoto mają osobne sekcje. Aby zainstalować biblioteki, upuść je w polu na górze.",
+  "thirdPartyMoveToGraphic": "Przenieś do bibliotek pośredniczących grafiki (dla biblioteki pośredniczącej Direct3D)",
+  "thirdPartyMoveToGame": "Przenieś do modów do gry (dla moda odczytującego pamięć gry)",
+  "thirdPartyGameModSettings": "Ustawienia wczytywania tej biblioteki DLL (game.toml)",
+  "thirdPartyGameModFakeHandle": "Przedstawiaj game.bin jako moduł główny",
+  "thirdPartyGameModFakeHandleHint": "Zwraca uchwyt game.bin w odpowiedzi na GetModuleHandle(NULL), dzięki czemu mod odczytujący pamięć gry pod stałymi przesunięciami trafia do właściwego modułu. Wyłącz tylko wtedy, gdy mod ma celowo przechwytywać wywołania NAMS.exe.",
+  "thirdPartyGameModFakeExePath": "Przedstawiaj NieRAutomata.exe jako główny plik wykonywalny",
+  "thirdPartyGameModFakeExePathHint": "W odpowiedzi na GetModuleFileName(NULL) zwraca ścieżkę do NieRAutomata.exe z twojej instalacji. Wymagają tego mody, które wykrywają wersję gry na podstawie nazwy lub sumy kontrolnej pliku wykonywalnego.",
+  "thirdPartyGameModSizeOfImage": "Wersja gry widoczna dla moda",
+  "thirdPartyGameModSizeOfImageHint": "Niektóre mody ustalają wersję gry na podstawie rozmiaru obrazu modułu głównego. Wybierz wersję, dla której utworzono mod. Jeśli mod z wersji 2021 nie obsługuje aktualizacji z 2026 roku, będzie odczytywać niewłaściwe obszary pamięci.",
+  "thirdPartyGameModSize2021": "Steam 2021 (domyślna)",
+  "thirdPartyGameModSize2026": "Steam 2026-11",
+  "thirdPartyGameModSizeReal": "Rzeczywisty rozmiar game.bin",
+  "thirdPartyGameModSizeCustom": "Własny rozmiar ({value})",
+  "@thirdPartyGameModSizeCustom": {
+    "placeholders": {
+      "value": {"type": "int"}
+    }
+  },
+  "thirdPartyGameModReportPatches": "Rejestruj zmiany w kodzie gry wprowadzane przez ten mod",
+  "thirdPartyGameModReportPatchesHint": "Zapisuje w nams.log wszystkie miejsca w kodzie gry zmienione przez ten mod. Przydatne przy diagnozowaniu problemów.",
+  "thirdPartyGameModWaitPatch": "Poczekaj, aż mod zmodyfikuje grę",
+  "thirdPartyGameModWaitPatchHint": "Wstrzymuje uruchamianie, aż mod zakończy zmiany w kodzie gry i zgłosi to, odczytując ścieżkę pliku wykonywalnego. Dzięki temu NAMS podłącza własne funkcje po wprowadzeniu zmian przez mod. Ta opcja włącza również wymagane ustawienie „Przedstawiaj NieRAutomata.exe jako główny plik wykonywalny”.",
+  "thirdPartyGameModPatchTimeout": "Maksymalny czas oczekiwania",
+  "thirdPartyGameModPatchTimeoutHint": "Jeśli mod nie odpowie w tym czasie, gra i tak się uruchomi, a NAMS zapisze ostrzeżenie w nams.log.",
+  "thirdPartyGameModSeconds": "{seconds} s",
+  "@thirdPartyGameModSeconds": {
+    "placeholders": {
+      "seconds": {"type": "String"}
+    }
+  },
+  "thirdPartyStatusInstalled": "Zainstalowano",
+  "thirdPartyStatusNotInstalled": "Nie zainstalowano",
+  "thirdPartyStatusFoundInGame": "Znaleziono w folderze gry. Kliknij „Importuj”, aby skonfigurować do pracy z NAMS.",
+  "thirdPartyEnable": "Włącz",
+  "thirdPartyImport": "Importuj do NAMS",
+  "thirdPartyRepair": "Napraw",
+  "thirdPartyRemove": "Usuń",
+  "thirdPartyGetReShade": "Pobierz ReShade",
+  "thirdPartyShadersMissing": "Nie zainstalowano jeszcze efektów. Dodaj profil ustawień lub pakiet shaderów, aby efekty działały.",
+  "thirdPartyOpenFolder": "Otwórz folder",
+  "thirdPartyPresetsCount": "{count, plural, =0{Brak profili ustawień} one{{count} profil ustawień} few{{count} profile ustawień} many{{count} profili ustawień} other{{count} profilu ustawień}}",
+  "@thirdPartyPresetsCount": { "placeholders": { "count": { "type": "int" } } },
+  "thirdPartyInstallCard": "INSTALACJA",
+  "thirdPartyDropHere": "Upuść tutaj profile ReShade, mody 3DMigoto lub biblioteki DLL modów do gry",
+  "thirdPartyImported": "Zaimportowano do NAMS",
+  "thirdPartyInstalled": "Zainstalowano",
+  "thirdPartyInstallFailed": "Nie udało się zainstalować tego pliku",
+  "thirdPartyRedirectMods": "To mod zmieniający dane gry. Użyj karty Menedżer modów.",
+  "thirdPartyRedirectTextures": "To pakiet tekstur. Użyj karty Tekstury.",
+  "thirdPartyUnsupported": "Ten typ pliku nie jest tutaj obsługiwany.",
+  "thirdPartyNamsDll": "To biblioteka DLL programu NAMS. Wybierz ją na karcie NAMS w sekcji „Biblioteka DLL NAMS”.",
+  "thirdPartyLodModPrompt": "To LodMod. NAMS ma wbudowany LodMod Ext. Zaimportować ustawienia do karty LodMod Ext?",
+  "thirdPartyStatusActive": "Aktywny",
+  "thirdPartyStatusInactive": "Zainstalowano, wyłączono na karcie NAMS",
+  "thirdPartyVersion": "Wersja",
+  "thirdPartyAddonBuild": "Wersja z obsługą dodatków",
+  "thirdPartyPresets": "PROFILE USTAWIEŃ",
+  "thirdPartyNonePresets": "Brak zainstalowanych profili",
+  "thirdPartyShaderRepos": "SHADERY",
+  "thirdPartyNoneShaders": "Brak shaderów — efekty się nie skompilują",
+  "thirdPartyShaderCount": "{count, plural, one{{count} efekt} few{{count} efekty} many{{count} efektów} other{{count} efektu}}",
+  "@thirdPartyShaderCount": { "placeholders": { "count": { "type": "int" } } },
+  "thirdPartyAddons": "DODATKI",
+  "thirdPartyFiles": "PLIKI",
+  "thirdPartyShaderFixes": "ShaderFixes",
+  "thirdPartyShaderFixCount": "{count, plural, =0{brak} one{{count} poprawka} few{{count} poprawki} many{{count} poprawek} other{{count} poprawki}}",
+  "@thirdPartyShaderFixCount": { "placeholders": { "count": { "type": "int" } } },
+  "thirdPartyLoaderTarget": "Cel ładowania",
+  "thirdPartyHunting": "Wyszukiwanie shaderów",
+  "thirdPartyHuntingOn": "włączone",
+  "thirdPartyUpdateTitle": "Zastąpić zainstalowaną wersję {name}?",
+  "@thirdPartyUpdateTitle": { "placeholders": { "name": { "type": "String" } } },
+  "thirdPartyUpdateBody": "{name} jest już zainstalowany. Upuszczony plik zawiera inną wersję. Zastąpić nim obecną wersję?",
+  "@thirdPartyUpdateBody": { "placeholders": { "name": { "type": "String" } } },
+  "thirdPartyUpdateInstalledLabel": "Zainstalowana wersja",
+  "thirdPartyUpdateIncomingLabel": "Upuszczony plik",
+  "thirdPartyUpdateReplace": "Zastąp",
+  "thirdPartyUpdateKeep": "Zachowaj obecną wersję",
+  "thirdPartyUpdateSkipped": "Zachowano zainstalowaną wersję.",
+  "thirdPartyD3dCompilerMissing": "Brak pliku d3dcompiler_47.dll w tym folderze. W środowisku Wine ReShade korzysta wtedy z niepełnej implementacji Wine, przez co efekty się nie kompilują. Zainstaluj wersję ReShade zawierającą tę bibliotekę lub umieść w tym folderze natywny plik d3dcompiler_47.dll.",
+  "thirdPartyBannerTitle": "ReShade, 3DMigoto i dodatki mają osobnych autorów",
+  "thirdPartyReadDoc": "Jak NAMS wczytuje ReShade, 3DMigoto i mody w postaci bibliotek DLL",
+  "thirdPartyBanner": "Zespół NAMS i YoRHa Protocol nie może testować ani naprawiać tych narzędzi. W razie problemów zwróć się do autorów ReShade, 3DMigoto lub danego dodatku. Zanim zgłosisz nam awarię gry, spróbuj uruchomić ją bez składników z tej karty i bez plików DLL skopiowanych ręcznie do folderu programu uruchamiającego.\n\nDziała w czystej grze, ale nie z NAMS? Gra uruchamiana przez NAMS działa wewnątrz procesu NAMS.exe zamiast NieRAutomata.exe, więc ReShade, 3DMigoto lub dodatek musi obsługiwać NAMS. Zgodność mogą zapewnić tylko autorzy tych narzędzi.",
+  "thirdPartyConfigSection": "USTAWIENIA",
+  "thirdPartyRestartRequired": "zmiany zadziałają po ponownym uruchomieniu gry",
+  "thirdPartyReShadePerformanceMode": "Tryb wydajności",
+  "thirdPartyReShadePerformanceModeHint": "Pomija ponowną kompilację efektów podczas uruchamiania. Wyłącz na czas dostrajania efektów.",
+  "thirdPartyReShadeShowFps": "Pokaż liczbę klatek na sekundę",
+  "thirdPartyReShadeShowFpsHint": "Wyświetla liczbę klatek na sekundę w rogu nakładki ReShade.",
+  "thirdPartyReShadeShowClock": "Pokaż zegar",
+  "thirdPartyReShadeShowClockHint": "Wyświetla aktualną godzinę w rogu nakładki ReShade.",
+  "thirdPartyReShadeActivePreset": "Aktywny profil ustawień",
+  "thirdPartyReShadeOverlayKey": "Klawisz nakładki",
+  "thirdPartyReShadeNoKey": "nieprzypisany",
+  "thirdPartyMigotoHunting": "Wyszukiwanie shaderów",
+  "thirdPartyMigotoHuntingOff": "Wyłączone",
+  "thirdPartyMigotoHuntingOn": "Włączone",
+  "thirdPartyMigotoHuntingNoMarking": "Włączone, bez oznaczania",
+  "thirdPartyMigotoHuntingHint": "Tryb deweloperski pozwala przełączać shadery, aby znaleźć wybrany shader i zapisać go do pliku. Podczas zwykłej gry pozostaw wyłączony.",
+  "thirdPartyMigotoMarkingMode": "Tryb oznaczania",
+  "thirdPartyMigotoMarkingModeHint": "Sposób wyróżniania wybranego shadera w grze: pominięcie (bez zmian), oryginalny, różowy lub monochromatyczny.",
+  "thirdPartyMigotoMarkingSkip": "Pomiń",
+  "thirdPartyMigotoMarkingOriginal": "Oryginalny",
+  "thirdPartyMigotoMarkingPink": "Różowy",
+  "thirdPartyMigotoMarkingMono": "Monochromatyczny",
+  "thirdPartyMigotoVerboseOverlay": "Szczegółowe komunikaty nakładki",
+  "thirdPartyMigotoVerboseOverlayHint": "Wyświetla na ekranie szczegółowe informacje o stanie 3DMigoto. Przydatne podczas diagnozowania problemów, ale mogą przeszkadzać w grze.",
+  "thirdPartyMigotoCacheShaders": "Zapisuj shadery w pamięci podręcznej",
+  "thirdPartyMigotoCacheShadersHint": "Wykorzystuje skompilowane shadery także po ponownym uruchomieniu gry. Wyłącz tylko podczas diagnozowania poprawek.",
+  "thirdPartyMigotoCheckForegroundWindow": "Działaj tylko na pierwszym planie",
+  "thirdPartyMigotoCheckForegroundWindowHint": "Włącza nakładkę i skróty klawiszowe tylko wtedy, gdy okno gry jest aktywne.",
+  "thirdPartyConfigApplied": "Zapisano ustawienia.",
+  "thirdPartyConfigNoIni": "Nie ma jeszcze pliku konfiguracji. Zostanie utworzony podczas instalacji.",
+  "tabSectionGeneral": "Ogólne",
+  "tabSectionConfig": "Konfiguracja",
+  "tabSectionMods": "Mody",
+  "tabDividerConfig": "KONFIGURACJA",
+  "tabDividerMods": "MODY",
+  "infoBarVersionPrefix": "YP Launcher ",
+  "infoBarLogs": "DZIENNIKI",
+  "infoBarFaq": "FAQ",
+  "infoBarWhatsNew": "NOWOŚCI",
+  "infoBarShortcut": "SKRÓT",
+  "tooltipFaq": "Czy nadal potrzebuję innych modów?",
+  "chipLodModOn": "LOD MOD EXT WŁ.",
+  "chipLodModOff": "LOD MOD EXT WYŁ.",
+  "chipReShade": "ReShade",
+  "chipNoTextures": "Brak tekstur",
+  "chipNoMods": "Brak modów",
+  "chipNoCutsceneMod": "Brak moda przerywników filmowych",
+  "chipTexturesCount": "Tekstury ({details})",
+  "@chipTexturesCount": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "chipModsCount": "{count} {count, plural, one{mod} few{mody} many{modów} other{moda}}",
+  "@chipModsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chipInjectedCount": "Wstrzyknięte: {count}",
+  "@chipInjectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chipSkRes": "SK_Res",
+  "chipCutsceneMod": "Mod przerywników filmowych ({width}×{height}, {codec})",
+  "@chipCutsceneMod": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "codec": {
+        "type": "String"
+      }
+    }
+  },
+  "warningPluginLoadingDisabled": "Wczytywanie wtyczek jest wyłączone. Obszar roboczy YoRHa Protocol nie zostanie wczytany.",
+  "warningReShadeDisabled": "Automatyczne wczytywanie ReShade jest wyłączone",
+  "warningTextureInjectionDisabled": "Wstrzykiwanie tekstur jest wyłączone",
+  "lodModDescription": "Wbudowane w NAMS poprawki grafiki powstały z inspiracji projektem Automata-LodMod autorstwa emoose i znacznie rozszerzają jego możliwości — stąd „Ext” w nazwie. Eliminują nagłe przeskoki poziomu szczegółowości, wyostrzają cienie i okluzję otoczenia, wymuszają rzucanie cieni przez wszystkie obiekty (w tym roślinność), usuwają winietę i wyłączają ręczne odrzucanie obiektów, aby te nie pojawiały się i nie znikały nagle. Dodają też kaskady cieni z osobno ustawianym rozmyciem, nową implementację poświaty, oświetlenie globalne, odblokowanie liczby klatek na sekundę z zabezpieczeniami dla zdarzeń w grze, FXAA, skalowanie renderowania i siatki mapy o wysokiej rozdzielczości.",
+  "comparisonResolutionNote": "Wszystkie obrazy porównawcze na tej karcie zarejestrowano w rozdzielczości 2560×1440.",
+  "namsDescription": "NAMS to program do wczytywania modów do NieR:Automata. Uruchamia grę we własnym procesie, wczytuje mody w trakcie działania gry i stosuje wybrane ustawienia silnika. Te opcje sterują weryfikacją, obsługą dodatkowej zawartości oraz wczytywaniem wtyczek, ReShade i 3DMigoto.",
+  "yorhaProtocolDescription": "YP Devkit (YoRHa Protocol) to wtyczka NAMS do tworzenia i testowania modów. Jej narzędzia znajdziesz w nakładce otwieranej w grze klawiszem F1. Obejmują m.in. podgląd obszarów trafień, świateł i kości, swobodną kamerę, tryb fotograficzny, tworzenie obiektów i przedmiotów oraz drzewo skryptów HAP. Na tej karcie możesz zmienić przypisania klawiszy, ustawienia obszaru roboczego, kody i losowanie przeciwników. Wszystkie te ustawienia są dostępne także w grze.",
+  "dropModelModHere": "Upuść tutaj folder lub archiwum moda zmieniającego model",
+  "dropReleaseHint": "Zwolnij przycisk, aby upuścić",
+  "dropToInstall": "Upuść, aby zainstalować",
+  "orClickToBrowse": "lub kliknij, aby wybrać plik",
+  "mixedModDetected": "Wykryto mod łączący różne typy zawartości",
+  "noOutfitsInstalled": "Nie zainstalowano jeszcze żadnych strojów",
+  "defaultNoMod": "Domyślny (bez moda)",
+  "clearAllStartupOutfits": "Usuń wszystkie przypisania strojów startowych",
+  "removeOutfitTitle": "Usunąć strój?",
+  "noModelFoundError": "Nie znaleziono modelu. Potrzebne są pliki pl000d.dat/.dtt (2B), pl010d.dat/.dtt (A2) lub pl020d.dat/.dtt (9S).",
+  "unsupportedArchiveFormat": "Nieobsługiwany format archiwum.",
+  "extractingArchive": "Rozpakowywanie archiwum…",
+  "extractingArchivePercent": "Rozpakowywanie — {percent}%",
+  "@extractingArchivePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "extractingArchivePercentFile": "Rozpakowywanie {percent}% – {file}",
+  "@extractingArchivePercentFile": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneScanningArchive": "Wyszukiwanie folderu movie w archiwum…",
+  "cutsceneCopyingFile": "Kopiowanie {current}/{total} — {name}",
+  "@cutsceneCopyingFile": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneCopyingFileBytes": "Kopiowanie {current}/{total} — {name} ({mbDone} / {mbTotal} MB)",
+  "@cutsceneCopyingFileBytes": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "mbDone": {
+        "type": "String"
+      },
+      "mbTotal": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToExtractArchive": "Nie udało się rozpakować archiwum.",
+  "extractFailedDiskFull": "Nie udało się rozpakować archiwum. Na dysku z folderem tymczasowym jest za mało wolnego miejsca. Zwolnij miejsce i spróbuj ponownie.",
+  "textureDeleteConfirmTitle": "Usunąć pakiet tekstur?",
+  "textureDeleteConfirmBody": "Trwale usunąć {name} z nams/inject/textures/? Tej operacji nie można cofnąć.",
+  "@textureDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "textureDeleteLabel": "Usuń",
+  "busyDeletingTexture": "Usuwanie pakietu tekstur…",
+  "busyDeletingCutscene": "Usuwanie moda przerywników filmowych…",
+  "busyCloseTitle": "Operacja w toku",
+  "busyCloseBody": "Program uruchamiający instaluje, usuwa lub rozpakowuje pliki. Zamknięcie go teraz może pozostawić uszkodzone lub niekompletne pliki na dysku. Poczekaj na zakończenie operacji lub wymuś zamknięcie.",
+  "busyCloseForce": "Wymuś zamknięcie",
+  "extractFailedDetail": "Nie udało się rozpakować archiwum: {detail}",
+  "@extractFailedDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "noOutfitsInstalledNotif": "Nie zainstalowano żadnych strojów.",
+  "dialogSelectModFolder": "Wybierz folder moda zmieniającego model",
+  "dialogNameOutfitShown": "Ta nazwa będzie wyświetlana w grze podczas zmiany stroju.",
+  "dropTextureHere": "Upuść tutaj folder lub archiwum z teksturami",
+  "installedToTextures": "Zainstalowano w: nams/inject/textures/",
+  "texturesPackNameTitle": "Nazwij ten pakiet",
+  "installingTextures": "Instalowanie tekstur…",
+  "textureDropAnalyzing": "Analizowanie upuszczonych plików…",
+  "textureDropNoDds": "Wśród upuszczonych plików nie znaleziono tekstur .dds. Obsługiwane są tylko pliki .dds.",
+  "cutsceneDropAnalyzing": "Analizowanie upuszczonych plików…",
+  "cutsceneDropNoUsm": "Wśród upuszczonych plików nie znaleziono przerywników filmowych w formacie .usm.",
+  "modDropAnalyzing": "Analizowanie upuszczonych plików…",
+  "modDropNotAMod": "Nie rozpoznano moda NAMS. Upuść folder lub archiwum zawierające entities/, wax/, data/ lub plik mod.toml.",
+  "modDropMisroutedCutscenes": "To wygląda na samodzielny mod przerywników filmowych. Upuść go na karcie „Przerywniki filmowe”. Przerywniki dołączane do moda należy umieścić w modzie zawierającym już entities/ lub mod.toml.",
+  "modSideInstalledTextures": "W nams/inject/textures/ zainstalowano również dołączone pakiety tekstur: {names}",
+  "@modSideInstalledTextures": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "modLooseUnpairedWarning": "Zainstalowano mod, ale dla części plików brakuje pasującego oryginalnego pliku .dat lub .dtt: {names}. Niektóre elementy moda mogą nie działać.",
+  "@modLooseUnpairedWarning": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "modBundledTexturesLabel": "Dołączone tekstury",
+  "modBundledCutscenesLabel": "Dołączone przerywniki filmowe",
+  "textureBundledWithMod": "Dołączono do moda: {modId}",
+  "@textureBundledWithMod": {
+    "placeholders": {
+      "modId": {
+        "type": "String"
+      }
+    }
+  },
+  "modUninstallAlsoTexturesLabel": "Usuń również dołączone pakiety tekstur: {names}",
+  "@modUninstallAlsoTexturesLabel": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "noTextures": "Brak tekstur",
+  "noTexturesInstalled": "Brak zainstalowanych tekstur",
+  "textureConflictHint": "Oba mody są wczytywane i częściowo zmieniają te same elementy. Umieść na górze ten mod, któremu chcesz dać pierwszeństwo.",
+  "noConflictsFound": "Nie znaleziono konfliktów. Wszystkie mody wczytują się niezależnie.",
+  "selectTextureFiles": "Wybierz pliki tekstur lub archiwa",
+  "noTextureFilesFound": "Nie znaleziono plików tekstur (.dds, .png, .tga)",
+  "cheatsAppliedNote": "Stosowane jednorazowo przy uruchomieniu gry.",
+  "cheatsNeedFirstPlaythroughOff": "Działają tylko wtedy, gdy tryb pierwszego przejścia jest wyłączony.",
+  "wipLabel": "W przygotowaniu",
+  "dropCutsceneHere": "Upuść tutaj folder lub archiwum moda przerywników filmowych",
+  "cutsceneMovieHint": "Mod musi zawierać folder movie/ z plikami .usm",
+  "cutsceneNamingTitle": "Nazwij ten mod przerywników filmowych",
+  "removeCutsceneModTitle": "Usunąć mod przerywników filmowych?",
+  "noCutsceneModsInstalled": "Nie zainstalowano jeszcze żadnych modów przerywników filmowych",
+  "cutsceneHowItWorks1": "Zmodyfikowane przerywniki filmowe są wczytywane z nams/cutscenes/ zamiast z data/movie/.",
+  "cutsceneHowItWorks2": "Jeśli zmodyfikowanego pliku brakuje lub jest on uszkodzony, odtwarzany jest oryginał.",
+  "cutsceneBannerTitle": "Mody przerywników filmowych nie zmieniają plików gry",
+  "cutsceneStructurePath": "nams/cutscenes/<mod_name>/movie/<filename>.usm",
+  "cutsceneFolderNameLimit": "Nazwa folderu może mieć maksymalnie 27 znaków.",
+  "cutsceneMigrationTitle": "Wykryto zmodyfikowane przerywniki filmowe w data/movie/",
+  "cutsceneMigrationBody": "Bezpośrednio w data/movie/ znaleziono {count, plural, one{{count} zmodyfikowany plik przerywnika filmowego} few{{count} zmodyfikowane pliki przerywników filmowych} many{{count} zmodyfikowanych plików przerywników filmowych} other{{count} zmodyfikowanego pliku przerywnika filmowego}}. Takie pliki trwale nadpisują oryginały. Następnym razem zainstaluj mod na tej karcie. Jeśli nie uda się wczytać zmodyfikowanego pliku, gra odtworzy oryginał.",
+  "@cutsceneMigrationBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMovieFolderFound": "Nie znaleziono folderu movie/ z plikami .usm.",
+  "noUsmFilesFound": "W modzie nie znaleziono plików .usm.",
+  "onboardingWelcomeTitle": "NAMS i YoRHa Protocol",
+  "onboardingWelcomeSubtitle": "NAMS wczytuje mody i wtyczki do NieR:Automata. W programie uruchamiającym możesz zarządzać profilami modów, oglądać stroje w 3D oraz konfigurować tekstury i przerywniki filmowe.\n\nZestaw narzędzi YoRHa Protocol pozwala przeglądać obiekty gry, tworzyć instancje obiektów w świecie gry i dodawać własną zawartość. Zacznij od wskazania folderu z grą.",
+  "onboardingSelectTitle": "Wybierz instalację NieR:Automata",
+  "onboardingSearchingDrives": "Skanowanie wszystkich dysków…",
+  "onboardingSearchingNier": "Wyszukiwanie NieR:Automata…",
+  "onboardingSelectInstallation": "Wybierz instalację",
+  "onboardingFirstPlaythroughTitle": "Czy grasz po raz pierwszy?",
+  "onboardingFirstPlaythroughHint": "Możemy ukryć spoilery.",
+  "onboardingFirstYes": "Tak, ukryj funkcje zawierające spoilery",
+  "onboardingFirstNo": "Nie, pokaż wszystko",
+  "onboardingMigrationAskTitle": "Czy ta instalacja NieR miała już mody?",
+  "onboardingMigrationAskBody": "Automatycznie wykryjemy Twoją poprzednią konfigurację.",
+  "onboardingMigrationYes": "Tak",
+  "onboardingMigrationNo": "Nie",
+  "onboardingMigrationResultsTitle": "Wyniki wykrywania",
+  "onboardingMigrationResultsBody": "",
+  "onboardingMigrationNothingFound": "Nic nie wykryto. Instalacja jest czysta.",
+  "onboardingMigrationActionReshadeKept": "Wyłączono. NAMS ma własny efekt głębi ostrości. Możesz ponownie włączyć ReShade w ustawieniach NAMS.",
+  "onboardingMigrationActionReshadeIncompatible": "Wersja z dodatkami lub ImGui. Zastąp ją zgodną wersją albo usuń.",
+  "onboardingMigrationActionTextures": "Zostaną wczytane automatycznie.",
+  "onboardingMigrationActionLodMod": "Zaimportowano LodMod.ini.",
+  "onboardingMigrationActionSkRes": "Wykryto automatycznie.",
+  "onboardingMigrationActionNaiom": "Ustawienia NAIOM zostaną automatycznie zaimportowane do NAMS. Następnie możesz usunąć stare pliki NAIOM (dinput8.dll, NAIOM.ini).",
+  "onboardingMigrationActionCutscenes": "Już zintegrowane.",
+  "onboardingMigrationActionExistingMods": "Już zainstalowane. Zachowano bez zmian.",
+  "onboardingMigrationLabelExistingMods": "{count, plural, one{{count} mod w nams/mods/} few{{count} mody w nams/mods/} many{{count} modów w nams/mods/} other{{count} moda w nams/mods/}}",
+  "@onboardingMigrationLabelExistingMods": { "placeholders": { "count": { "type": "int" } } },
+  "onboardingModInstallAskTitle": "Zainstalować mod przed uruchomieniem gry?",
+  "onboardingModInstallAskBody": "Masz archiwum .zip lub folder z modem? Możesz go teraz zainstalować. Obsługiwane są też pakiety tekstur.\n(Przerywniki filmowe mają własną kartę. Możesz je tam zainstalować później.)",
+  "onboardingModInstallYes": "Tak, zainstaluj teraz mod",
+  "onboardingModInstallSkip": "Nie, pomiń na razie",
+  "onboardingModInstallTitle": "Dodaj swój pierwszy mod",
+  "onboardingModInstallBody": "Możesz użyć archiwum .zip, .7z lub folderu.",
+  "onboardingModInstallSubBody": "Pliki gry pozostaną bezpieczne.",
+  "onboardingModInstallBusy": "Instalowanie…",
+  "onboardingModInstallInspecting": "Sprawdzanie moda…",
+  "onboardingModInstallExtractingPercent": "Rozpakowywanie… {percent}%",
+  "@onboardingModInstallExtractingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingModInstallExtractingFile": "Rozpakowywanie {percent}% – {file}",
+  "@onboardingModInstallExtractingFile": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingModInstallNotAMod": "Nie rozpoznano prawidłowego moda NAMS. Sprawdź, czy archiwum .zip lub .7z zawiera plik mod.toml lub ma obsługiwany układ danych.",
+  "onboardingTexturePackChip": "{name} (pakiet tekstur)",
+  "@onboardingTexturePackChip": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "onboardingModInstallFailed": "Nie udało się zainstalować: {reason}",
+  "@onboardingModInstallFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitGuideTitle": "Jak założyć nowy strój",
+  "outfitGuideIntro": "Zainstalowano strój „{name}”. Możesz go założyć na trzy sposoby:",
+  "@outfitGuideIntro": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "outfitGuideWardrobeTitle": "Garderoba YoRHa Protocol",
+  "outfitGuideWardrobeBody": "W grze naciśnij {key}, aby otworzyć YoRHa Protocol. Kliknij ikonę garderoby w lewym górnym rogu i wybierz strój.",
+  "@outfitGuideWardrobeBody": {
+    "placeholders": {
+      "key": {"type": "String"}
+    }
+  },
+  "outfitGuideNpcTitle": "Multi-Outfit NPC",
+  "outfitGuideNpcBody": "Porozmawiaj z postacią z moda Multi-Outfit NPC w obozie ruchu oporu i wybierz strój.",
+  "outfitGuideNpcLink": "Pobierz Multi-Outfit NPC",
+  "outfitGuideDefaultTitle": "Noś strój od uruchomienia gry",
+  "outfitGuideDefaultBody": "W menedżerze modów wybierz mod i kliknij gwiazdkę obok postaci. Postać założy strój przy każdym uruchomieniu gry. Wymaga to włączenia opcji „Domyślne stroje” na karcie NAMS.",
+  "outfitGuideCompatNote": "Ten mod dodaje też strój jako przedmiot, więc możesz go kupić w sklepie lub założyć z ekwipunku.",
+  "outfitGuideDone": "Rozumiem",
+  "onboardingModInstallNoGameDir": "Nie wybrano jeszcze folderu gry. Wróć i wskaż swoją instalację.",
+  "onboardingModInstallInstalledHeader": "Zainstalowano:",
+  "onboardingModInstallSkipButton": "Pomiń",
+  "onboardingModInstallDoneButton": "Gotowe",
+  "onboardingModInstallPickerTitle": "Wybierz mod (.zip, .7z) lub otwórz folder",
+  "onboardingModInstallFolderPickerTitle": "Wybierz folder moda",
+  "onboardingReadyTitle": "Wszystko gotowe!",
+  "onboardingCreateShortcut": "Utwórz skrót na pulpicie",
+  "onboardingFirstPlaythroughSpoilerFree": "Pierwsze przejście (bez spoilerów)",
+  "onboardingFullAccess": "Pełny dostęp",
+  "detectionReShade": "ReShade",
+  "detectionHDTextures": "Tekstury HD",
+  "detectionLodMod": "LOD Mod (Automata-LodMod)",
+  "detectionSkRes": "Tekstury Special K (SK_Res)",
+  "detectionNaiom": "NAIOM",
+  "detectionCutscenes": "Mody przerywników filmowych (nams/cutscenes)",
+  "detectionCustomMovie": "Zmodyfikowane przerywniki filmowe w data/movie/",
+  "detectionDetected": "Wykryto",
+  "detectionReShadeIncompatible": "Niezgodna wersja (dodatki/ImGui)",
+  "detectionNotFound": "Nie znaleziono",
+  "detectionNoneFound": "Nic nie znaleziono",
+  "detectionLodModMigrated": "Znaleziono i przeniesiono do NAMS",
+  "detectionSkResAuto": "Znaleziono. Wczytywanie automatyczne",
+  "detectionNaiomPending": "Znaleziono. Ustawienia są importowane automatycznie",
+  "detectionNoneInstalled": "Brak zainstalowanych",
+  "detectionCustomMovieHint": "Znaleziono. Użyj nams/cutscenes/, aby w razie problemów gra mogła odtworzyć oryginał",
+  "detectionInstalled": "Zainstalowano",
+  "detectionCustomFilesDetected": "Wykryto zmodyfikowane pliki",
+  "detectionMigratedIntoNams": "Przeniesiono do NAMS",
+  "detectionLoadedAutomatically": "Wczytano automatycznie",
+  "detectionMigrationComingSoon": "Ustawienia zaimportowano automatycznie",
+  "detectionNotSet": "Nie ustawiono",
+  "labelGame": "Gra",
+  "labelMode": "Tryb",
+  "labelDlc": "DLC",
+  "labelNoDlc": "Brak DLC",
+  "searchingForNier": "Wyszukiwanie NieR:Automata…",
+  "autoButton": "AUTO",
+  "nierFound": "Znaleziono NieR:Automata",
+  "selectInstallation": "Wybierz swoją instalację:",
+  "notYourGame": "To nie ta instalacja?",
+  "searchAllDrives": "Przeszukaj wszystkie dyski",
+  "selectManually": "Wybierz ręcznie",
+  "notFoundTitle": "Nie znaleziono gry",
+  "notFoundMessage": "Nie znaleziono NieR:Automata przez Steam. Przeszukać wszystkie dyski? Może to potrwać do 30 sekund.",
+  "scanDrives": "Skanuj dyski",
+  "confirmInstallation": "Czy to właściwa instalacja?",
+  "cancelButton": "Anuluj",
+  "noSelectManually": "Nie, wybiorę ręcznie",
+  "yesButton": "Tak",
+  "installationsFoundTitle": "Znalezione instalacje NieR:Automata",
+  "validInstallations": "Prawidłowe instalacje (z folderem data):",
+  "withoutDataFolder": "Bez folderu data:",
+  "noLogEntries": "Nie znaleziono wpisów w dzienniku",
+  "noLogMatches": "Żaden wpis w dzienniku nie pasuje do wyszukiwania",
+  "logViewerTitle": "PODGLĄD DZIENNIKA",
+  "logSearchPlaceholder": "Szukaj według poziomu, modułu lub treści…",
+  "logLiveBadge": "NA ŻYWO",
+  "logAutoScroll": "Automatycznie przewijaj do najnowszych wpisów",
+  "entriesSuffix": "poz.",
+  "scrollToBottom": "Przewiń na dół",
+  "openLogsFolder": "Otwórz folder dzienników",
+  "diagnosticsButton": "Przygotuj raport diagnostyczny",
+  "diagnosticsSubtitle": "Zbierz pełny raport o instalacji (pliki gry, mody, ReShade/3DMigoto i ustawienia), aby dołączyć go do prośby o pomoc.",
+  "copyCommandTitle": "Polecenie ręcznego uruchomienia gry",
+  "copyCommandDesc": "Jeśli gra nie uruchamia się z programu uruchamiającego, skopiuj polecenie NAMS i wykonaj je w terminalu. NAMS wyświetli tam przyczynę błędu, co ułatwi diagnozę.",
+  "copyCommandButton": "Kopiuj polecenie",
+  "diagnosticsTitle": "Podsumowanie diagnostyki",
+  "diagnosticsCollecting": "Zbieranie danych diagnostycznych…",
+  "diagnosticsCopy": "Kopiuj podsumowanie",
+  "diagnosticsCopied": "Skopiowano podsumowanie do schowka",
+  "diagnosticsSaveFull": "Zapisz pełny raport",
+  "diagnosticsSavedAt": "Zapisano pełny raport w {path}",
+  "@diagnosticsSavedAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "modsTutorialBack": "Wstecz",
+  "modsTutorialNext": "Dalej",
+  "modsTutorialFinish": "Rozumiem",
+  "modsTutorialSkip": "Pomiń",
+  "modsTutorialMenuInstall": "Jak zainstalować mod",
+  "modsTutorialMenuProfiles": "Jak działają profile",
+
+
+
+  "modsTutorialHelpTooltip": "Samouczki i pomoc",
+
+  "modsTutorialInstallStep1Title": "Upuść tutaj mod",
+  "modsTutorialInstallStep1Body": "To karta **Menedżer modów**. Tutaj instaluje się mody postaci, stroje i inne mody zmieniające rozgrywkę.\n\nPrzeciągnij pobrane z Nexus Mods archiwum `.zip`, `.7z` lub `.rar` na to pole albo kliknij je, aby wybrać plik. Program uruchamiający rozpakuje archiwum, sprawdzi układ plików i umieści je we właściwym miejscu. Nie musisz rozpakowywać plików samodzielnie.\n\n**Warto wiedzieć:** oryginalne pliki gry pozostają nienaruszone. Mody trafiają do osobnego folderu `nams/`, więc w dowolnej chwili możesz uruchomić grę bez modów przez Steam.",
+  "modsTutorialInstallStep3Title": "Zainstalowane mody",
+  "modsTutorialInstallStep3Body": "Tutaj znajdziesz wszystkie zainstalowane mody.\n\n**Przełącznik po prawej** włącza lub wyłącza mod. Wyłączony mod pozostaje na dysku, ale nie zostanie wczytany przy następnym uruchomieniu gry.\n\n**Gra zamyka się podczas uruchamiania?** Wyłącz połowę modów i uruchom grę ponownie. Powtarzaj tę próbę, za każdym razem dzieląc podejrzaną grupę na pół.\n\n**Ostrzeżenia** oznaczają mody, które ze sobą kolidują, np. zastępują ten sam strój. To częsta przyczyna awarii przed pojawieniem się ekranu tytułowego.",
+  "modsTutorialInstallStep4Title": "Szczegóły moda",
+  "modsTutorialInstallStep4Body": "Kliknij mod na liście, aby zobaczyć jego autora, wersję, wprowadzane zmiany, konflikty z innymi modami oraz **dołączone pakiety tekstur lub przerywniki filmowe**.\n\nJeśli mod nie działa, tutaj zwykle znajdziesz przyczynę, np. *wymaga nowszej wersji NAMS* lub *koliduje z innym modem*. Dowiesz się o tym **przed** kliknięciem przycisku „Graj”.\n\nPrzycisk **Odinstaluj** usuwa mod wraz z dołączonymi dodatkami.",
+  "modsTutorialInstallStep5Title": "Samodzielne pakiety tekstur → karta Tekstury",
+  "modsTutorialInstallStep5Body": "**Mody zawierające tylko tekstury**, np. pakiety HD czy zmiany kolorystyki, mają własną kartę.\n\nKliknij **Tekstury** na pasku bocznym i przeciągnij tam archiwum `.zip`. Program uruchamiający rozpozna jego zawartość.\n\n**Uwaga:** jeśli mod postaci *zawiera* własne tekstury, zainstalują się one automatycznie wraz z modem. Karta Tekstury służy do instalowania **samodzielnych** pakietów tekstur.",
+  "modsTutorialInstallStep6Title": "Mody przerywników filmowych → karta Przerywniki filmowe",
+  "modsTutorialInstallStep6Body": "**Mody przerywników filmowych**, np. filmy w jakości HD lub zmienione nagrania, również mają własną kartę.\n\nAby je zainstalować, kliknij **Przerywniki filmowe** na pasku bocznym.\n\n**Tak jak w przypadku tekstur:** przerywniki dołączone do moda postaci instalują się automatycznie. Karta Przerywniki filmowe służy do instalowania **samodzielnych** pakietów.",
+  "modsTutorialInstallStep7Title": "Kliknij Graj",
+  "modsTutorialInstallStep7Body": "Wróć na kartę **Program uruchamiający** i kliknij **GRAJ**. Mody są wczytywane od nowa przy każdym uruchomieniu gry, więc nie musisz ponownie uruchamiać tego programu.\n\n### Jeśli gra się zamyka\n\nOtwórz **Dzienniki** w prawym dolnym rogu. Moduł wczytywania modów zazwyczaj podaje tam nazwę wadliwego moda. Wróć tutaj i go wyłącz.\n\n### Gra nadal nie działa po wyłączeniu wszystkich modów?\n\nJeśli kiedykolwiek do folderu `<gameDir>/data/` dodano ręcznie pliki `.dat` lub `.dtt`, także za pomocą innego menedżera modów, silnik gry nadal je wczytuje. Moduł wczytywania modów ich nie widzi i nie może ich wyłączyć. Ten program unika takich problemów, przechowując każdy mod oddzielnie w `nams/mods/<modId>/`. Oryginalne pliki gry pozostają nienaruszone.\n\nOtwórz **Dzienniki → Diagnostyka** i sprawdź sekcję *Pliki dodane ręcznie w data/*. Zawiera ona pozostałości starszych instalacji. Przenieś wymienione foldery poza `data/`, aby przywrócić czystą instalację gry.",
+
+  "modsTutorialProfilesStep1Title": "Do czego służą profile",
+  "modsTutorialProfilesStep1Body": "Profile pozwalają przechowywać kilka niezależnych zestawów modów.\n\nNa przykład:\n\n- Profil **główny** z modami, których używasz podczas gry.\n- Profil **testowy** do sprawdzania nowych modów.\n\nJeśli nowy mod powoduje problemy, możesz wrócić do gry, przełączając się na profil **główny**. Zestawy modów pozostają rozdzielone.\n\n**Ważne:** mody z nieaktywnego profilu pozostają na dysku. Wrócą do gry, gdy ponownie wybierzesz ten profil.",
+  "modsTutorialProfilesStep2Title": "Utwórz profil",
+  "modsTutorialProfilesStep2Body": "Kliknij **NOWY** na pasku profili, wpisz nazwę i zatwierdź.\n\nProgram uruchamiający utworzy pusty profil i przełączy się na niego. Mody z poprzedniego profilu pozostaną bezpieczne na dysku.\n\nTeraz możesz instalować mody w nowym profilu. Nie wpłynie to na pozostałe zestawy.",
+  "modsTutorialProfilesStep3Title": "Przełączanie, zmiana nazwy i usuwanie",
+  "modsTutorialProfilesStep3Body": "**Przełącz** – wybierz profil z listy rozwijanej. Lista modów zmieni się od razu.\n\n**Zmień nazwę** – nadaj profilowi nową nazwę, zachowując jego zawartość.\n\n**Usuń** – trwale usuń nieaktywny profil. Nie można usunąć profilu aktywnego ani ostatniego dostępnego.\n\nCałe przełączenie odbywa się w jednym kroku. Jeśli coś się nie uda, program automatycznie przywróci poprzedni stan.",
+  "modsTutorialProfilesStep4Title": "Co zależy od profilu, a co jest wspólne",
+  "modsTutorialProfilesStep4Body": "**Osobne dla każdego profilu** (zmienia się po przełączeniu):\n\n- Zainstalowane mody\n- Stan włączenia poszczególnych modów\n- Tekstury dołączone do modów\n\n**Wspólne dla wszystkich profili** (pozostaje bez zmian):\n\n- Samodzielne pakiety tekstur zainstalowane na karcie Tekstury\n- Mody przerywników filmowych\n- Wtyczki\n- Wszystkie ustawienia programu uruchamiającego\n\nPrzełączanie profili dotyczy więc tylko zawartości powiązanej z modami. Konfiguracja globalna obowiązuje niezależnie od profilu.",
+
+  "platformUnsupportedTitle": "Nie można uruchomić gry na tej platformie",
+  "platformUnsupportedLinux": "NieR:Automata to gra dla systemu Windows. Aby działała w systemie Linux, potrzebuje warstwy zgodności.\n\nZainstaluj Steam z Protonem (gra działa pod nim poprawnie) lub zainstaluj CrossOver albo Wine. Gdy środowisko będzie dostępne, program uruchamiający będzie mógł uruchomić grę.\n\nSam system Linux bez warstwy zgodności nie uruchomi gry.",
+  "platformUnsupportedMacos": "NieR:Automata to gra dla systemu Windows. Uruchom program uruchamiający przez CrossOver lub Wine. Ta metoda działała wcześniej, ale od dłuższego czasu nie była sprawdzana. Sam macOS bez warstwy zgodności nie uruchomi gry.\n\nJeśli udało Ci się uruchomić grę w inny sposób, używaj bezpośrednio wiersza poleceń zamiast tego programu.",
+  "playDisabledTooltip": "Uruchomienie gry na tej platformie jest niedostępne",
+  "diagnosticsClose": "Zamknij",
+  "diagnosticsSectionDataOverlay": "Pliki dodane ręcznie w data/",
+  "diagnosticsSectionExternalLegacy": "Narzędzia zewnętrzne i starsze wersje",
+  "diagnosticsSectionGameRootExtras": "Dodatkowe pliki w folderze głównym gry",
+  "diagnosticsSectionGameIdentity": "Wersja i dane gry",
+  "diagnosticsSectionNamsHealth": "Stan NAMS",
+  "diagnosticsSectionReshade": "ReShade",
+  "diagnosticsSectionMigoto": "3DMigoto",
+  "diagnosticsSectionTexturePacks": "Pakiety tekstur",
+  "diagnosticsSectionVanillaDrops": "Pliki dodane do oryginalnego folderu data/",
+  "diagnosticsSectionNonDefault": "Ustawienia inne niż domyślne",
+  "diagnosticsSectionRecentIssues": "Ostatnie problemy z NAMS",
+  "diagnosticsSectionFindings": "Wyniki analizy",
+  "diagnosticsNoFindings": "Nie znaleziono problemów",
+  "diagnosticsExeVariant": "Plik EXE: {variant}",
+  "@diagnosticsExeVariant": { "placeholders": { "variant": { "type": "String" } } },
+  "diagnosticsExeUnsupported": "nieobsługiwana wersja",
+  "diagnosticsDlcPresent": "DLC",
+  "diagnosticsGameRunning": "gra działa",
+  "diagnosticsNamsPresent": "NAMS.exe",
+  "diagnosticsMissingFiles": "{count, plural, one{{count} brakujący plik} few{{count} brakujące pliki} many{{count} brakujących plików} other{{count} brakującego pliku}}",
+  "@diagnosticsMissingFiles": { "placeholders": { "count": { "type": "int" } } },
+  "diagnosticsInstalled": "zainstalowano",
+  "diagnosticsEnabled": "włączono",
+  "diagnosticsShadersMissing": "brak shaderów",
+  "diagnosticsTexturePacksUnavailable": "Nie można pobrać informacji o teksturach z NAMS",
+  "diagnosticsExtraFile": "dodatkowy",
+  "diagnosticsFileCount": "{count, plural, one{{count} plik} few{{count} pliki} many{{count} plików} other{{count} pliku}}",
+  "@diagnosticsFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticsMoreItems": "… i jeszcze {count}",
+  "@diagnosticsMoreItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refreshButton": "Odśwież",
+  "tabModloaderLabel": "NAMS",
+  "tabYorhaLabel": "YoRHa Protocol",
+  "configEditorTitle": "EDYTOR KONFIGURACJI",
+  "changelogTitle": "NOWOŚCI",
+  "tipDragTextures": "Przeciągaj mody tekstur bezpośrednio na kartę Tekstury",
+  "tipHdCutscenes": "Mody przerywników filmowych HD są wykrywane i konfigurowane automatycznie",
+  "tipLodModPreviews": "Ustawieniom LOD Mod Ext towarzyszą podglądy pokazujące obraz przed zmianą i po niej",
+  "tipFaqButton": "Kliknij FAQ, aby sprawdzić, które mody zastępuje YoRHa Protocol",
+  "tipReShadeAuto": "ReShade jest wykrywany automatycznie i nie wymaga ręcznej konfiguracji",
+  "tipFreecam": "YoRHa Protocol ma wbudowaną swobodną kamerę z możliwością zapisywania pozycji",
+  "tipCustomQuests": "Wkrótce będzie można tworzyć własne zadania",
+  "sectionNams": "NAMS",
+  "sectionTextureInjection": "PODMIANA TEKSTUR",
+  "sectionLodMod": "LOD MOD EXT",
+  "sectionLevelOfDetail": "POZIOM SZCZEGÓŁOWOŚCI",
+  "sectionAmbientOcclusion": "OKLUZJA OTOCZENIA",
+  "sectionShadows": "CIENIE",
+  "sectionPostProcessing": "PRZETWARZANIE KOŃCOWE",
+  "labelValidateModelData": "Sprawdzaj dane modeli",
+  "tooltipValidateModelData": "Gra sprawdza poprawność danych podczas wczytywania modeli. Zwykle pomija błędy i nadal używa uszkodzonych danych, co może powodować niewidoczne modele lub błędy obrazu. Po włączeniu tej opcji NAMS wyświetli okno z nazwą wadliwego modelu i przyczyną błędu.",
+  "labelPreloadMaxDimension": "Maksymalny wymiar wstępnie wczytywanych tekstur",
+  "tooltipPreloadMaxDimension": "Maksymalny wymiar tekstur wczytywanych do pamięci RAM przy uruchomieniu gry. 2048 to ustawienie domyślne, 4096 obejmuje tekstury do 4K, a 16384 – wszystkie tekstury. Wyższa wartość wydłuża wczytywanie, ale ogranicza przycięcia podczas gry.",
+  "labelPreloadAllTextures": "Wczytaj wstępnie wszystkie tekstury",
+  "tooltipPreloadAllTextures": "Wczytuje do pamięci RAM WSZYSTKIE tekstury, niezależnie od rozmiaru. Eliminuje przycięcia związane z doczytywaniem tekstur, ale wymaga co najmniej 32 GB RAM i znacznie wydłuża uruchamianie gry.",
+  "labelEnableLodMod": "Włącz LodMod Ext",
+  "tooltipEnableLodMod": "Główny przełącznik wszystkich poprawek i przeróbek graficznych LodMod Ext.",
+  "labelLodMultiplier": "Mnożnik LOD",
+  "tooltipLodMultiplier": "Określa, kiedy gra przełącza modele na niższy poziom szczegółowości. 0 wyłącza przełączanie (najwyższa jakość, brak nagłych zmian szczegółowości). Przy 0,75 gra obniża szczegółowość bliżej kamery, co odciąża GPU. Odległość zanikania modeli pozostaje bez zmian. 1 to wartość z oryginalnej gry. 10 zachowuje szczegóły w oddali i ogranicza przenikanie okluzji otoczenia.",
+  "lodMultiplierOptionQuality": "0 – najwyższa jakość",
+  "lodMultiplierOptionPerformance": "0,75 – wydajność",
+  "lodMultiplierOptionVanilla": "1 – jak w oryginale",
+  "lodMultiplierOptionFar": "10 – szczegóły w oddali",
+  "labelDisableManualCulling": "Wyłącz ręczne ukrywanie geometrii",
+  "tooltipDisableManualCulling": "Zapobiega niespodziewanemu znikaniu modeli i geometrii przy określonych odległościach lub kątach kamery. Rozwiązuje m.in. problem znikającego wnętrza centrum handlowego po przejściu przez most i budynków za obozem. Nieliczne źle wyglądające uproszczone modele, które mogłyby się pojawić, są odfiltrowywane.",
+  "labelDisableCameraCulling": "Wyłącz ukrywanie obiektów zależne od kamery",
+  "tooltipDisableCameraCulling": "Zapobiega znikaniu i ponownemu pojawianiu się trawy, krzewów i drobnych obiektów przy poruszaniu kamerą. Mapa ukrywa część z nich w określonych położeniach kamery, zakładając, że ich wtedy nie widać. Przy większym zasięgu widzenia, np. po włączeniu sektorów mapy w wysokiej rozdzielczości lub zwiększeniu zasięgu pojawiania się obiektów, takie zmiany stają się widoczne. Opcja może obniżyć liczbę klatek na sekundę w miejscach porośniętych trawą. Działa od razu.",
+  "labelLayoutSpawnRange": "Zasięg pojawiania się obiektów",
+  "tooltipLayoutSpawnRange": "Odległość od gracza, w jakiej pojawiają się trawa, krzewy, gruz i inne drobne obiekty na mapie. 100 m to wartość oryginalna. Mniejszy zasięg poprawia płynność, ale obiekty pojawiają się bliżej gracza. Większy zasięg wypełnia dalszą część krajobrazu kosztem płynności w miejscach porośniętych trawą. Zmiana dotyczy nowych obiektów. Już widoczne pozostają do czasu zwolnienia danej części mapy z pamięci.",
+  "labelLayoutSpawnEverything": "Wczytuj wszystkie obiekty mapy",
+  "tooltipLayoutSpawnEverything": "Każda kępa trawy, krzew i drobny obiekt pojawią się po wczytaniu danej części mapy, niezależnie od odległości od gracza. Pomija ustawienie zasięgu pojawiania się obiektów. Obiekty nadal są dodawane kolejno, więc nowo wczytany obszar wypełnia się stopniowo. Może obniżyć liczbę klatek na sekundę w miejscach porośniętych trawą.",
+  "labelAoFullResolution": "AO w pełnej rozdzielczości",
+  "tooltipAoFullResolution": "Oblicza okluzję otoczenia (AO) w pełnej rozdzielczości zamiast w połowie rozdzielczości. Dzięki temu cieniowanie lepiej oddaje kształt cienkich obiektów i drobnych krawędzi. Zwiększa obciążenie GPU. Wymaga włączenia okluzji otoczenia w ustawieniach grafiki gry. Działa od razu.",
+  "labelShadowResolution": "Rozdzielczość cieni",
+  "tooltipShadowResolution": "Rozmiar tekstury mapy cieni. Większa wartość daje ostrzejsze cienie i bardziej obciąża GPU. 2048 to ustawienie oryginalne, 4096 wyraźnie poprawia jakość, a 8192 daje bardzo ostre cienie. Wartość musi być potęgą dwójki. Ostrość zależy też od zasięgu cieni: przy większym zasięgu ta sama tekstura pokrywa większy obszar i jakość spada.",
+  "labelDistanceMultiplier": "Mnożnik zasięgu",
+  "tooltipDistanceMultiplier": "Mnoży zasięg rysowania cieni właściwy dla danej sceny. Przy 2,0 cienie widać dwa razy dalej. Wartość oryginalna to 1,0. Wyłącz poniższe limity minimalny i maksymalny albo użyj ich, aby ograniczyć zasięg wynikający z mnożnika.",
+  "labelDistanceMinimum": "Minimalny zasięg",
+  "tooltipDistanceMinimum": "Dolna granica zasięgu rysowania cieni. 0 oznacza brak dolnej granicy. Wartość około 70 przy rozdzielczości 8192 zapewnia jakość zbliżoną do oryginalnej przy znacznie większym zasięgu.",
+  "labelDistanceMaximum": "Maksymalny zasięg",
+  "tooltipDistanceMaximum": "Górna granica zasięgu rysowania cieni. 0 oznacza brak górnej granicy. Warto ustawić limit, jeśli domyślne zasięgi gry powodują spadki wydajności.",
+  "labelDistancePss": "Zasięg PSS",
+  "tooltipDistancePss": "Włącza rozkład cieni PSS, który wyrównuje ich jakość na różnych odległościach. 0 wyłącza efekt. W niektórych miejscach wygląda bardzo dobrze, a w innych cienie mogą być rozmyte. Ustaw wartość znacznie większą niż pozostałe zasięgi (około 1500 na rozległych otwartych obszarach).",
+  "labelFilterStrengthBias": "Korekta siły filtra",
+  "tooltipFilterStrengthBias": "Zmienia siłę filtra rozmywającego cienie w poszczególnych scenach. 0 wyłącza korektę, −1 wyostrza cienie, a wartości dodatnie je zmiękczają. Gra używa różnych wartości zależnie od otoczenia (np. w lesie cienie są bardziej miękkie). Możesz ograniczyć wynik wartościami minimalną i maksymalną.",
+  "labelFilterStrengthMin": "Minimalna siła filtra",
+  "tooltipFilterStrengthMin": "Ustawia minimalną siłę filtrowania cieni we wszystkich obszarach. 0 wyłącza limit. Wartość domyślna zależy od sceny (zwykle około 4). Dolna granica zapobiega zbyt ostrym cieniom.",
+  "labelFilterStrengthMax": "Maksymalna siła filtra",
+  "tooltipFilterStrengthMax": "Ustawia maksymalną siłę filtrowania cieni we wszystkich obszarach. 0 wyłącza limit. Wartość domyślna zależy od sceny (zwykle około 4). Górna granica zapobiega nadmiernemu rozmyciu cieni.",
+  "labelHqShadowModels": "Wysokiej jakości modele cieni",
+  "tooltipHqShadowModels": "Do rysowania cieni używa szczegółowych modeli animowanych w czasie rzeczywistym zamiast statycznych modeli uproszczonych. Dzięki temu np. cienie drzew poruszają się na wietrze. Opcja eksperymentalna. Sprawdza się w ruinach miasta, ale w niektórych miejscach może powodować problemy.",
+  "labelForceAllShadowModels": "Wymuś rzucanie cieni przez wszystkie modele",
+  "tooltipForceAllShadowModels": "Wymusza rzucanie cieni przez wszystkie modele, nawet drobne obiekty, takie jak kamienie. Trawa wymaga osobnego włączenia opcji „Cienie trawy”. Opcja eksperymentalna. Sporadycznie niewidoczne modele mogą rzucać cienie, choć dotąd nie zaobserwowano tego problemu.",
+  "labelShadowForceAllFilters": "Wykluczone siatki",
+  "tooltipShadowForceAllFilters": "Po włączeniu opcji wymuszającej rzucanie cieni przez wszystkie modele te z nich, które zawierają siatkę o jednej z podanych nazw, zachowają oryginalne ustawienia cieni. Nazwa musi być identyczna, z pominięciem wielkości liter. Działa od razu.",
+  "shadowForceAllFiltersAdd": "Dodaj siatkę",
+  "shadowForceAllFiltersEmpty": "Brak wykluczeń. Wymuszone rzucanie cieni dotyczy wszystkich modeli.",
+  "labelGrassShadows": "Cienie trawy",
+  "tooltipGrassShadows": "Trawa i inne obiekty z domyślnie wyłączonymi cieniami również rzucają cienie. Działa od razu.",
+  "labelDisableVignette": "Wyłącz winietę",
+  "tooltipDisableVignette": "Usuwa przyciemnienie krawędzi ekranu. Niektóre ekrany wczytywania mają winietę zapisaną w teksturze.",
+  "configAppliesOnRestart": "Wymaga ponownego uruchomienia gry",
+  "configAppliesLive": "Działa od razu",
+  "dropZoneBrowseFolder": "Lub wybierz folder",
+  "labelGiEnabled": "Włącz globalne oświetlenie",
+  "tooltipGiEnabled": "Efekt nazywany w FAR globalnym oświetleniem w każdej klatce przeszukuje dla każdego piksela wszystkie wczytane mapy sześcienne odbić, aby wybrać najbliższe. Ta opcja ogranicza wyszukiwanie do map najbliższych kamery. FAR skraca listę według kolejności wczytywania, przez co może pominąć pobliskie mapy, a powierzchnie w pobliżu tracą blask i ciemnieją. Tutaj zachowane są najbliższe mapy, więc widoczne z bliska obiekty zachowują oświetlenie i odbicia przy niższym koszcie obliczeń. Tylko dalekie odbicia korzystają z mniej dokładnej mapy. Działa od razu.",
+  "labelGiWorkgroupSize": "Liczba zachowanych map sześciennych odbić",
+  "tooltipGiWorkgroupSize": "Liczba najbliższych kamerze map sześciennych odbić sprawdzanych dla każdego piksela. 128 zachowuje wszystkie mapy z oryginalnej gry. Wartości 64, 32 i 16 stopniowo obniżają koszt obliczeń kosztem szczegółowości odległych odbić.",
+  "labelGiMinLightExtent": "Minimalny zasięg świateł GI",
+  "tooltipGiMinLightExtent": "Pomija małe, odległe źródła światła przy obliczaniu globalnego oświetlenia. Przy 0,0 uwzględniane są wszystkie światła, a przy 0,5 pomijanych jest ich wiele. Zakres: 0,0–1,0.",
+  "cardExperimental": "FUNKCJE EKSPERYMENTALNE",
+  "cardBloom": "POŚWIATA",
+  "configParseErrorTitle": "Nie udało się odczytać pliku {file}",
+  "@configParseErrorTitle": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "configParseErrorBody": "Plik ma niepoprawny format TOML. Program uruchamiający wyświetla wartości domyślne i nie nadpisze pliku, dopóki nie będzie można go odczytać. Popraw plik w edytorze tekstu i zapisz go. Program automatycznie wykryje zmiany.",
+  "subheadingHighGrids": "SEKTORY MAPY W WYSOKIEJ ROZDZIELCZOŚCI",
+  "highGridsWipTitle": "Funkcja w przygotowaniu",
+  "highGridsWipBody": "Ta funkcja jest jeszcze rozwijana. Brakuje reguł ukrywania geometrii dla większej liczby pierścieni, więc w odległych sektorach mogą pojawiać się fragmenty mapy z innych miejsc.",
+  "highGridsWipContribute": "Możesz pomóc, uzupełniając poniższe listy reguł. Narzędzie Mesh Picker w YP Devkit (Map Manager → Mesh Picker) pozwala wybrać siatki i identyfikatory sektorów bezpośrednio w grze i dodać je do reguły.",
+  "subheadingFrameRate": "LICZBA KLATEK NA SEKUNDĘ",
+  "subheadingRendering": "RENDEROWANIE",
+  "bloomReferenceVanilla": "Jak w oryginale",
+  "bloom2017Button": "Ustaw poświatę z 2017 r.",
+  "bloom2017Tooltip": "Ustawia wysokość odniesienia poświaty na 900, co odpowiada zasięgowi efektu z wydania z 2017 r. Zasięg poświaty pozostaje taki sam w każdej rozdzielczości, co zapobiega migotaniu w wysokich rozdzielczościach. Szerokość rozmycia nie ulega zmianie. Działa od razu.",
+  "labelBloomReferenceHeight": "Wysokość odniesienia poświaty",
+  "tooltipBloomReferenceHeight": "Eliminuje migotanie poświaty w wysokich rozdzielczościach. 0 oznacza ustawienie z wydania z 2021 r.: piramida poświaty skaluje się z rozdzielczością, przez co jasne krawędzie migoczą. 900 zachowuje zasięg poświaty z 2017 r. w każdej rozdzielczości. Zakres: 360–4320.",
+  "labelBloomKernelReferenceHeight": "Szerokość rozmycia poświaty",
+  "tooltipBloomKernelReferenceHeight": "Wysokość odniesienia służąca do skalowania szerokości rozmycia. 0 oznacza ustawienie oryginalne: w wysokich rozdzielczościach rozmycie zajmuje mniejszą część ekranu. Inne wartości utrzymują szerokość odpowiadającą podanej wysokości niezależnie od rozdzielczości. Bufory renderowania zachowują pełny rozmiar, więc tej opcji można użyć zamiast wysokości odniesienia poświaty. Zakres: 360–4320.",
+  "labelBloomExtraBlur": "Dodatkowe rozmycie poświaty",
+  "tooltipBloomExtraBlur": "Dodatkowe przebiegi rozmycia poszerzają i rozjaśniają poświatę. Wartość zmienia się co 0,1. 0 zachowuje oryginalny efekt.",
+  "bloomDropLevelsOff": "Wyłączone",
+  "bloomDropLevelsWidest": "Najszersza warstwa",
+  "bloomDropLevelsTwoWidest": "Dwie najszersze warstwy",
+  "labelBloomDropCoarseLevels": "Usuń szerokie warstwy poświaty",
+  "tooltipBloomDropCoarseLevels": "Usuwa migoczące warstwy poświaty, zachowując niewielką łunę wokół źródeł światła. 0 zachowuje oryginalny efekt, 1 usuwa najszerszą warstwę, a 2 usuwa dwie najszersze. Na podstawie poprawki Bloom Fix autorstwa Void.",
+  "labelHighGridsEnabled": "Włącz sektory mapy w wysokiej rozdzielczości",
+  "tooltipHighGridsEnabled": "Utrzymuje większą część mapy wokół gracza w wysokiej rozdzielczości. Oryginalnie gra wczytuje tylko 7 szczegółowych sektorów, a pozostały teren renderuje w niskiej rozdzielczości. Dodatkowe sektory trzeba też narysować, więc opcja zużywa więcej pamięci, wydłuża wczytywanie i obniża liczbę klatek na sekundę. Funkcja jest w przygotowaniu i część reguł ukrywania geometrii wciąż nie jest gotowa. Włączenie tej opcji włącza również „Wyłącz ręczne ukrywanie geometrii”, a jej wyłączenie przywraca ręczne ukrywanie. W razie potrzeby włączana jest też opcja „Wyłącz ukrywanie obiektów zależne od kamery”.",
+  "labelHighGridsRings": "Pierścienie sektorów",
+  "tooltipHighGridsRings": "Liczba sześciokątnych pierścieni szczegółowych sektorów wokół gracza. 1 to ustawienie oryginalne (7 sektorów), 2 to 19, 3 to 37, a 4 to 61. Każdy sektor zajmuje około 100 MB pamięci na stercie, więc większe wartości znacznie zwiększają zużycie pamięci i czas wczytywania. Rysowanie dodatkowej geometrii obniża też liczbę klatek na sekundę. Przetestowano wartość 4.",
+  "labelHighGridsRoomRings": "Liczba pierścieni w wybranych pomieszczeniach",
+  "tooltipHighGridsRoomRings": "Zmniejsza liczbę pierścieni w wybranych pomieszczeniach. W zamkniętych obszarach, takich jak zalane miasto, wczytanie zbyt rozległego otoczenia może odsłonić fragmenty mapy z innych miejsc. Liczba pierścieni nie może przekraczać wartości globalnej.",
+  "labelHighGridsBlockedInRoom": "Sektory blokowane w pomieszczeniu",
+  "tooltipHighGridsBlockedInRoom": "Sektory, które nie będą wczytywane, gdy gracz przebywa w danym pomieszczeniu. Użyj, gdy sektor jest widoczny z miejsca, z którego nie powinno być go widać. Identyfikator sektora to ostatnie 4 cyfry szesnastkowe jego numeru, więc pasuje w każdej fazie fabuły.",
+  "labelHighGridsBlockedFromGrid": "Sektory blokowane z danego sektora",
+  "tooltipHighGridsBlockedFromGrid": "Sektory, które nie będą wczytywane, gdy gracz znajduje się w określonym sektorze. Użyj, jeśli zablokowanie sektora dla całego pomieszczenia byłoby zbyt szerokim ograniczeniem.",
+  "labelSkipStartupLogos": "Pomiń logotypy przy uruchamianiu",
+  "tooltipSkipStartupLogos": "Pomija filmy z logotypami PlatinumGames i Square Enix podczas wczytywania gry. Nie zmienia czasu samego wczytywania. W grze można też pominąć te filmy przyciskiem.",
+  "labelShadowCascades": "Kaskady cieni",
+  "tooltipShadowCascades": "4 to ustawienie oryginalne. 8 dodaje cztery dalsze kaskady (funkcja eksperymentalna). Przy 8 kaskadach atlas cieni jest dzielony na siatkę 4 × 4, więc każda kaskada ma jedną czwartą rozdzielczości cieni. Zwiększ rozdzielczość, aby to skompensować.",
+  "labelShadowCascadeRange": "Zasięg kaskad",
+  "tooltipShadowCascadeRange": "Dodatkowy zasięg czterech nowych kaskad względem oryginalnego zasięgu cieni.",
+  "labelShadowBlurScale": "Rozmycie cieni w kaskadach",
+  "tooltipShadowBlurScale": "Mnożnik rozmycia używanego przez grę, od najbliższej do najdalszej kaskady. 1,0 zachowuje oryginalną wartość, a 0,5 zmniejsza rozmycie o połowę, wyostrzając cienie w miejscach styku. Działa od razu.",
+  "labelDisableHdr": "Wyłącz HDR",
+  "tooltipDisableHdr": "Wyświetla grę w SDR nawet na ekranie HDR, tak jak opcja HideHDRSupport w Special K. Włącz, jeśli obraz HDR wydaje się wyblakły. Działa od razu, ale odtworzenie łańcucha wymiany obrazu może chwilę potrwać i tymczasowo obniżyć płynność. Jeśli zmiana nie zadziała, uruchom grę ponownie.",
+  "labelRenderScale": "Skala renderowania",
+  "tooltipRenderScale": "Wewnętrzna rozdzielczość renderowania (funkcja eksperymentalna). Przy 2,0 gra renderuje obraz w dwukrotnie większej rozdzielczości i skaluje go w dół, usuwając większość postrzępionych krawędzi i migotania. Przy 0,5 renderuje w połowie rozdzielczości i skaluje obraz w górę. Obraz jest mniej wyraźny, ale GPU wykonuje tylko jedną czwartą pracy. Przydaje się to na słabszych kartach. Obciążenie GPU rośnie z kwadratem współczynnika. Opcja działa w każdym trybie wyświetlania. Działa od razu, ale odtworzenie łańcucha wymiany obrazu może chwilę potrwać i tymczasowo obniżyć płynność. Jeśli zmiana nie zadziała, uruchom grę ponownie.",
+  "labelFxaa": "FXAA",
+  "tooltipFxaa": "Wygładzanie krawędzi o niskim koszcie wydajnościowym. W ustawieniach gry wyłącz inne wygładzanie krawędzi. Działa od razu.",
+  "labelMsaaPrepassFix": "Poprawka czarnych kropek przy MSAA",
+  "tooltipMsaaPrepassFix": "Usuwa czarne kropki na liściach, trawie i włosach przy włączonym wygładzaniu krawędzi w grze (MSAA). Bez wpływu na wydajność. Działa od razu.",
+  "labelMsaaShadowMaskFix": "Poprawka jasnych obwódek przy MSAA",
+  "tooltipMsaaShadowMaskFix": "Usuwa jasną obwódkę wokół zacienionych postaci i obiektów przy włączonym wygładzaniu krawędzi w grze (MSAA). Bez wpływu na wydajność. Działa od razu.",
+  "subheadingMsaaPerformance": "Optymalizacja wydajności MSAA (eksperymentalna)",
+  "labelMsaaPerPixel": "Cieniowanie materiałów na piksel",
+  "tooltipMsaaPerPixel": "Przy włączonym w grze MSAA każdy materiał jest cieniowany raz na próbkę, czyli przy MSAA 8× każdy model jest cieniowany osiem razy. Ta opcja włącza cieniowanie materiałów raz na piksel, a MSAA wygładza jedynie krawędzie. Wymaga włączenia poprawki jasnych obwódek przy MSAA. Działa od razu.",
+  "labelMsaaPerPixelTerrain": "Obejmij także materiały terenu",
+  "tooltipMsaaPerPixelTerrain": "Ta opcja daje największy wzrost wydajności MSAA. Mokre podłoże może chwilami rozbłyskiwać jaśniej niż zwykle. Jeśli Ci to nie przeszkadza, warto ją włączyć. Działa od razu.",
+  "labelConstantBufferDedup": "Pomijaj niezmienione parametry shaderów",
+  "tooltipConstantBufferDedup": "Poprawia wydajność. Każde polecenie rysowania odczytuje niewielki blok parametrów: przekształcenia, ustawienia materiału i wartości oświetlenia. Oryginalna gra przesyła wszystkie te bloki do GPU co klatkę, nawet jeśli ich zawartość się nie zmieniła. To kilka tysięcy operacji. Gra ma już mechanizm porównywania bloków, ale nigdy do niego nie dochodzi. Około połowa przesyłanych bloków okazuje się zbędna. Działa od razu.",
+  "labelConstantBufferUploadOnBind": "Przesyłaj parametry shaderów tylko przy rysowaniu",
+  "tooltipConstantBufferUploadOnBind": "Poprawia wydajność. Oryginalna gra co klatkę przesyła do GPU wszystkie bloki parametrów shaderów, w tym te, z których nie korzysta nic na ekranie. Stanowią one około czterech piątych całości. Po włączeniu tej opcji blok jest przesyłany dopiero wtedy, gdy jest potrzebny do rysowania. Działa od razu.",
+  "labelDecreaseStutterDuringGridLoading": "Ogranicz przycięcia przy wczytywaniu mapy",
+  "tooltipDecreaseStutterDuringGridLoading": "Usprawnia wczytywanie mapy. Oryginalnie przy każdym wczytaniu nowego fragmentu mapy gra przygotowuje go w całości naraz, co powoduje chwilowe przycięcie. Ta opcja rozkłada pracę na kilka klatek i część przygotowań przenosi w tło, eliminując większość przycięć. Funkcja jest nadal rozwijana. Drobne przycięcia mogą się jeszcze pojawiać, np. przy wczytywaniu efektów lub nowych obiektów. Opcja nie zwiększa liczby klatek na sekundę, nie przyspiesza wczytywania i nie eliminuje wszystkich przycięć przy teksturach 4K. Działa od razu.",
+  "labelAoFadeFix": "Poprawka przenikania AO przez ściany",
+  "tooltipAoFadeFix": "Eliminuje przenikanie okluzji otoczenia (AO) przez ściany i nagłe zmiany cieniowania przy przełączaniu poziomu szczegółowości modelu. Podczas płynnego przejścia LOD gra zapisuje w buforze głębi AO obie wersje modelu jako nieprzezroczyste. W efekcie okluzja pojawia się na prawie niewidocznej geometrii. Ta poprawka pomija dodatkowe rysowanie. Mnożnik LOD równy 0 również ukrywa błąd, ponieważ wyłącza przejścia, ale poprawka usuwa jego przyczynę przy aktywnych poziomach LOD. Bez wpływu na wydajność. Działa od razu.",
+  "labelHighGridsHiddenMeshes": "Ukryte siatki",
+  "tooltipHighGridsHiddenMeshes": "Uproszczone siatki zastępcze, które mają zostać ukryte po wczytaniu odpowiedniej liczby pierścieni. Nazwy można odczytać narzędziem Mesh Picker w YP Devkit. Sektor 0x0 oznacza wszystkie sektory.",
+  "labelTextureHotReload": "Przeładowuj tekstury na bieżąco",
+  "tooltipTextureHotReload": "Obserwuje foldery tekstur i wczytuje zmienione pliki .dds w trakcie gry. Zmiany tekstur o niezmienionych wymiarach są widoczne od razu.",
+  "gridRuleMesh": "Siatka",
+  "gridRuleFromRings": "Od liczby pierścieni",
+  "shadowBlurCascade": "Kaskada {n}",
+  "@shadowBlurCascade": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gridRuleRoom": "Pomieszczenie",
+  "gridRuleRings": "Pierścienie",
+  "gridRuleGrid": "Sektor",
+  "gridRuleFromGrid": "Sektor gracza",
+  "gridRuleAdd": "Dodaj regułę",
+  "gridRuleEmpty": "Brak reguł. Wszystkie sektory wczytują się normalnie.",
+  "highGridsCellCount": "{rings, plural, =1{1 pierścień – 7 sektorów (jak w oryginale)} few{{rings} pierścienie – liczba sektorów: {cells}} many{{rings} pierścieni – liczba sektorów: {cells}} other{{rings} pierścienia – liczba sektorów: {cells}}}",
+  "@highGridsCellCount": {
+    "placeholders": {
+      "rings": { "type": "int" },
+      "cells": { "type": "int" }
+    }
+  },
+  "lodModResetButton": "Przywróć ustawienia domyślne",
+  "lodModResetConfirmTitle": "Przywrócić domyślne ustawienia LodMod Ext?",
+  "lodModResetConfirmBody": "Wszystkie ustawienia LodMod Ext na tej karcie zostaną przywrócone do wartości domyślnych. Obecne wartości zostaną nadpisane. Kontynuować?",
+  "lodModResetConfirmAction": "Przywróć",
+  "lodModResetToast": "Przywrócono domyślne ustawienia LodMod Ext",
+  "experimentalWarningBody": "Te funkcje są eksperymentalne. Rozważ, czy chcesz ich użyć podczas pierwszego przejścia, ponieważ mogą wpłynąć na wrażenia z gry.",
+  "labelFpsUncapInMenus": "Odblokuj FPS w menu i podczas wczytywania",
+  "tooltipFpsUncapInMenus": "Usuwa ograniczenie do 60 kl./s w menu i na ekranach wczytywania. Animacje menu są płynniejsze, a wczytywanie wydaje się szybsze. Opcja jest bezpieczna i nie wpływa na samą rozgrywkę. Działa od razu.",
+  "labelFpsUncapInGameplay": "Odblokuj FPS podczas rozgrywki",
+  "tooltipFpsUncapInGameplay": "Usuwa ograniczenie do 60 kl./s podczas rozgrywki. UWAGA: fizyka, animacje i synchronizacja przerywników filmowych w NieR:Automata zależą od tego limitu. Jego zdjęcie zaburza fizykę (wysokość skoków i czas niewrażliwości podczas uniku), zmienia tempo animacji, rozstraja dźwięk w przerywnikach i może blokować postęp w sekwencjach skryptowych. Włącz tylko wtedy, gdy akceptujesz te konsekwencje. Działa od razu.",
+  "labelFpsLimit": "Limit FPS",
+  "labelFpsCapInHacking": "Oryginalny limit FPS podczas hakowania",
+  "tooltipFpsCapInHacking": "Podczas minigry hakerskiej przywraca oryginalny limit 60 kl./s, nawet jeśli odblokowano FPS podczas rozgrywki. Minigra zakłada działanie w 60 kl./s. Działa od razu.",
+  "labelFpsCapInEvents": "Oryginalny limit FPS podczas wydarzeń",
+  "tooltipFpsCapInEvents": "Przywraca oryginalny limit 60 kl./s na czas przerywników filmowych, wydarzeń, odtwarzania filmów lub wyświetlania napisów. Skrypty wydarzeń zakładają 60 kl./s. Przy innej wartości mogą zablokować postęp. Działa od razu.",
+  "tooltipFpsLimit": "Limit po odblokowaniu FPS. 0 oznacza brak limitu. Pozostałe wartości: 1–1000 (NAMS ogranicza wartości spoza zakresu). Wartość 30 ustawia taki sam czas klatki jak tryb 30 kl./s w grze. Po odblokowaniu FPS procesor czeka aktywnie, więc im niższy limit, tym dłużej zajęty jest rdzeń przy każdej klatce. Wskazówka: limit równy połowie częstotliwości odświeżania monitora daje płynniejszy ruch niż oryginalne 60 kl./s (np. 72 przy 144 Hz, 82 przy 165 Hz i 120 przy 240 Hz).",
+  "tutorialValidateModel": "Pokazuje komunikat, gdy model w modzie jest uszkodzony. Dzięki temu błąd nie pozostaje niezauważony.",
+  "labelValidateScripts": "Sprawdzaj skrypty",
+  "tooltipValidateScripts": "Wyświetla okno z informacją o błędzie skryptu, gdy gra mogłaby się zamknąć bez komunikatu.",
+  "labelLoadingStallHints": "Wskazówki przy zatrzymanym wczytywaniu",
+  "tooltipLoadingStallHints": "Gdy wczytywanie trwa zbyt długo, pokazuje coraz bardziej szczegółowe wskazówki. Pomaga znaleźć brakujące lub usunięte pliki modów.",
+  "labelFixWindTimerBug": "Napraw licznik czasu animacji wiatru",
+  "tooltipFixWindTimerBug": "Naprawia błąd oryginalnej gry, przez który animacja wiatru zatrzymuje się po przekroczeniu maksymalnego czasu gry. Zamiast tego używa współczynnika prędkości gry.",
+  "labelDisablePluginLoading": "Wyłącz wczytywanie wtyczek",
+  "tooltipDisablePluginLoading": "Pomija wszystkie biblioteki DLL wtyczek (np. środowisko YoRHa Protocol). Wszystkie funkcje silnika NAMS nadal działają.",
+  "labelDisableMainOverlay": "Wyłącz nakładkę modów",
+  "tooltipDisableMainOverlay": "Nie uruchamia w grze nakładki modów, która wyświetla również interfejs YoRHa Protocol. Wtyczki i funkcje NAMS nadal działają. Znikają sama nakładka i jej panele, w tym interfejs YoRHa Protocol, a zajmowana przez nie pamięć zostaje zwolniona. Wtyczki z własnym interfejsem nadal go wyświetlają. Wymaga ponownego uruchomienia gry.",
+  "labelDisableContentFeatures": "Wyłącz obsługę zawartości modów",
+  "tooltipDisableContentFeatures": "Wyłącza wszystkie funkcje zawartości modów. NAMS traktuje każde ustawienie w sekcji funkcji zawartości (tabela [content] w pliku nams.toml) jako wyłączone. Działają tylko funkcje silnika, takie jak poprawki obsługi myszy, sprawdzanie danych, dostrajanie sterty i poprawki awarii. Przydaje się podczas testów wydajności lub sprawdzania, czy problem leży w silniku, czy w zawartości modów. Wymaga ponownego uruchomienia gry.",
+  "cardContentFeatures": "FUNKCJE ZAWARTOŚCI MODÓW",
+  "contentFeaturesDescription": "Każdą funkcję zawartości można ustawić oddzielnie. Domyślnie wszystkie są włączone. Wyłączenie funkcji pomija wpisy modów tego typu i wpisy, które od niej zależą. Opcja „Wyłącz obsługę zawartości modów” wyłącza je wszystkie naraz. Zmiany wymagają ponownego uruchomienia gry.",
+  "contentGroupItems": "Przedmioty i wyposażenie",
+  "contentGroupStory": "Fabuła i świat",
+  "contentGroupScripts": "Skrypty",
+  "contentGroupAudio": "Dźwięk",
+  "contentGroupVisuals": "Oprawa graficzna",
+  "labelContentCustomItems": "Nowe przedmioty",
+  "tooltipContentCustomItems": "Nowe przedmioty (zużywalne, materiały i przedmioty kluczowe) z ich ikonami i tekstami oraz przedmioty automatycznie przyznawane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomWeapons": "Nowe bronie",
+  "tooltipContentCustomWeapons": "Nowe bronie wraz ze statystykami, ulepszeniami, tekstami i ilustracjami do ich historii. Wymaga ponownego uruchomienia gry.",
+  "labelContentWeaponPatches": "Zmiany broni",
+  "tooltipContentWeaponPatches": "Zmiany w istniejących broniach wprowadzone przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomOutfits": "Nowe stroje",
+  "tooltipContentCustomOutfits": "Nowe stroje, mody strojów WAX oraz przedmiot „Strój domyślny”, który pozwala zdjąć strój z moda. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomHairsprays": "Nowe farby do włosów",
+  "tooltipContentCustomHairsprays": "Nowe spraye do zmiany koloru włosów. Wymaga ponownego uruchomienia gry.",
+  "labelContentAccessories": "Akcesoria",
+  "tooltipContentAccessories": "Nowe akcesoria i możliwość noszenia kilku akcesoriów naraz. Wymaga ponownego uruchomienia gry.",
+  "labelContentPlayerMeshSwaps": "Części modeli postaci gracza",
+  "tooltipContentPlayerMeshSwaps": "NAMS sam składa modele 2B, 9S i A2, dzięki czemu mody strojów i akcesoriów mogą wymieniać, ukrywać i dodawać części modeli. Po wyłączeniu używana jest oryginalna konfiguracja modeli gry. Wymaga ponownego uruchomienia gry.",
+  "labelContentMeshVisibility": "Ukrywanie i pokazywanie części modeli",
+  "tooltipContentMeshVisibility": "Mody ukrywające lub pokazujące poszczególne części modelu. Wymaga ponownego uruchomienia gry.",
+  "labelContentShopItems": "Przedmioty w sklepach",
+  "tooltipContentShopItems": "Przedmioty dodawane przez mody do sklepów. Wymaga ponownego uruchomienia gry.",
+  "labelContentItemShortcutMenu": "Menu szybkiego użycia przedmiotów",
+  "tooltipContentItemShortcutMenu": "Posiadane przedmioty lecznicze z modów pojawiają się w menu szybkiego użycia. Wymaga ponownego uruchomienia gry.",
+  "labelContentEffectRules": "Reguły efektów",
+  "tooltipContentEffectRules": "Wpływ broni, strojów, akcesoriów i przedmiotów z modów na postać (obrażenia, uniki, niewrażliwość i poziom naładowania latarki). Wymaga ponownego uruchomienia gry.",
+  "labelContentOutfitSelectorNpc": "Postać do wyboru strojów",
+  "tooltipContentOutfitSelectorNpc": "Postać niezależna oferująca stroje dodawane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentBuddyOutfitMenu": "Menu stroju towarzysza (eksperymentalne)",
+  "tooltipContentBuddyOutfitMenu": "Funkcja EKSPERYMENTALNA. Dodaje opcję „Zmień strój” w rozmowie z towarzyszem. Wyłącz ją, jeśli koliduje z innymi modami skryptowymi. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomQuests": "Nowe zadania",
+  "tooltipContentCustomQuests": "Nowe zadania z opisami, nagrodami i warunkami. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomMails": "Nowe wiadomości",
+  "tooltipContentCustomMails": "Nowe wiadomości w skrzynce pocztowej. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomVoiceLines": "Nowe kwestie głosowe",
+  "tooltipContentCustomVoiceLines": "Nowe nagrania wypowiedzi postaci. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomMaps": "Nowe mapy i fazy fabuły",
+  "tooltipContentCustomMaps": "Nowe pomieszczenia na mapie i fazy fabuły wraz z wpisami na ekranie wyboru rozdziału i nazwami miejsc zapisu. Wymaga ponownego uruchomienia gry.",
+  "labelContentMapLayouts": "Reguły obiektów mapy",
+  "tooltipContentMapLayouts": "Reguły modów dotyczące obiektów rozmieszczonych na mapie, m.in. ich usuwania i odległości, w jakiej się pojawiają. Wymaga ponownego uruchomienia gry.",
+  "labelContentNovels": "Opowieści",
+  "tooltipContentNovels": "Nowe opowieści w menu danych. Wymaga ponownego uruchomienia gry.",
+  "labelContentArchives": "Archiwa",
+  "tooltipContentArchives": "Nowe archiwa w menu danych. Wymaga ponownego uruchomienia gry.",
+  "labelContentCutsceneReplacements": "Zastępowanie przerywników filmowych",
+  "tooltipContentCutsceneReplacements": "Filmy zastępowane przez mody oraz sceny w silniku gry przenoszone przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentCameraSettings": "Ustawienia kamery",
+  "tooltipContentCameraSettings": "Ustawienia kamery gracza wprowadzane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentScriptOverlays": "Zmiany skryptów",
+  "tooltipContentScriptOverlays": "Uzupełnienia i zmiany w skryptach gry wprowadzane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentScriptGroups": "Grupy skryptów",
+  "tooltipContentScriptGroups": "Reguły modów włączające lub wyłączające grupy skryptów gry w poszczególnych fazach fabuły. Wymaga ponownego uruchomienia gry.",
+  "labelContentRubyPatches": "Zmiany skryptów Ruby",
+  "tooltipContentRubyPatches": "Zmiany w skryptach Ruby gry wprowadzane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomMusic": "Nowa muzyka",
+  "tooltipContentCustomMusic": "Nowa muzyka w tle. Wymaga ponownego uruchomienia gry.",
+  "labelContentAmbientSounds": "Dźwięki otoczenia",
+  "tooltipContentAmbientSounds": "Dźwięki otoczenia i głosy tłumu dodawane lub wyciszane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomSounds": "Nowe efekty dźwiękowe",
+  "tooltipContentCustomSounds": "Nowe efekty dźwiękowe. Wymaga ponownego uruchomienia gry.",
+  "labelContentEffectAreas": "Obszary efektów",
+  "tooltipContentEffectAreas": "Efekty umieszczane przez mody w pomieszczeniach lub z nich usuwane. Wymaga ponownego uruchomienia gry.",
+  "labelContentEffectTypeMute": "Wyciszanie typów efektów",
+  "tooltipContentEffectTypeMute": "Mody wyłączające całe typy efektów w pomieszczeniu lub fazie fabuły. Wymaga ponownego uruchomienia gry.",
+  "labelContentGlobalEffects": "Efekty globalne",
+  "tooltipContentGlobalEffects": "Efekty uruchamiane przez mody w całym pomieszczeniu lub całej fazie fabuły. Wymaga ponownego uruchomienia gry.",
+  "labelContentLightingFilters": "Filtry oświetlenia",
+  "tooltipContentLightingFilters": "Filtry kolorów i oświetlenia pomieszczeń dodawane przez mody. Wymaga ponownego uruchomienia gry.",
+  "labelContentClothPhysics": "Fizyka tkanin",
+  "tooltipContentClothPhysics": "Dodatkowe elementy symulacji tkanin w zmodyfikowanych modelach. Wymaga ponownego uruchomienia gry.",
+  "labelContentCustomTexts": "Teksty modów",
+  "tooltipContentCustomTexts": "Teksty modów w menu (nazwy i opisy przedmiotów). Po wyłączeniu używane są oryginalne teksty gry. Wymaga ponownego uruchomienia gry.",
+  "labelContentUiOverrides": "Układ interfejsu z modów",
+  "tooltipContentUiOverrides": "Układy menu i interfejsu HUD zastępowane przez mody. Po wyłączeniu używane są układy dostarczone z grą. Wymaga ponownego uruchomienia gry.",
+  "labelDisableReShadeLoading": "Wyłącz wczytywanie ReShade",
+  "tooltipDisableReShadeLoading": "Wyłącza automatyczne wykrywanie i wczytywanie biblioteki DLL ReShade z folderu reshade/.",
+  "labelDisable3dmigotoLoading": "Wyłącz wczytywanie 3DMigoto",
+  "tooltipDisable3dmigotoLoading": "Pomija wczytywanie środowiska 3DMigoto z nams/thirdparty/3dmigoto/. Wyłączenie obsługi 3DMigoto zatrzymuje wczytywanie modów shaderów.",
+  "labelDisableGraphicModsLoading": "Wyłącz wczytywanie pośredniczących bibliotek graficznych",
+  "tooltipDisableGraphicModsLoading": "Pomija biblioteki DLL pośredniczące w wywołaniach Direct3D z folderu nams/thirdparty/graphic/. Mają one nazwy bibliotek systemowych (d3d11.dll, dxgi.dll itp.) i przechwytują wywołania graficzne gry. Włącz tę opcję, aby zagrać bez nich bez usuwania plików. Zmiana zadziała przy następnym uruchomieniu gry.",
+  "labelDisableGameModsLoading": "Wyłącz wczytywanie modów rozgrywki",
+  "tooltipDisableGameModsLoading": "Pomija mody z sekcji „Mody rozgrywki” na karcie dodatków zewnętrznych, takie jak liczniki czasu do speedrunów i trainery. Włącz tę opcję, aby zagrać bez nich bez usuwania plików.",
+  "labelDisableTextureInjection": "Wyłącz podmianę tekstur",
+  "tooltipDisableTextureInjection": "Pomija podmianę tekstur z folderu modów. Przydaje się do diagnozowania problemów lub grania bez zainstalowanych modów tekstur.",
+  "labelHideSubtitleOverlay": "Ukryj nakładkę napisów",
+  "tooltipHideSubtitleOverlay": "Ukrywa czarne pasy i nakładkę z napisami podczas przerywników filmowych. Dotyczy tylko przerywników. Menu, opisy przedmiotów i zwykłe dialogi pozostają bez zmian.",
+  "labelKeepSubtitleText": "Zachowaj tekst napisów",
+  "tooltipKeepSubtitleText": "Usuwa tylko ciemne tło napisów, pozostawiając tekst widoczny. Wymaga włączenia opcji „Ukryj nakładkę napisów”.",
+  "labelHideSubtitleInEvents": "Ukryj także podczas scen wydarzeń",
+  "tooltipHideSubtitleInEvents": "Stosuje to ustawienie także podczas scen rozgrywanych w silniku gry, oprócz wcześniej wyrenderowanych filmów. Wymaga włączenia opcji „Ukryj nakładkę napisów”.",
+  "labelOutfitSwapVisualEffects": "Efekty wizualne przy zmianie stroju",
+  "tooltipOutfitSwapVisualEffects": "Pokazuje efekty podczas zmiany stroju w grze: rozbłysk towarzyszący pojawieniu się poda, kurtynę i zakłócenia obrazu z ekranu hakowania. Po wyłączeniu strój zmienia się od razu, bez efektów. Model nadal jest ponownie wczytywany. Zmiana działa natychmiast.",
+  "labelExperimentalDefaultOutfits": "Domyślne stroje",
+  "tooltipExperimentalDefaultOutfits": "Pozwala wybrać zainstalowane stroje, które będą aktywne od uruchomienia gry, tak jak po umieszczeniu ich plików w folderze data gry. Po włączeniu w szczegółach moda pojawia się gwiazdka przy każdym modelu postaci gracza. Kliknij ją, aby ustawić domyślny strój tej postaci. Wymaga ponownego uruchomienia gry.",
+  "labelSolidLetterboxBars": "Jednolite czarne pasy",
+  "tooltipSolidLetterboxBars": "Wyświetla w przerywnikach filmowych nieprzezroczyste czarne pasy o równej wysokości. Oryginalnie są półprzezroczyste i nierówne (76 u góry i 154 u dołu). Działa samodzielnie i ma pierwszeństwo przed opcją „Ukryj nakładkę napisów”, gdy obie są włączone.",
+  "labelDisableSplashScreen": "Wyłącz ekran powitalny",
+  "tooltipDisableSplashScreen": "Pomija okno powitalne wyświetlane podczas wczytywania gry. Oryginalna gra pokazywała okno, zanim było gotowe, co powodowało migotanie i widoczne zmiany rozmiaru. NAMS dopracował ekran powitalny, aby właściwe okno pojawiało się dopiero po przygotowaniu. Włączenie tej opcji przywraca oryginalne problemy z wyświetlaniem przy starcie.",
+  "labelIngameSettings": "Ustawienia NAMS w grze",
+  "tooltipIngameSettings": "Dodaje kartę NAMS oraz pozycje NAMS do menu opcji w grze. Domyślnie włączone. Wyłącz, aby zachować oryginalne menu opcji. Wymaga ponownego uruchomienia gry.",
+  "labelDisableDebugHotkeys": "Ignoruj skróty deweloperskie",
+  "tooltipDisableDebugHotkeys": "Wydana wersja gry zawiera skróty deweloperskie Shift+3, Shift+6, Shift+K i Shift+L. Resetują one skalę renderowania i wymuszają rozdzielczość 1600 × 900 we wszystkich buforach renderowania, niezależnie od rozdzielczości ekranu. Powoduje to przebudowę całego łańcucha przetwarzania końcowego i zniekształcenie obrazu aż do ponownego uruchomienia gry. Skróty są domyślnie ignorowane. Wyłącz tę opcję, aby przywrócić ich oryginalne działanie.",
+  "labelDisableInputFeatures": "Wyłącz ulepszenia sterowania",
+  "tooltipDisableInputFeatures": "Wyłącza całą warstwę obsługi myszy i klawiatury. Gra korzysta z oryginalnego sterowania i ignoruje wszystkie poniższe ustawienia. Działa od razu.",
+  "tooltipValidateModelDataSettings": "Wyświetla okno z informacją o błędach weryfikacji modelu, które w przeciwnym razie pozostałyby niezauważone.",
+  "tutorialLodModEnable": "Włącz tę opcję, aby poprawić grafikę. To ustawienie ma największy wpływ na wygląd gry.",
+  "tutorialLodModShadowRes": "Wyższa wartość daje ostrzejsze cienie. Zalecana rozdzielczość to 8192.",
+  "tutorialLodModComparison": "Kliknij dowolne porównanie, aby obejrzeć różnicę na pełnym ekranie.",
+  "comparisonVanilla": "ORYGINAŁ",
+  "comparisonDefaultEnabled": "DOMYŚLNE (WŁĄCZONE)",
+  "comparisonVignetteOn": "WINIETA WŁĄCZONA",
+  "comparisonVignetteOff": "WINIETA WYŁĄCZONA",
+  "comparison2048": "2048",
+  "comparison8192": "8192",
+  "comparisonCubemaps16": "16 map sześciennych",
+  "comparisonCubemaps128": "128 map sześciennych",
+  "comparisonDefault": "DOMYŚLNE",
+  "comparison20x": "2,0×",
+  "comparisonPssMinus5": "PSS −5,0",
+  "comparisonBiasMinus5": "KOREKTA −5,0",
+  "comparisonOff": "WYŁĄCZONE",
+  "comparisonOn": "WŁĄCZONE",
+  "comparisonBloom2021": "2021",
+  "comparisonBloom2017": "2017",
+  "comparisonHighGrids7": "7 sektorów (jak w oryginale)",
+  "comparisonHighGrids61": "61 sektorów (4 pierścienie)",
+  "comparisonCascades4": "4 kaskady (jak w oryginale)",
+  "comparisonCascades8": "8 kaskad",
+  "comparison30": "3,0",
+  "comparisonHqForceAll": "WYSOKA JAKOŚĆ + WYMUSZENIE CIENI",
+  "tutorialKeybind": "Kliknij, aby zmienić przypisanie, a następnie naciśnij wybrany klawisz.",
+  "tutorialDamageMultiplier": "Dostosuj rozgrywkę: zwiększ obrażenia, włącz nieograniczone zdrowie i nie tylko.",
+  "labelOpenWorkspace": "Otwórz środowisko YoRHa Protocol",
+  "tooltipOpenWorkspace": "Otwiera środowisko YoRHa Protocol w grze.",
+  "labelFreezeGame": "Zatrzymaj grę",
+  "tooltipFreezeGame": "Zatrzymuje lub wznawia grę. Przydaje się do robienia zrzutów ekranu i przechodzenia klatka po klatce.",
+  "labelMaxSpeed": "Maksymalna prędkość",
+  "tooltipMaxSpeed": "Przełącza grę na maksymalną prędkość lub z niej wraca. Przydaje się do szybkiego przemieszczania się i testowania.",
+  "labelFreeCam": "Swobodna kamera",
+  "tooltipFreeCam": "Włącza lub wyłącza swobodną kamerę. W pełni obsługuje klawiaturę, mysz i kontroler.",
+  "labelPhaseJump": "Skok do fazy",
+  "tooltipPhaseJump": "Przenosi do wybranej wcześniej fazy lub sceny gry. Cel ustaw w grze.",
+  "labelToggleInput": "Przełącz sterowanie grą",
+  "tooltipToggleInput": "Włącza lub wyłącza sterowanie grą, gdy środowisko YoRHa Protocol jest otwarte.",
+  "labelAdvanceFrame": "Przejdź do następnej klatki",
+  "tooltipAdvanceFrame": "Przesuwa zatrzymaną grę o jedną klatkę. Przytrzymaj, aby przechodzić szybciej.",
+  "labelDevMode": "Tryb deweloperski",
+  "tooltipDevMode": "Przełącza tryb deweloperski. Udostępnia przyciski testów penetracyjnych i obciążeniowych oraz narzędzia diagnostyczne.",
+  "labelWarpSave1": "Zapisz punkt teleportacji 1",
+  "tooltipWarpSave1": "Zapisuje bieżącą pozycję i orientację w punkcie teleportacji 1.",
+  "labelWarpGoto1": "Teleportuj do punktu 1",
+  "tooltipWarpGoto1": "Przenosi do pozycji zapisanej w punkcie teleportacji 1.",
+  "labelWarpSave2": "Zapisz punkt teleportacji 2",
+  "tooltipWarpSave2": "Zapisuje bieżącą pozycję i orientację w punkcie teleportacji 2.",
+  "labelWarpGoto2": "Teleportuj do punktu 2",
+  "tooltipWarpGoto2": "Przenosi do pozycji zapisanej w punkcie teleportacji 2.",
+  "labelGlobalKeybinds": "Globalne skróty klawiszowe",
+  "tooltipGlobalKeybinds": "Skróty klawiszowe działają również po zamknięciu środowiska YoRHa Protocol.",
+  "labelLoadingSpeedup": "Szybsze wczytywanie",
+  "tooltipLoadingSpeedup": "Skraca czas wyświetlania ekranów wczytywania.",
+  "labelShaders": "Shadery",
+  "tooltipShaders": "Shadery środowiska YoRHa Protocol. Wyłącz, aby zwiększyć wydajność.",
+  "labelSound": "Dźwięk",
+  "tooltipSound": "Dźwięki interakcji z interfejsem środowiska YoRHa Protocol.",
+  "labelEditorMcp": "Serwer MCP edytorów",
+  "tooltipEditorMcp": "Uruchamia serwer MCP edytorów YoRHa Protocol pod adresem http://127.0.0.1:47820/mcp. Dzięki temu agenci AI i inne klienty MCP mogą odczytywać dane i obsługiwać edytory w trakcie gry. Domyślnie wyłączone.",
+  "labelImpeller": "Silnik renderowania Impeller",
+  "tooltipImpeller": "Renderuje nakładkę silnikiem Impeller z Fluttera przy użyciu Vulkan zamiast silnika Skia. Domyślnie wyłączone. Jeśli system obsługuje Vulkan, nakładka może działać szybciej. Jeśli obsługuje tylko OpenGL, pozostaw opcję wyłączoną. Zmiana zadziała przy następnym uruchomieniu gry.",
+  "labelDamageMultiplier": "Mnożnik obrażeń",
+  "tooltipDamageMultiplier": "2,0 oznacza podwójne obrażenia.",
+  "labelSyncEnemyLevels": "Dopasuj poziomy przeciwników",
+  "tooltipSyncEnemyLevels": "Dopasowuje poziomy przeciwników do poziomu Twojej postaci.",
+  "labelInfiniteHealth": "Nieskończone zdrowie",
+  "tooltipInfiniteHealth": "Chroni postać przed obrażeniami.",
+  "labelInfiniteJump": "Nieograniczone skoki",
+  "tooltipInfiniteJump": "Pozwala skakać w powietrzu bez ograniczeń.",
+  "labelNoPodCooldown": "Brak czasu odnowienia programów poda",
+  "tooltipNoPodCooldown": "Programy poda nie wymagają czasu odnowienia.",
+  "labelInfiniteAirDash": "Nieograniczone uniki w powietrzu",
+  "tooltipInfiniteAirDash": "Pozwala wykonywać uniki w powietrzu bez ograniczeń.",
+  "labelAutoStart": "Uruchamiaj automatycznie",
+  "tooltipAutoStart": "Automatycznie uruchamia randomizer przy starcie gry.",
+  "labelGroundEnemies": "Przeciwnicy naziemni",
+  "tooltipGroundEnemies": "Losuje przeciwników pojawiających się na ziemi.",
+  "labelFlyingEnemies": "Przeciwnicy latający",
+  "tooltipFlyingEnemies": "Losuje przeciwników pojawiających się w powietrzu.",
+  "labelAllowBigEnemies": "Zezwalaj na dużych przeciwników",
+  "tooltipAllowBigEnemies": "Pozwala wylosować dużych przeciwników.",
+  "labelIncludeDlcEnemies": "Uwzględnij przeciwników z DLC",
+  "tooltipIncludeDlcEnemies": "Dołącza przeciwników z DLC do puli losowania.",
+  "tutorialCameraAccel": "Usuwa przyspieszenie myszy, aby ruch był odwzorowywany w stosunku 1:1.",
+  "tutorialWipBanner": "Te funkcje pojawią się w kolejnych aktualizacjach NAMS.",
+  "labelFixCameraAcceleration": "Popraw przyspieszenie kamery",
+  "tooltipFixCameraAcceleration": "Liniowe odwzorowanie ruchu myszy 1:1. Usuwa martwą strefę i krzywą przyspieszenia przy obrocie kamery.",
+  "labelSensitivity": "Czułość",
+  "tooltipSensitivity": "Mnożnik czułości kamery. Wyższa wartość przyspiesza obrót. 2,0 to dobry punkt wyjścia.",
+  "labelAimSensitivity": "Czułość celowania",
+  "tooltipAimSensitivity": "Czułość celowania w widoku z góry i z boku. Ustaw 0,001 przy około 3500 DPI lub 0,003 przy około 800 DPI.",
+  "labelAimOutputMultiplier": "Mnożnik ruchu celownika",
+  "tooltipAimOutputMultiplier": "Mnożnik prędkości ruchu celownika stosowany po normalizacji. Wyższa wartość oznacza szybszy ruch celownika. Większość graczy nie musi zmieniać tej opcji.",
+  "labelDisablePodPet": "Wyłącz głaskanie poda",
+  "tooltipDisablePodPet": "Wyłącza animację głaskania poda wywoływaną ruchem myszy. Ustawienie zalecane.",
+  "labelDebugMenuKey": "Klawisz menu debugowania",
+  "tooltipDebugMenuKey": "Otwiera menu debugowania dostępne po ukończeniu gry. Zwykle wymaga ono kontrolera. To przypisanie pozwala otworzyć je z klawiatury.",
+  "labelThirdPersonMode": "Popraw sterowanie kamerą trzecioosobową",
+  "tooltipThirdPersonMode": "Używa surowych danych z myszy do sterowania kamerą trzecioosobową. Zapewnia płynny, bezpośredni ruch kamery niezależnie od ustawień myszy w grze.",
+  "labelThirdPersonCharFollow": "Kamera podąża za postacią",
+  "tooltipThirdPersonCharFollow": "Zachowuje automatyczne podążanie kamery za poruszającą się postacią, tak jak przy grze na kontrolerze.",
+  "labelThirdPersonSmoothing": "Wygładzanie ruchu kamery",
+  "tooltipThirdPersonSmoothing": "Określa, jak płynnie kamera podąża za myszą. Przy 0 reaguje natychmiast. Przy 1 używa oryginalnego wygładzania gry.",
+  "labelThirdPersonSensX": "Czułość w poziomie",
+  "tooltipThirdPersonSensX": "Prędkość obrotu kamery w lewo i w prawo. Wartość ujemna odwraca kierunek.",
+  "labelThirdPersonSensY": "Czułość w pionie",
+  "tooltipThirdPersonSensY": "Prędkość obrotu kamery w górę i w dół. Wartość ujemna odwraca kierunek.",
+  "labelAimMode": "Popraw celowanie podem",
+  "tooltipAimMode": "Usuwa ograniczenie zakresu celowania i martwą strefę przy celowaniu podem lub mechem w widoku z góry i z boku.",
+  "labelAimCrosshair": "Tryb celownika",
+  "tooltipAimCrosshair": "Pod celuje tam, gdzie wskazuje celownik podążający za myszą, jak w strzelankach sterowanych dwiema gałkami. Celownik wykorzystuje elementy interfejsu gry, więc wygląda jak integralna część NieR:Automata. Tryb zalecany.",
+  "labelAimCrosshairAlways": "Zawsze pokazuj celownik",
+  "tooltipAimCrosshairAlways": "Celownik pozostaje widoczny także poza ostrzałem. Po wyłączeniu pojawia się tylko podczas strzelania.",
+  "naiomNeedsCrosshair": "Aby użyć tej opcji, włącz tryb celownika",
+  "labelAimSensX": "Czułość celowania w poziomie",
+  "tooltipAimSensX": "Mnożnik szybkości celowania w lewo i w prawo. Wartość ujemna odwraca kierunek.",
+  "labelAimSensY": "Czułość celowania w pionie",
+  "tooltipAimSensY": "Mnożnik szybkości celowania w górę i w dół. Wartość ujemna odwraca kierunek.",
+  "labelDisableTapEvade": "Wyłącz unik po dwukrotnym naciśnięciu",
+  "tooltipDisableTapEvade": "Wyłącza unik wykonywany przez dwukrotne naciśnięcie klawisza ruchu. Przydatne tylko po przypisaniu osobnego klawisza uniku.",
+  "labelCustomCursorMenu": "Kursor w menu",
+  "tooltipCustomCursorMenu": "Własny kursor myszy w menu (plik .cur lub .ani). Puste pole oznacza domyślny kursor dołączony do programu.",
+  "labelCustomCursorHacking": "Kursor podczas hakowania",
+  "tooltipCustomCursorHacking": "Własny kursor w minigrze hakerskiej. Puste pole oznacza ten sam kursor co w menu.",
+  "labelDisableDefaultCursor": "Zachowaj kursor systemowy",
+  "tooltipDisableDefaultCursor": "Używa standardowego kursora systemu Windows zamiast dołączonego do programu, chyba że powyżej wybrano własny plik.",
+  "labelBindMoveForward": "Ruch do przodu",
+  "tooltipBindMoveForward": "Odpowiada przypisaniu w grze.",
+  "labelBindMoveBackward": "Ruch do tyłu",
+  "tooltipBindMoveBackward": "Odpowiada przypisaniu w grze.",
+  "labelBindMoveLeft": "Ruch w lewo",
+  "tooltipBindMoveLeft": "Odpowiada przypisaniu w grze.",
+  "labelBindMoveRight": "Ruch w prawo",
+  "tooltipBindMoveRight": "Odpowiada przypisaniu w grze.",
+  "labelBindJump": "Skok",
+  "tooltipBindJump": "Odpowiada przypisaniu w grze.",
+  "labelBindWalk": "Chód",
+  "tooltipBindWalk": "Przytrzymaj, aby iść powoli.",
+  "labelBindAutoRun": "Automatyczny bieg",
+  "tooltipBindAutoRun": "Biegnij bez przytrzymywania klawiszy ruchu.",
+  "labelBindLightAttack": "Lekki atak",
+  "tooltipBindLightAttack": "Odpowiada przypisaniu w grze.",
+  "labelBindHeavyAttack": "Ciężki atak",
+  "tooltipBindHeavyAttack": "Odpowiada przypisaniu w grze.",
+  "labelBindFire": "Strzał / doskok z podem",
+  "tooltipBindFire": "Pod otwiera ogień. W połączeniu ze skokiem wykonuje doskok z podem, również przy włączonym automatycznym ostrzale.",
+  "labelBindProgram": "Użyj programu",
+  "tooltipBindProgram": "Uruchamia program poda lub jednostki latającej.",
+  "labelBindLockOn": "Namierz cel",
+  "tooltipBindLockOn": "Namierza bieżący cel.",
+  "labelBindUse": "Użyj / wejdź w interakcję",
+  "tooltipBindUse": "Odpowiada przypisaniu w grze.",
+  "labelBindSelfDestruct": "Autodestrukcja",
+  "tooltipBindSelfDestruct": "Odpowiada przypisaniu w grze.",
+  "labelBindLight": "Włącz / wyłącz światło",
+  "tooltipBindLight": "Odpowiada przypisaniu w grze.",
+  "labelBindResetCamera": "Zresetuj kamerę",
+  "tooltipBindResetCamera": "Odpowiada przypisaniu w grze.",
+  "labelBindSwitchWeapon": "Zmień zestaw broni",
+  "tooltipBindSwitchWeapon": "Przełącza między wyposażonymi zestawami broni.",
+  "labelBindNextProgram": "Następny program",
+  "tooltipBindNextProgram": "Wybiera następny program poda.",
+  "labelBindPreviousProgram": "Poprzedni program",
+  "tooltipBindPreviousProgram": "Wybiera poprzedni program poda.",
+  "labelBindMenuUp": "W górę w menu",
+  "tooltipBindMenuUp": "Przesuwa zaznaczenie w menu w górę.",
+  "labelBindMenuDown": "W dół w menu",
+  "tooltipBindMenuDown": "Przesuwa zaznaczenie w menu w dół.",
+  "labelBindMenuLeft": "W lewo w menu",
+  "tooltipBindMenuLeft": "Przesuwa zaznaczenie w menu w lewo.",
+  "labelBindMenuRight": "W prawo w menu",
+  "tooltipBindMenuRight": "Przesuwa zaznaczenie w menu w prawo.",
+  "labelBindMenuOpen": "Otwórz menu",
+  "tooltipBindMenuOpen": "Otwiera menu systemowe.",
+  "labelBindMenuBack": "Wróć / zamknij menu",
+  "tooltipBindMenuBack": "Wraca do poprzedniego menu lub zamyka menu główne.",
+  "labelBindMenuEnter": "Zatwierdź w menu / pomiń dialog",
+  "tooltipBindMenuEnter": "Otwiera wybrane podmenu lub pomija dialog.",
+  "labelBindShortcutMenu": "Menu skrótów",
+  "tooltipBindShortcutMenu": "Otwiera menu skrótów.",
+  "labelBindEvade": "Unik (osobny klawisz)",
+  "tooltipBindEvade": "Wykonuje unik w kierunku ruchu po jednokrotnym naciśnięciu klawisza.",
+  "labelBindAutoFire": "Włącz / wyłącz automatyczny ostrzał",
+  "tooltipBindAutoFire": "Włącza lub wyłącza ciągły ostrzał z poda, dzięki czemu nie trzeba przytrzymywać przycisku strzału.",
+  "labelBindNextItem": "Następny przedmiot",
+  "tooltipBindNextItem": "Natychmiast wybiera następny przedmiot szybkiego dostępu. Zmiana odbywa się w tle, bez otwierania menu przedmiotów w grze.",
+  "labelBindPreviousItem": "Poprzedni przedmiot",
+  "tooltipBindPreviousItem": "Natychmiast wybiera poprzedni przedmiot szybkiego dostępu. Zmiana odbywa się w tle, bez otwierania menu przedmiotów w grze.",
+  "labelBindUseItem": "Użyj przedmiotu",
+  "tooltipBindUseItem": "Natychmiast używa wybranego przedmiotu szybkiego dostępu. Działa w tle, bez otwierania menu przedmiotów w grze.",
+  "labelBindPodPet": "Pogłaszcz poda",
+  "tooltipBindPodPet": "Przytrzymaj, aby pogłaskać poda, tak jak przy zataczaniu kółek myszą. Możesz też przypisać przycisk kontrolera. Gra pozwala na głaskanie w bezruchu lub podczas chodzenia, poza rozmowami, wydarzeniami i atakami.",
+  "labelBindThirdPersonToggle": "Włącz / wyłącz poprawkę kamery",
+  "tooltipBindThirdPersonToggle": "Włącza lub wyłącza poprawkę kamery trzecioosobowej podczas gry.",
+  "labelBindAimToggle": "Włącz / wyłącz poprawkę celowania",
+  "tooltipBindAimToggle": "Włącza lub wyłącza poprawkę celowania podem podczas gry.",
+  "keybindUnbound": "Nieprzypisany",
+  "keybindConflict": "Używany także przez: {other}",
+  "@keybindConflict": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "keybindMouseNotSupported": "Tylko klawisze klawiatury",
+  "keybindPickController": "Wybierz przycisk kontrolera",
+  "controllerA": "A / Krzyżyk",
+  "controllerB": "B / Kółko",
+  "controllerX": "X / Kwadrat",
+  "controllerY": "Y / Trójkąt",
+  "controllerLB": "LB / L1",
+  "controllerRB": "RB / R1",
+  "controllerLT": "LT / L2",
+  "controllerRT": "RT / R2",
+  "controllerLThumb": "Wciśnięcie lewego drążka / L3",
+  "controllerRThumb": "Wciśnięcie prawego drążka / R3",
+  "controllerDUp": "Krzyżak w górę",
+  "controllerDDown": "Krzyżak w dół",
+  "controllerDLeft": "Krzyżak w lewo",
+  "controllerDRight": "Krzyżak w prawo",
+  "controllerBack": "Back / Share",
+  "controllerStart": "Start / Options",
+  "naiomResetConfirmTitle": "Przywrócić domyślne ustawienia NAIOM?",
+  "naiomResetConfirmBody": "Wszystkie ustawienia kamery, celowania, kursora i przypisania klawiszy na tej karcie wrócą do wartości domyślnych. Kontynuować?",
+  "naiomControllerNote": "Grasz na kontrolerze? Te ustawienia przygotowano z myślą o myszy i klawiaturze, ale niektóre z nich, zwłaszcza poprawki kamery i celowania, wpływają także na kontroler. Przed powrotem do gry na kontrolerze wyłącz je, aby przywrócić oryginalne sterowanie.",
+  "cardCheatEngine": "CHEAT ENGINE",
+  "cheatTableConvertDesc": "Masz tabelę Cheat Engine (.CT), która nie działa z NAMS? Tutaj możesz ją naprawić. Poprawiona kopia zostanie zapisana obok oryginalnego pliku.",
+  "cheatTableConvertButton": "Napraw tabelę Cheat Engine…",
+  "cheatTableConvertSuccess": "Naprawiono! Zapisano jako {file}",
+  "@cheatTableConvertSuccess": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "cheatTableConvertNone": "Ta tabela już działa z NAMS i nie wymaga naprawy.",
+  "cheatTableConvertError": "Nie udało się naprawić tabeli. Sprawdź, czy to prawidłowy plik .CT.",
+  "naiomRestartBadge": "RESTART",
+  "naiomNeedsCameraFix": "Aby użyć tej opcji, włącz poprawkę przyspieszenia kamery",
+  "naiomNeedsThirdPerson": "Aby użyć tej opcji, włącz poprawkę kamery trzecioosobowej",
+  "naiomNeedsAimMode": "Aby użyć tej opcji, włącz poprawkę celowania podem",
+  "naiomCrosshairOverrides": "W trybie celownika to ustawienie jest pomijane. Celownik ma własną prędkość.",
+  "naiomTapEvadeWarning": "Nie przypisano klawisza uniku! Po wyłączeniu uniku przez dwukrotne naciśnięcie nie da się wykonać uniku bez osobnego klawisza. Przypisz go w sekcji „Niestandardowe przypisania”.",
+  "naiomCrosshairNote": "Celownik jest widoczny podczas normalnej gry w widoku z góry lub z boku, gdy używasz myszy. W innych sytuacjach jego brak jest zazwyczaj prawidłowy.",
+  "naiomBindingsIntro": "Te klawisze uzupełniają sterowanie w grze. Pierwotne przypisania nadal działają, a zmiany są stosowane od razu, bez ponownego uruchamiania gry.",
+  "naiomCrosshairPreviewLabel": "Tryb celownika w grze",
+  "naiomCursorPick": "Wybierz plik…",
+  "naiomCursorClear": "Usuń",
+  "naiomCursorInvalid": "Nieprawidłowy plik kursora. Wybierz plik w formacie .cur lub .ani.",
+  "naiomLiveBadge": "NA ŻYWO",
+  "naiomLiveTooltip": "Zaczyna działać po zapisaniu. Ponowne uruchomienie gry nie jest wymagane.",
+  "labelPreloadMaxDimensionShort": "Maks. wymiar wstępnie wczytywanych tekstur",
+  "tooltipPreloadMaxDimensionShort": "0 = wyłączone (tylko na żądanie), 2048 = domyślnie, 4096 = tekstury 4K, 16384 = wszystko.",
+  "labelPreloadAllTexturesShort": "Wczytaj wstępnie wszystkie tekstury",
+  "tooltipPreloadAllTexturesShort": "Wczytuje wstępnie WSZYSTKIE tekstury. Zapobiega przycięciom, ale wymaga co najmniej 32 GB RAM.",
+  "labelVramBudget": "Limit pamięci VRAM (MB)",
+  "tooltipVramBudget": "Ilość pamięci karty graficznej dostępna dla tekstur z modów. Wybierz wartość, aby ustawić ścisły limit: 8192 oznacza maksymalnie 8 GB, a 16384 maksymalnie 16 GB. Ustawienie automatyczne (zalecane) pozwala wykorzystać dostępną pamięć karty bez narzucania limitu.",
+  "labelStreamingEnabled": "Wczytywanie w tle",
+  "tooltipStreamingEnabled": "Wczytuje tekstury w tle podczas gry. Zapobiega przycięciom i zawieszaniu się gry przy wczytywaniu nowych obszarów. Wyłączaj tylko w razie problemów. Po wyłączeniu gra może się na chwilę zatrzymać podczas wczytywania nowych tekstur.",
+  "labelLoadOnlyRelevant": "Wczytuj tylko istotne tekstury",
+  "tooltipLoadOnlyRelevant": "W przypadku dużych pakietów (od 400 plików) wczytuje tylko tekstury z listy priorytetowej. Oszczędza to pamięć VRAM i skraca czas wczytywania. Małe pakiety, np. stroje lub broń, są zawsze wczytywane w całości. Włącz, jeśli chcesz oszczędzić pamięć przy dużym pakiecie.",
+  "labelPinPriorityTextures": "Zachowaj tekstury priorytetowe w pamięci",
+  "tooltipPinPriorityTextures": "Wczytuje przy uruchomieniu tekstury z wbudowanej listy priorytetowej (GPUnity HD Pack) i przechowuje je w pamięci VRAM przez całą sesję, aby nie pojawiały się z opóźnieniem. Na kartach z 4 GB VRAM lub mniej wyłącz tę opcję. Tekstury będą wtedy podlegać limitowi VRAM i zostaną zwolnione, gdy gra będzie potrzebować pamięci. Zmiana zacznie działać przy następnym uruchomieniu gry.",
+  "tutorialDropTextures": "Przeciągnij tu mody tekstur, aby je zainstalować. Archiwa ZIP są rozpakowywane automatycznie.",
+  "tutorialLoadOrder": "Jeśli mody zmieniają te same tekstury, przeciągnij je, aby ustawić kolejność. Najwyższy priorytet ma mod na górze.",
+  "textureOverlapLabel": "WSPÓLNE TEKSTURY",
+  "tooltipTextureOverlap": "Zmienia te same tekstury co: {mods}. W grze zobaczysz tekstury z moda umieszczonego wyżej na liście, bliżej oznaczenia „NAJWYŻSZY”.",
+  "@tooltipTextureOverlap": {
+    "placeholders": {
+      "mods": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipFolderNotFound": "Nie znaleziono folderu w nams/inject/textures/",
+  "priorityHighest": "NAJWYŻSZY",
+  "priorityMedium": "ŚREDNI",
+  "priorityLowest": "NAJNIŻSZY",
+  "nameOutfitTitle": "Nadaj nazwę strojowi postaci {character}",
+  "@nameOutfitTitle": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitNameHint": "Nazwa stroju",
+  "installedTextureCount": "Zainstalowano {count} {count, plural, one{plik tekstur} few{pliki tekstur} many{plików tekstur} other{pliku tekstur}}",
+  "@installedTextureCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "installationFailed": "Instalacja nie powiodła się: {error}",
+  "@installationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "removedItem": "Usunięto „{name}”",
+  "@removedItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialStarIcon": "Kliknij gwiazdkę, aby ustawić domyślny strój zakładany przy uruchomieniu gry.",
+  "installedOutfitsCount": "ZAINSTALOWANE STROJE ({count})",
+  "@installedOutfitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tooltipDlcDetected": "Wykryto DLC (data100.cpk). Pliki modeli używają nazewnictwa DLC (pl000d).",
+  "tooltipNoDlcDetected": "Nie wykryto DLC. Nazwy plików modeli zostaną dostosowane do wersji bez DLC (pl0000).",
+  "installConfirmMod": "Zainstalować „{name}” ({character})?",
+  "@installConfirmMod": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "installedOutfit": "Zainstalowano „{name}” ({character})",
+  "@installedOutfit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "crossInstallTextures": "Ten mod zawiera również pliki tekstur. Zainstalować je w nams/inject/textures/?",
+  "alsoInstalledTextures": "Zainstalowano również {count} {count, plural, one{plik tekstur} few{pliki tekstur} many{plików tekstur} other{pliku tekstur}}",
+  "@alsoInstalledTextures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearedAllStartupOutfits": "Usunięto wszystkie przypisania strojów startowych",
+  "clearedStartupOutfit": "Usunięto przypisanie stroju startowego",
+  "setStartupOutfit": "Ustawiono „{name}” jako strój startowy",
+  "@setStartupOutfit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialDropCutscenes": "Upuść tutaj archiwa z modami przerywników filmowych. Obsługiwane formaty: .zip, .7z i .rar.",
+  "tutorialInstalledCutscenes": "Tutaj znajdziesz zainstalowane mody przerywników filmowych. Gra wczytuje zmienione przerywniki stąd zamiast z data/movie/.",
+  "selectCutsceneModFolder": "Wybierz folder moda przerywników filmowych",
+  "cutsceneNamingHint": "Maksymalna liczba znaków: {max}. Ta nazwa będzie nazwą folderu w nams/cutscenes/.",
+  "@cutsceneNamingHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsceneNameTooLong": "Maksymalna długość nazwy to {max} znaków.",
+  "@cutsceneNameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "preparingInstall": "Przygotowywanie…",
+  "installedCutsceneMod": "Zainstalowano „{name}” ({count} {count, plural, one{plik USM} few{pliki USM} many{plików USM} other{pliku USM}})",
+  "@installedCutsceneMod": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteCutsceneConfirm": "Usunąć „{name}” wraz ze wszystkimi plikami?",
+  "@deleteCutsceneConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "installedCutsceneModsCount": "ZAINSTALOWANE MODY PRZERYWNIKÓW FILMOWYCH ({count})",
+  "@installedCutsceneModsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsceneUsmCount": "{count} {count, plural, one{plik USM} few{pliki USM} many{plików USM} other{pliku USM}}",
+  "@cutsceneUsmCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsceneMatchCount": "Zgodne z oryginałami: {matching}/{total}",
+  "@cutsceneMatchCount": {
+    "placeholders": {
+      "matching": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tooltipMissingOriginals": "Pliki niezgodne z oryginałami: {files}",
+  "@tooltipMissingOriginals": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneMismatchHint": "Nazwy niektórych plików nie odpowiadają nazwom oryginalnych przerywników. W miejsce brakujących plików gra odtworzy oryginały.",
+  "cutsceneMigrationBannerBody": "Bezpośrednio w data/movie/ znaleziono {count, plural, one{{count} zmodyfikowany plik przerywnika filmowego} few{{count} zmodyfikowane pliki przerywników filmowych} many{{count} zmodyfikowanych plików przerywników filmowych} other{{count} zmodyfikowanego pliku przerywnika filmowego}}. Takie pliki trwale nadpisują oryginały. Następnym razem zainstaluj mod na tej karcie. Jeśli nie uda się wczytać zmodyfikowanego pliku, gra odtworzy oryginał.",
+  "@cutsceneMigrationBannerBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hardwareInfoLabel": "{ram} GB RAM | {gpu}",
+  "@hardwareInfoLabel": {
+    "placeholders": {
+      "ram": {
+        "type": "int"
+      },
+      "gpu": {
+        "type": "String"
+      }
+    }
+  },
+  "hardwareInfoRamOnly": "{ram} GB RAM",
+  "@hardwareInfoRamOnly": {
+    "placeholders": {
+      "ram": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesScanResult": "Pliki tekstur: {count}, łącznie {sizeMB} MB, maks. {maxDim} px",
+  "@texturesScanResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sizeMB": {
+        "type": "int"
+      },
+      "maxDim": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendedSettings": "Zalecane: wczytywanie z wyprzedzeniem do {dim}, wczytuj wszystkie: {allLabel}",
+  "@recommendedSettings": {
+    "placeholders": {
+      "dim": {
+        "type": "int"
+      },
+      "allLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "applyRecommended": "ZASTOSUJ",
+  "settingsMatchRecommended": "Ustawienia są zgodne z zaleceniami",
+  "reasonNoTextures": "Nie zainstalowano żadnych tekstur",
+  "reasonFitsInMemory": "{ramGB} GB RAM, tekstury zajmują {textureSizeMB} MB i mieszczą się w pamięci. Wczytaj wszystkie z wyprzedzeniem, aby uniknąć przycięć.",
+  "@reasonFitsInMemory": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      },
+      "textureSizeMB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonExceedsRam": "{ramGB} GB RAM, szacowane zużycie pamięci przez tekstury: ok. {estimatedGB} GB. Wczytanie wszystkich z wyprzedzeniem spowoduje zawieszenie lub awarię systemu. Zmniejsz maksymalny wymiar wczytywanych tekstur lub usuń część pakietów.",
+  "@reasonExceedsRam": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      },
+      "estimatedGB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonTooLargeForAll": "{ramGB} GB RAM, tekstury zajmują {textureSizeMB} MB. To za dużo, aby wczytać wszystkie z wyprzedzeniem. Ustaw limit 4K, a większe tekstury wczytuj na żądanie.",
+  "@reasonTooLargeForAll": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      },
+      "textureSizeMB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonMediumRam": "{ramGB} GB RAM. Wczytuj z wyprzedzeniem tekstury do 4K, a większe na żądanie.",
+  "@reasonMediumRam": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonLowRam": "{ramGB} GB RAM. Wczytuj z wyprzedzeniem tylko małe tekstury, aby oszczędzić pamięć.",
+  "@reasonLowRam": {
+    "placeholders": {
+      "ramGB": {
+        "type": "int"
+      }
+    }
+  },
+  "analyzingHardware": "Analizowanie sprzętu i tekstur…",
+  "texturesBloatWarning": "Liczba tekstur w tym modzie: {total}. Według zestawu referencyjnego GPUnity tylko {relevant} z nich wpływa na wygląd gry. Pozostałe ({excess}) wydłużają wczytywanie i zajmują pamięć RAM bez widocznej poprawy.",
+  "@texturesBloatWarning": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "relevant": {
+        "type": "int"
+      },
+      "excess": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanUnneededTextures": "USUŃ ZBĘDNE ({count})",
+  "@cleanUnneededTextures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanedTextures": "Usunięte zbędne tekstury: {deleted}. Zachowane: {kept}.",
+  "@cleanedTextures": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "kept": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmCleanTextures": "Usunąć zbędne tekstury?",
+  "confirmCleanTexturesBody": "Spowoduje to trwałe usunięcie plików tekstur z folderu tego moda. Liczba plików: {count}, rozmiar: {sizeMB} MB.",
+  "@confirmCleanTexturesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sizeMB": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmCleanTexturesDetail1": "Zachowane zostaną tylko tekstury z zestawu referencyjnego GPUnity",
+  "confirmCleanTexturesDetail2": "Zmiana dotyczy tylko wybranego folderu moda. Pozostałe zainstalowane mody pozostaną bez zmian",
+  "confirmCleanTexturesDetail3": "Tej operacji nie można cofnąć. Aby przywrócić usunięte pliki, upuść mod ponownie",
+  "texturesBloatDialogTitle": "Wykryto zbędne tekstury",
+  "texturesBloatDialogBody": "Ten pakiet zawiera pliki w liczbie {total}, z czego {relevant} odpowiada zestawowi referencyjnemu GPUnity. Pozostałe tekstury ({excess}) są prawdopodobnie zbędne.",
+  "@texturesBloatDialogBody": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "relevant": {
+        "type": "int"
+      },
+      "excess": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesBloatPoint1": "Znacznie dłuższe uruchamianie gry: silnik wczytuje każdą teksturę przy starcie",
+  "texturesBloatPoint2": "Sporadyczne przycięcia i spadki płynności: gra wczytuje tekstury, które nie poprawiają obrazu",
+  "texturesBloatPoint3": "Duże zużycie RAM: niewidoczne tekstury mogą zajmować nawet kilka GB pamięci",
+  "texturesBloatPoint4": "Niektóre tekstury powiększone przez AI mogą zawierać artefakty lub być uszkodzone",
+  "texturesBloatPoint5": "Niemal niewidoczna różnica: większość z nich to drobne elementy interfejsu, efekty cząsteczkowe itp.",
+  "texturesBloatRecommendation": "Możesz bezpiecznie je usunąć. Zalecamy to dla poprawy wydajności.",
+  "texturesBloatKeepAll": "Zachowaj wszystkie",
+  "texturesBloatRemoveUnneeded": "Usuń zbędne ({count})",
+  "@texturesBloatRemoveUnneeded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesProgressExtracting": "Rozpakowywanie archiwum…",
+  "texturesProgressCopying": "Kopiowanie plików…",
+  "texturesProgressAnalyzing": "Analizowanie tekstur…",
+  "texturesAnalyzingSetup": "Analizowanie konfiguracji tekstur…",
+  "texturesBusyMessage": "Trwa instalacja tekstur. Poczekaj na jej zakończenie",
+  "texturesInstallProgress": "Instalowanie plików: {files}/{totalFiles} ({mb}/{totalMb} MB)",
+  "@texturesInstallProgress": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      },
+      "totalFiles": {
+        "type": "int"
+      },
+      "mb": {
+        "type": "int"
+      },
+      "totalMb": {
+        "type": "int"
+      }
+    }
+  },
+  "texturesAnalyzeProgress": "Analizowanie tekstur: {scanned}/{total}",
+  "@texturesAnalyzeProgress": {
+    "placeholders": {
+      "scanned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cleaningTextures": "Usuwanie zbędnych tekstur…",
+  "textureMergeTitle": "Dodać do istniejącego moda czy zainstalować jako nowy?",
+  "textureMergeDescription": "Masz już zainstalowane mody tekstur. Czy chcesz dodać te pliki do istniejącego moda, czy zainstalować je jako nowy mod?",
+  "textureMergeNewMod": "Zainstaluj jako nowy mod",
+  "textureMergeAddTo": "Dodaj do: {name}",
+  "@textureMergeAddTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneMergeTitle": "Dodać do istniejącego moda czy zainstalować jako nowy?",
+  "cutsceneMergeDescription": "Masz już zainstalowane mody przerywników filmowych. Wszystkie części wieloczęściowego pakietu przerywników należy połączyć w jeden mod.",
+  "cutsceneMergeNewMod": "Zainstaluj jako nowy mod",
+  "cutsceneMergeAddTo": "Dodaj do: {name}",
+  "@cutsceneMergeAddTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "headerMods": "MODY",
+  "cutsceneBundledWith": "W zestawie z {modId}",
+  "@cutsceneBundledWith": {
+    "placeholders": {
+      "modId": {
+        "type": "String"
+      }
+    }
+  },
+  "cutsceneSubtitleCard": "NAPISY I CZARNE PASY",
+  "cutsceneStatusH264": "H264",
+  "cutsceneStatusH264Tooltip": "Aby odtwarzać przerywniki filmowe zakodowane w H264, ustaw enable_h264 na true w sekcji [cutscene] pliku nams.toml.",
+  "modIntroTitle": "Dzięki NAMS folder data/ pozostaje nienaruszony",
+  "modIntroBody": "NAMS wczytuje mody z nams/mods/ przez wirtualny system plików nakładany na oryginalne dane gry. Żadne pliki nie są kopiowane do data/ ani w nim nadpisywane. Mody można w dowolnym momencie włączać i wyłączać bez ponownej instalacji, a dla jednej postaci można mieć kilka strojów. Odinstalowanie moda usuwa jedynie jego folder. Oryginalne pliki gry pozostają nienaruszone.",
+  "modListEmpty": "Brak zainstalowanych modów",
+  "modListEmptyHint": "Aby zainstalować mod, upuść jego folder lub archiwum w polu powyżej.",
+  "modSearchPlaceholder": "Szukaj modów…",
+  "modFilterAll": "Wszystkie",
+  "modCollapseAll": "Zwiń wszystkie grupy",
+  "modExpandAll": "Rozwiń wszystkie grupy",
+  "modBulkInstall": "Zainstaluj wiele modów z folderu",
+  "modBulkInstallBusy": "Instalowanie {done} z {total}: {name}",
+  "@modBulkInstallBusy": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "modBulkInstallScanning": "Wyszukiwanie archiwów modów w folderze…",
+  "modBulkInstallNone": "Nie znaleziono w tym folderze archiwów modów (.zip, .7z lub .rar).",
+  "modBulkInstallDone": "Zainstalowane mody: {installed} z {total}.",
+  "@modBulkInstallDone": {
+    "placeholders": {
+      "installed": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "modLooseInstall": "Zainstaluj pojedyncze pliki z folderu",
+  "modLooseInstallScanning": "Wyszukiwanie pojedynczych plików gry w folderze…",
+  "modLooseInstallNone": "Nie znaleziono w tym folderze pojedynczych plików gry (.dat lub .dtt).",
+  "modLooseInstallBusy": "Instalowanie pojedynczych plików ({count})…",
+  "@modLooseInstallBusy": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "modLooseInstallProgress": "Kopiowanie plików: {done} z {total}…",
+  "@modLooseInstallProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "modLooseInstallFinalizing": "Umieszczanie plików w folderze moda…",
+  "modLooseInstallDone": "Zainstalowano pojedyncze pliki w modzie {id}. Liczba plików: {count}.",
+  "@modLooseInstallDone": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "id": { "type": "String" }
+    }
+  },
+  "modGroup2b": "STROJE 2B",
+  "modGroup9s": "STROJE 9S",
+  "modGroupA2": "STROJE A2",
+  "modGroupOtherOutfits": "POZOSTAŁE STROJE",
+  "modGroupWeapons": "BROŃ",
+  "modGroupAccessories": "AKCESORIA",
+  "modGroupItems": "PRZEDMIOTY",
+  "modGroupEnemies": "PRZECIWNICY",
+  "modGroupWorldProps": "OBIEKTY ŚWIATA GRY",
+  "modGroupModelVariants": "WARIANTY MODELI",
+  "modGroupMaps": "MAPY / ETAPY",
+  "modGroupUi": "INTERFEJS / CZCIONKI",
+  "modGroupMisc": "RÓŻNE TEKSTURY",
+  "modGroupArchives": "ARCHIWA CPK",
+  "modGroupEffects": "EFEKTY",
+  "modGroupScripting": "SKRYPTY",
+  "modGroupLocalization": "TEKST I TŁUMACZENIA",
+  "modGroupCutscenes": "PRZERYWNIKI FILMOWE",
+  "modGroupAudio": "DŹWIĘK",
+  "modGroupTextures": "TEKSTURY",
+  "modGroupNative": "MODY NATYWNE",
+  "modGroupOther": "POZOSTAŁE",
+  "modGroupMixed": "RÓŻNE RODZAJE ZAWARTOŚCI",
+  "modGroupWax": "WAX COMPACT",
+  "modGroupMultiHint": "Ten mod zastępuje modele kilku postaci, dlatego jest widoczny przy każdej z nich.",
+  "modGroupMixedHint": "Ten mod zmienia kilka rodzajów zawartości jednocześnie. Kliknij go, aby zobaczyć pełną zawartość i kategorie, których dotyczy.",
+  "modRename": "Zmień nazwę",
+  "modRenameDialogTitle": "Zmień nazwę moda",
+  "modRenameReset": "Przywróć oryginalną nazwę",
+  "dropModHere": "Upuść tutaj mod",
+  "dropModHereHint": "lub kliknij, aby wybrać plik",
+  "modKindNative": "NATYWNY",
+  "modKindNativeTooltip": "Mod NAMS z folderem entities/. Definiuje nowe przedmioty, broń, stroje, akcesoria, zadania itp. za pomocą pakietów TOML.",
+  "modKindData": "DANE",
+  "modKindDataTooltip": "Klasyczny format modów. Pliki, które normalnie trafiłyby do NieRAutomata/data/, są przechowywane w nams/mods/, dzięki czemu oryginalny katalog danych pozostaje nienaruszony.",
+  "textureOutfitLinkedTitle": "Tekstury przypisane do strojów",
+  "textureOutfitLinkedSubtitle": "Te tekstury znajdują się w folderze moda i są wczytywane tylko wtedy, gdy postać ma na sobie dany strój. NAMS podmienia je w trakcie gry przy zmianie stroju.",
+  "textureOutfitLinkedEntry": "Tekstury: {count}. Aktywne tylko z tym strojem",
+  "@textureOutfitLinkedEntry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modKindTexture": "TEKSTURY",
+  "modKindTextureTooltip": "Pakiet tekstur. Jego pliki .dds zainstalowano w nams/inject/textures/. Możesz nimi zarządzać na karcie Tekstury.",
+  "modKindUnknown": "NIEZNANY",
+  "modKindUnknownTooltip": "Program uruchamiający nie rozpoznał tego folderu jako prawidłowego moda.",
+  "modCompatChip": "zgodność z wax",
+  "modCompatChipTooltip": " NAMS odczytuje również te pliki, aby zachować zgodność ze starszymi modami wax.",
+  "modDataChip": "+data",
+  "modDataChipTooltip": "Oprócz metadanych zawiera nakładkę na folder data/. To tu znajdują się modele, tekstury, dźwięki itp.",
+  "modDetailNoSelection": "Wybierz mod, aby zobaczyć szczegóły",
+  "modAuthor": "Autor",
+  "modVersion": "Wersja",
+  "modRootPath": "Ścieżka",
+  "modNativeBundles": "Pakiety natywne",
+  "modDataContent": "Zawartość folderu data",
+  "modDataPlayerModels": "Modele postaci gracza",
+  "modCameraSettings": "Kamera",
+  "modCameraSettingsHint": "Zmiany są zapisywane w modzie i stosowane w trakcie gry.",
+  "modCameraSideOffset": "Przesunięcie w bok",
+  "modCameraSideOffsetHint": "W metrach. Wartość dodatnia przesuwa kamerę w prawo, a ujemna w lewo.",
+  "modCameraHeightOffset": "Przesunięcie w pionie",
+  "modCameraHeightOffsetHint": "W metrach. Wartość dodatnia przesuwa kamerę w górę, a ujemna w dół.",
+  "modCameraDistanceOffset": "Zmiana odległości",
+  "modCameraDistanceOffsetHint": "W metrach. Wartość dodatnia oddala kamerę od postaci, a ujemna ją przybliża.",
+  "modCameraFovOffset": "Zmiana pola widzenia",
+  "modCameraFovOffsetHint": "W stopniach. Wartość dodatnia poszerza pole widzenia, a ujemna przybliża obraz.",
+  "modCameraPitchUpLimit": "Limit patrzenia w górę",
+  "modCameraPitchUpLimitHint": "Maksymalny kąt wychylenia kamery w górę względem poziomu. W grze domyślnie wynosi 72°.",
+  "modCameraPitchDownLimit": "Limit patrzenia w dół",
+  "modCameraPitchDownLimitHint": "Maksymalny kąt wychylenia kamery w dół względem poziomu. W grze domyślnie wynosi 72°.",
+  "threeDInspectorOpen": "Otwórz inspektor 3D",
+  "threeDInspectorClose": "Zamknij inspektor 3D",
+  "threeDInspectorResetCamera": "Zresetuj kamerę",
+  "threeDInspectorControls": "Przeciąganie lewym przyciskiem: obrót · prawym: przesunięcie · kółko: przybliżenie · Esc: zamknięcie",
+  "threeDInspectorVertices": "wierzchołki",
+  "threeDInspectorTriangles": "trójkąty",
+  "threeDInspectorLod": "LOD",
+  "threeDInspectorMeshes": "Siatki",
+  "threeDInspectorExpand": "Rozwiń inspektor 3D",
+  "threeDInspectorOutfit": "Strój",
+  "threeDInspectorVariant": "Wariant modelu",
+  "threeDInspectorVariantNormal": "Zwykły",
+  "threeDInspectorVariantDamaged": "Uszkodzony",
+  "threeDInspectorVariantBase": "Podstawowy",
+  "threeDInspectorVariantSelfDestruct": "Po autodestrukcji",
+  "threeDInspectorVariantDamagedLeft": "Uszkodzona lewa strona",
+  "threeDInspectorVariantDamagedRight": "Uszkodzona prawa strona",
+  "threeDInspectorVariantDamagedHoles": "Uszkodzenia z otworami",
+  "threeDInspectorVariantDamaged2bHand": "Uszkodzony z dłonią 2B",
+  "threeDInspectorVariantArmor": "Pancerz",
+  "threeDInspectorVariantDlc": "DLC",
+  "threeDInspectorVariantDlcDamaged": "DLC: uszkodzony",
+  "threeDInspectorVariantDlcDamagedLeft": "DLC: uszkodzona lewa strona",
+  "threeDInspectorVariantDlcDamagedRight": "DLC: uszkodzona prawa strona",
+  "threeDInspectorVariantDlcDamagedHoles": "DLC: uszkodzenia z otworami",
+  "threeDInspectorVariantDlcDamaged2bHand": "DLC: uszkodzony z dłonią 2B",
+  "threeDInspectorVariantBerserk": "Tryb berserkera",
+  "threeDInspectorOutfitNumber": "Strój {id}",
+  "@threeDInspectorOutfitNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "threeDInspectorStates": "Stany",
+  "threeDInspectorStateSelfDestructed": "Po autodestrukcji / uszkodzeniu",
+  "threeDInspectorStateEyemask": "Opaska na oczy",
+  "threeDInspectorStateCombat": "Walka",
+  "threeDInspectorStatePrologue": "Prolog",
+  "threeDInspectorStateHoly": "Z otworami",
+  "threeDInspectorStateNoRight": "Utrata prawej strony",
+  "threeDInspectorStateTower": "Wieża",
+  "threeDInspectorStateWig": "Peruka zastępuje włosy modelu",
+  "threeDInspectorMissingMeshes": "Nie znaleziono skonfigurowanych siatek. Liczba brakujących: {count}",
+  "@threeDInspectorMissingMeshes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modRequiresLabel": "Wymaga",
+  "modRequiresPluginsLabel": "Wymagane wtyczki",
+  "modRequiresMissing": "brak",
+  "modConflictsLabel": "Konflikty",
+  "modLoadOrderHint": "Te mody zastępują te same pliki. Przeciągnij je, aby zmienić kolejność. Pierwszeństwo ma mod na górze.",
+  "modConflictKeep": "ZACHOWAJ TEN MOD",
+  "modConflictResolve": "ROZWIĄŻ KONFLIKT",
+  "modConflictDialogTitle": "Który mod ma mieć pierwszeństwo?",
+  "modConflictKeepTooltip": "Zachowaj {id} i wyłącz pozostałe",
+  "@modConflictKeepTooltip": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modConflictPickBody": "Liczba włączonych modów: {mods}. Zastępują {files, plural, =1{ten sam plik} few{te same {files} pliki} many{te same pliki (łącznie {files})} other{te same pliki (łącznie {files})}}. Wybierz mod, który chcesz zachować. Pozostałe zostaną wyłączone.",
+  "@modConflictPickBody": {
+    "placeholders": {
+      "mods": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "modConflictOverlapFile": "Mod {otherId} również zawiera plik {file}",
+  "@modConflictOverlapFile": {
+    "placeholders": {
+      "otherId": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "modOpenFolder": "Otwórz folder",
+  "modEnable": "Włącz",
+  "modDisable": "Wyłącz",
+  "modDisabled": "Wyłączony",
+  "modDisabledTooltip": "Ten mod jest wyłączony. NAMS pominie go przy następnym uruchomieniu gry. Włącz go ponownie, aby był wczytywany. Ponowna instalacja nie jest potrzebna.",
+  "modEnableTooltip": "NAMS wczytuje ten mod. Kliknij, aby go wyłączyć bez usuwania plików.",
+  "modDefaultTooltip": "Aktywny od uruchomienia gry, tak jakby jego pliki znajdowały się w NieRAutomata/data. Kliknij, aby wyłączyć.",
+  "modSetDefaultTooltip": "Włącz ten mod od uruchomienia gry bez kopiowania plików do NieRAutomata/data.",
+  "modSetDefaultOutfitTooltip": "Zakłada ten strój przy uruchomieniu gry bez kopiowania plików do NieRAutomata/data. Zastępuje obecny strój domyślny, ponieważ domyślny może być tylko jeden.",
+  "modDefaultChip": "DOMYŚLNY",
+  "modDefaultKindOutfitBare": "strój",
+  "modDefaultKindOutfitConfig": "strój i konfiguracja",
+  "modDefaultKindOutfitAnimation": "animacja",
+  "modDefaultKindOutfitBareTooltip": "Bezpośrednio zastępuje pliki modelu. Tylko jeden strój może być domyślny.",
+  "modDefaultKindOutfitConfigTooltip": "Mod zawiera konfigurację stroju, więc wraz z nim wczytywane są jego reguły siatek i efekty. Tylko jeden strój może być domyślny.",
+  "modDefaultKindOutfitAnimationTooltip": "Dane animacji działają niezależnie od założonego stroju. Same nie są strojem.",
+  "modDefaultReplaceTitle": "Zastąpić domyślny strój?",
+  "modDefaultReplaceBody": "Przy uruchomieniu gry postać {model} nosi obecnie strój z moda „{current}”.\n\nUstawienie „{next}” jako domyślnego zastąpi dotychczasowy wybór. Tylko jeden mod naraz może określać strój postaci.",
+  "@modDefaultReplaceBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "modDefaultReplaceConfirm": "Zastąp",
+  "modDefaultOutfitAuto": "Strój domyślny",
+  "modDefaultOutfitPickTooltip": "Ten mod zawiera kilka strojów. Wybierz ten, który postać ma nosić od uruchomienia gry. „Strój domyślny” to strój noszony bez użycia przedmiotu.",
+  "modDefaultRowTooltip": "Aktywne od uruchomienia gry: {files}",
+  "@modDefaultRowTooltip": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "modDisableNotice": "Wyłączono. Zmiana zacznie działać przy następnym uruchomieniu gry.",
+  "modEnableNotice": "Włączono. Zmiana zacznie działać przy następnym uruchomieniu gry.",
+  "modUninstall": "Odinstaluj",
+  "modUninstallConfirmTitle": "Odinstalować mod?",
+  "modUninstallConfirmBody": "Folder moda „{id}” zostanie trwale usunięty.",
+  "@modUninstallConfirmBody": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modProfileLabel": "Profil",
+  "modProfileNewButton": "Nowy",
+  "modProfileRenameButton": "Zmień nazwę",
+  "modProfileDeleteButton": "Usuń",
+  "modProfileNewDialogTitle": "Nowy profil",
+  "modProfileNewDialogHint": "Nazwa profilu (litery, cyfry, _ lub -)",
+  "modProfileRenameDialogTitle": "Zmień nazwę profilu",
+  "modProfileDeleteDialogTitle": "Usunąć profil?",
+  "modProfileDeleteDialogBody": "Folder mods_profile_{name}/ oraz wszystkie pakiety tekstur dołączone do tego profilu zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+  "@modProfileDeleteDialogBody": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileDeleteConfirm": "Usuń",
+  "modProfileErrorNameEmpty": "Podaj nazwę",
+  "modProfileErrorNameInvalid": "Używaj tylko liter, cyfr oraz znaków _ i -",
+  "modProfileErrorNameCollision": "Profil o tej nazwie już istnieje",
+  "modProfileErrorDeleteActive": "Przed usunięciem tego profilu przełącz się na inny",
+  "modProfileErrorDeleteLast": "Nie można usunąć ostatniego profilu",
+  "modProfileErrorTargetMissing": "Na dysku brakuje folderu profilu",
+  "modProfileErrorFsBusy": "System plików jest zajęty. Zamknij grę i spróbuj ponownie.",
+  "modProfileLockedRunning": "Przed zmianą profilu zamknij grę.",
+  "modProfileEmptyHint": "Pusty profil. Upuść mod, aby zacząć",
+  "modProfileSwitchedToast": "Przełączono na profil {name}",
+  "@modProfileSwitchedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileCreatedToast": "Utworzono i wybrano profil {name}",
+  "@modProfileCreatedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileDeletedToast": "Usunięto profil {name}",
+  "@modProfileDeletedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modProfileRenamedToast": "Zmieniono nazwę profilu na {name}",
+  "@modProfileRenamedToast": { "placeholders": { "name": { "type": "String" } } },
+  "modInstallNeedsName": "Nadaj nazwę modowi",
+  "modInstallExistsPickAnother": "Mod o nazwie „{id}” już istnieje. Wybierz inną nazwę.",
+  "@modInstallExistsPickAnother": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modInspectBusy": "Sprawdzanie moda…",
+  "modInstallBusy": "Instalowanie moda…",
+  "modVariantDialogTitle": "Wybierz elementy do zainstalowania",
+  "modVariantDialogSubtitle": "To archiwum zawiera kilka opcji. Wybierz te, które chcesz zainstalować.",
+  "modOutfitChoiceDialogTitle": "Wybierz elementy do zainstalowania",
+  "modOutfitChoiceDialogSubtitle": "Zaznacz wszystkie wybrane elementy. Każdy zostanie zainstalowany jako osobny mod. Jeśli do stroju dołączono tekstury, zostaną zainstalowane razem z nim. Używane zestawy możesz później zmienić na karcie Tekstury.",
+  "variantCatPlayer": "Stroje",
+  "variantCatWeapon": "Broń",
+  "variantCatAccessory": "Akcesoria",
+  "variantCatEnemy": "Przeciwnicy",
+  "variantCatModelVariant": "Warianty modeli",
+  "variantCatItem": "Przedmioty",
+  "variantCatWorldProp": "Obiekty świata gry",
+  "variantCatMap": "Mapy",
+  "variantCatEffects": "Efekty",
+  "variantCatScripting": "Skrypty",
+  "variantCatLocalization": "Tłumaczenia",
+  "variantCatUi": "Interfejs",
+  "variantCatCutscenes": "Przerywniki filmowe",
+  "variantCatAudio": "Dźwięk",
+  "variantCatMisc": "Różne",
+  "variantCatOther": "Inne",
+  "variantPickOneSuffix": "wybierz jedną opcję",
+  "modVariantSelectAll": "Zaznacz wszystko",
+  "modVariantSelectNone": "Odznacz wszystko",
+  "modVariantInstall": "Zainstaluj",
+  "modVariantInstallSelected": "Zainstaluj ({count})",
+  "@modVariantInstallSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modVariantTexture": "tekstury",
+  "modVariantInstalledToast": "Zainstalowane opcje: {count}",
+  "@modVariantInstalledToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modUninstallBusy": "Odinstalowywanie moda…",
+  "modInstalled": "Zainstalowano: {id}",
+  "@modInstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modInstallFailed": "Instalacja nie powiodła się: {reason}",
+  "@modInstallFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "modInstallReasonUnknownDrop": "Nie rozpoznano upuszczonego folderu. Jego struktura nie odpowiada żadnemu z obsługiwanych formatów modów.",
+  "modInstallReasonUnsupportedNasa": "To mod NASA (zawiera sadfutago.cpk). Program uruchamiający nie obsługuje tego formatu.",
+  "modInstallReasonInvalidMixed": "Nieprawidłowa struktura moda. Nie można łączyć encji z plikami konfiguracji w formacie wax.",
+  "modInstallReasonNativeEmpty": "Nie znaleziono plików encji w entities/.",
+  "modInstallReasonDataEmpty": "Nie znaleziono rozpoznawalnej zawartości.",
+  "modInstallReasonArchiveExtractFailed": "Nie udało się rozpakować archiwum.",
+  "modInstallReasonMoveFailed": "Nie udało się przenieść plików do nams/mods/.",
+  "modInstallReasonTextureOnly": "To pakiet tekstur (zawiera tylko pliki .dds). Zainstaluj go na karcie Tekstury.",
+  "modUninstalled": "Usunięto: {id}",
+  "@modUninstalled": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "modCountFiles": "{count, plural, one{{count} plik} few{{count} pliki} many{{count} plików} other{{count} pliku}}",
+  "@modCountFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponConvertTitle": "Konwerter broni",
+  "weaponConvertDesc": "Upuść pobrany mod broni. Zwykle nadpisuje on broń z podstawowej gry. Program uruchamiający przeniesie go do wolnego slotu, dzięki czemu oryginalna broń pozostanie na miejscu.",
+  "weaponConvertDropTitle": "Upuść mod broni",
+  "weaponConvertDropHint": "Upuść tutaj plik .dat lub .dtt albo kliknij, aby go wybrać. Oba pliki muszą być w tym samym folderze.",
+  "weaponConvertDropInvalid": "To nie jest plik broni. Oczekiwano pliku o nazwie takiej jak wp0003.dat.",
+  "weaponConvertNeedsBothFiles": "Pliki .dat i .dtt muszą znajdować się w tym samym folderze.",
+  "weaponConvertDetected": "Odczytano klasę broni z nazwy pliku. Broń w nowym slocie zachowa klasę i przypisane do niej animacje.",
+  "weaponConvertNextSlot": "Inny slot",
+  "weaponConvertRun": "Przenieś do wolnego slotu",
+  "weaponConvertDone": "Zapisano jako {stem}",
+  "@weaponConvertDone": {
+    "placeholders": {
+      "stem": {
+        "type": "String"
+      }
+    }
+  },
+  "weaponConvertNextStep": "Model jest już na miejscu. Aby stworzyć z niego osobną broń, użyj kreatora powyżej i ustaw obj_id na {objId}.",
+  "@weaponConvertNextStep": {
+    "placeholders": {
+      "objId": {
+        "type": "String"
+      }
+    }
+  },
+  "weaponPreviewFailed": "Nie można tu wyświetlić modelu. Konwersja jest nadal możliwa.",
+  "weaponBuilderTitle": "Kreator broni",
+  "weaponBuilderDesc": "Podaj nazwę i wartości obrażeń. Program uruchamiający wybierze wolny slot broni i zapisze plik.",
+  "weaponBuilderDropTitle": "Upuść model broni",
+  "weaponBuilderDropHint": "Para plików .dat i .dtt twojej broni.",
+  "weaponBuilderNeedsModel": "Najpierw upuść model broni.",
+  "weaponBuilderModelReady": "Powstanie osobna broń. Żadna istniejąca broń nie zostanie nadpisana.",
+  "weaponBuilderName": "Nazwa broni",
+  "weaponBuilderNameHint": "Nazwa widoczna w ekwipunku, np. Virtuous Blade",
+  "weaponBuilderDescription": "Opis",
+  "weaponBuilderDescriptionHint": "Opis wyświetlany podczas oglądania broni",
+  "weaponBuilderType": "Rodzaj broni",
+  "weaponTypeSmallSword": "Mały miecz",
+  "weaponTypeLargeSword": "Duży miecz",
+  "weaponTypeSpear": "Włócznia",
+  "weaponTypeCombatBracer": "Rękawice bojowe",
+  "weaponBuilderLevels": "POZIOMY ULEPSZEŃ",
+  "weaponBuilderAddLevel": "Dodaj poziom",
+  "weaponBuilderLevelNumber": "Poziom {n}",
+  "@weaponBuilderLevelNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderDamage": "Obrażenia",
+  "weaponBuilderItemId": "Numer w ekwipunku",
+  "weaponBuilderObjId": "Numer broni",
+  "weaponBuilderObjIdHint": "Oba numery są wyznaczane na podstawie nazwy folderu moda. Inna nazwa oznacza inny numer broni, co pomaga uniknąć konfliktów z modami innych autorów po publikacji. Aby uzyskać inne numery, zmień nazwę folderu.",
+  "weaponBuilderNeedsGameDir": "Najpierw wybierz folder NieR:Automata.",
+  "weaponBuilderNeedsName": "Nadaj broni nazwę.",
+  "weaponBuilderNoFreeSlot": "Brak wolnego slotu modelu dla tego rodzaju broni.",
+  "weaponBuilderCreate": "Utwórz broń",
+  "weaponBuilderEffects": "EFEKTY SPECJALNE",
+  "weaponBuilderAddEffect": "Dodaj efekt",
+  "weaponBuilderEffectsHint": "Opcjonalne. Podczas używania broni efekty mogą zmieniać obrażenia, szybkość ruchu i doskok lub zapewniać niewrażliwość na określone działanie.",
+  "weaponBuilderTrailNormal": "Smuga ataku",
+  "weaponBuilderTrailBerserk": "Smuga ataku (tryb berserkera)",
+  "weaponBuilderTrailHint": "Dowolny efekt od 0 do 665. Wartości 590–641 odpowiadają smugom broni, a pozostałe innym efektom z gry. Wartości 435 i 436 są pomijane, ponieważ powodują awarię gry.",
+  "weaponBuilderEffectWhen": "Tylko dla",
+  "weaponBuilderEffectWhenAny": "Wszystkie postacie",
+  "weaponBuilderEffectOn": "Aktywny",
+  "weaponBuilderIcon": "Ikona w ekwipunku",
+  "weaponBuilderIconHint": "Widoczna w ekwipunku i w sklepach.",
+  "weaponBuilderStoryIcon": "Ilustracja historii",
+  "weaponBuilderStoryIconHint": "Widoczna obok tekstu historii broni.",
+  "weaponBuilderDetails": "TEKSTY W MENU",
+  "weaponBuilderHelpShort": "Krótki opis",
+  "weaponBuilderHelpShortHint": "Jeden wiersz wyświetlany w miejscach, gdzie jest mało miejsca",
+  "weaponBuilderStory": "Historia broni",
+  "weaponBuilderStoryHint": "Tekst historii wyświetlany na stronie broni",
+  "weaponBuilderSkillName": "Nazwa umiejętności {n}",
+  "@weaponBuilderSkillName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderSkillDesc": "Efekt umiejętności {n}",
+  "@weaponBuilderSkillDesc": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderSkillNameHint": "Pozostaw puste, jeśli broń nie ma umiejętności",
+  "weaponBuilderSkillDescHint": "Działanie umiejętności",
+  "weaponBuilderTraitId": "Cecha",
+  "weaponBuilderTraitNone": "Brak",
+  "weaponBuilderUpgrades": "KOSZT ULEPSZENIA",
+  "weaponBuilderAddUpgrade": "Dodaj ulepszenie",
+  "weaponBuilderUpgradeLevel": "Do poziomu {n}",
+  "@weaponBuilderUpgradeLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weaponBuilderUpgradeCost": "Koszt",
+  "weaponBuilderUpgradeHint": "Bez wpisów dotyczących ulepszeń nie będzie można ulepszać broni u kowala.",
+  "outfitBuilderTitle": "Kreator strojów",
+  "outfitBuilderDesc": "Upuść model postaci gracza i wybierz, które siatki mają być widoczne w poszczególnych stanach. Program uruchamiający zapisze strój i odpowiadający mu przedmiot.",
+  "outfitBuilderDropTitle": "Upuść model postaci gracza",
+  "outfitBuilderDropHint": "Upuść tu model postaci gracza w formacie .dat lub .dtt albo kliknij, aby go wybrać.",
+  "outfitBuilderDropInvalid": "To nie jest plik .dat ani .dtt.",
+  "outfitBuilderDropUnknownModel": "Nie rozpoznano modelu postaci gracza. Obsługiwane modele to pl0000, pl000d (2B), pl0200, pl020d (9S), pl0100 i pl010d (A2).",
+  "outfitBuilderCharacterDetected": "Rozpoznano postać na podstawie pliku modelu. Upuść inny model, aby ją zmienić.",
+  "outfitBuilderNoModelInArchive": "W archiwum nie znaleziono modelu.",
+  "outfitBuilderMeshesInModel": "{count, plural, one{{count} siatka w modelu} few{{count} siatki w modelu} many{{count} siatek w modelu} other{{count} siatki w modelu}}",
+  "@outfitBuilderMeshesInModel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitBuilderAcquisitionTitle": "SPOSÓB ZDOBYCIA",
+  "outfitBuilderAutoGive": "Dodaj bezpośrednio do ekwipunku",
+  "outfitBuilderAutoGiveHint": "Przedmiot jest dodawany po wczytaniu zapisu gry. Gracz nie musi go szukać.",
+  "outfitBuilderInShop": "Wystaw na sprzedaż w sklepie",
+  "outfitBuilderInShopHint": "Dodaje wpis sklepu, aby gracz mógł kupić przedmiot.",
+  "outfitBuilderShopName": "Sklep",
+  "shopStateRouteABeforeRuinsCollapse": "Ścieżka A, przed zawaleniem się ruin miasta",
+  "shopStateRouteAAfterRuinsCollapse": "Ścieżka A, po zawaleniu się ruin miasta",
+  "shopStateRouteBBeforeRuinsCollapse": "Ścieżka B, przed zawaleniem się ruin miasta",
+  "shopStateRouteBAfterRuinsCollapse": "Ścieżka B, po zawaleniu się ruin miasta",
+  "shopStateRouteC": "Ścieżka C/D lub odblokowane zakończenia A i B",
+  "shopStateEndingCOrD": "Odblokowane zakończenie C lub D",
+  "shopStateEndingCAndD": "Odblokowane oba zakończenia, C i D",
+  "outfitBuilderShopStateAll": "Wszystkie",
+  "outfitBuilderShopState": "Etap fabuły",
+  "outfitBuilderShopStateHint": "Etap fabuły, od którego przedmiot będzie dostępny w sklepie. 0 oznacza początek gry.",
+  "outfitBuilderBuyPrice": "Cena",
+  "outfitMeshMore": "Opcje",
+  "outfitMeshPreviewToggle": "Pokaż lub ukryj tę siatkę tylko na podglądzie",
+  "logWrapOn": "Zawijaj długie wiersze",
+  "logWrapOff": "Ucinaj długie wiersze",
+  "outfitMeshAlways": "Zawsze widoczna",
+  "outfitMeshCombatOnly": "Tylko w walce",
+  "outfitMeshOutOfCombatOnly": "Tylko poza walką",
+  "outfitMeshEyemaskOnly": "Tylko z opaską na oczach",
+  "outfitMeshNoEyemaskOnly": "Tylko bez opaski na oczach",
+  "outfitMeshFeatherOnly": "Tylko bez uszkodzeń",
+  "outfitMeshBrokenOnly": "Tylko po uszkodzeniu",
+  "outfitMeshNever": "Nigdy nie pokazuj",
+  "outfitMeshHideOnSelfDestruct": "Ukryj po autodestrukcji",
+  "outfitMeshHairsprayTint": "Barwiona sprayem do włosów",
+  "outfitMeshReplacedByWig": "Zastępowana przez perukę",
+  "outfitBuilderName": "Nazwa stroju",
+  "outfitBuilderNameHint": "Nazwa widoczna w garderobie, np. Czarna sukienka",
+  "outfitBuilderDescription": "Opis przedmiotu",
+  "outfitBuilderDescriptionHint": "Opis wyświetlany podczas oglądania przedmiotu",
+  "outfitBuilderModId": "Folder moda",
+  "outfitBuilderOutfitId": "Identyfikator stroju",
+  "outfitBuilderItemId": "Identyfikator przedmiotu",
+  "outfitBuilderIdHint": "Oba identyfikatory są dobierane automatycznie. Zmień je tylko wtedy, gdy chcesz użyć konkretnych numerów.",
+  "outfitBuilderIdTaken": "Ten identyfikator stroju jest już używany dla tej postaci.",
+  "outfitBuilderCopyModel": "Skopiuj model do folderu moda",
+  "outfitBuilderCopyModelHint": "Umieszcza pliki .dat i .dtt w data/pl/, aby mod zawierał wszystko, czego potrzebuje.",
+  "outfitBuilderNeedsGameDir": "Najpierw wybierz folder NieR:Automata.",
+  "outfitBuilderNeedsName": "Nadaj strojowi nazwę.",
+  "outfitBuilderNeedsModel": "Najpierw upuść model postaci gracza.",
+  "outfitBuilderCreate": "Utwórz strój",
+  "outfitBuilderCreated": "Utworzono: {path}",
+  "@outfitBuilderCreated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitBuilderOpenFolder": "Otwórz folder",
+  "outfitBuilderPreview": "Podgląd zapisywanego pliku",
+  "outfitStateBase": "Stan podstawowy",
+  "outfitStateBaseHint": "Siatki widoczne w zwykłym stanie. Po zaznaczeniu pierwszej opcji w dowolnym miejscu wszystkie siatki będą domyślnie ukryte. Zobaczysz tylko te, które wybierzesz.",
+  "outfitStateCombat": "W walce",
+  "outfitStateCombatHint": "Siatki widoczne podczas walki oprócz zestawu podstawowego. W oryginalnej grze znajduje się tu twarz używana podczas walki.",
+  "outfitStateNonCombat": "Poza walką",
+  "outfitStateNonCombatHint": "Siatki widoczne poza walką. W oryginalnej grze znajduje się tu twarz z neutralnym wyrazem.",
+  "outfitStateEyemask": "Z opaską na oczach",
+  "outfitStateEyemaskHint": "Siatki widoczne po założeniu opaski na oczy. Oryginalna gra umieszcza tu siatkę Eyemask.",
+  "outfitStateNonEyemask": "Bez opaski na oczach",
+  "outfitStateNonEyemaskHint": "Siatki widoczne po zdjęciu opaski, np. po założeniu gogli. W oryginalnej grze znajdują się tu rzęsy.",
+  "outfitStateSelfDestructShow": "Pokaż po autodestrukcji",
+  "outfitStateSelfDestructShowHint": "Siatki widoczne po autodestrukcji postaci.",
+  "outfitStateSelfDestructHide": "Ukryj po autodestrukcji",
+  "outfitStateSelfDestructHideHint": "Siatki ukrywane po autodestrukcji postaci. Oryginalna gra ukrywa w ten sposób spódnicę.",
+  "outfitStateBroken": "Pióro ukryte",
+  "outfitStateBrokenHint": "Siatki widoczne, gdy pióro nie jest wyświetlane. To stan odrębny od autodestrukcji.",
+  "outfitStateNonBroken": "Pióro widoczne",
+  "outfitStateNonBrokenHint": "Siatki widoczne, gdy pióro jest wyświetlane. To zwykły stan postaci.",
+  "outfitStateWig": "Peruka",
+  "outfitStateWigHint": "Siatki modelu postaci zastępowane przez perukę. Pozostają ukryte, dopóki postać nosi perukę. W oryginalnej grze jest to siatka Hair.",
+  "outfitStateHairspray": "Kolor sprayu do włosów",
+  "outfitStateHairsprayHint": "Siatki barwione sprayem do włosów. Zmienia się jedynie ich kolor, a widoczność pozostaje taka sama. Pozostaw puste, aby użyć siatki Hair.",
+  "outfitStatePrologue": "Prolog",
+  "outfitStatePrologueHint": "Zastępuje zestaw podstawowy w prologu, gdy 9S jest poważnie uszkodzony.",
+  "outfitStateHoly": "Otwory",
+  "outfitStateHolyHint": "Zastępuje zestaw podstawowy, gdy ciało 9S jest podziurawione.",
+  "outfitStateNoRight": "Bez prawej ręki",
+  "outfitStateNoRightHint": "Zastępuje zestaw podstawowy po utracie prawej ręki przez 9S.",
+  "outfitStateTower": "Wieża",
+  "outfitStateTowerHint": "Zastępuje zestaw podstawowy w wieży."
+}

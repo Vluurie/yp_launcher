@@ -1,6 +1,6 @@
 use super::{
     Tint,
-    bitmap_font::{Atlas, Glyph, metrics},
+    bitmap_font::{Atlas, Letter, metrics},
     fallback::{FallbackFonts, ShapedRun},
 };
 use image::{Rgba, RgbaImage};
@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, PoisonError, RwLock};
 use unicode_segmentation::UnicodeSegmentation;
 
 enum Ink {
-    Bitmap(Glyph),
+    Bitmap(Letter),
     Shaped(Arc<ShapedRun>),
 }
 
@@ -17,15 +17,6 @@ pub(super) struct Typography {
     atlas: RwLock<Arc<Atlas>>,
     generation: AtomicU64,
     fallback: Mutex<FallbackFonts>,
-}
-
-fn glyph(atlas: &Atlas, font: u16, cluster: &str) -> Option<(char, Glyph)> {
-    let mut chars = cluster.chars();
-    let ch = chars.next()?;
-    if chars.next().is_some() {
-        return None;
-    }
-    atlas.glyph(font, ch).map(|g| (ch, g))
 }
 
 impl Typography {
@@ -82,17 +73,17 @@ impl Typography {
                     caret(base + start, x);
                     x += space;
                     previous = None;
-                } else if let Some((ch, g)) = glyph(&atlas, font, cluster) {
+                } else if let Some(letter) = atlas.letter(font, cluster) {
                     if let Some(prev) = previous {
-                        x += atlas.kern(font, prev, ch);
+                        x += atlas.kern(font, prev, letter.base);
                     }
                     caret(base + start, x);
-                    paint(Ink::Bitmap(g), x, y);
-                    x += g.advance;
-                    previous = Some(ch);
+                    paint(Ink::Bitmap(letter), x, y);
+                    x += letter.body.advance;
+                    previous = Some(letter.base);
                 } else {
                     while let Some(&(_, next)) = clusters.peek() {
-                        if next == " " || glyph(&atlas, font, next).is_some() {
+                        if next == " " || atlas.letter(font, next).is_some() {
                             break;
                         }
                         clusters.next();
@@ -159,7 +150,12 @@ impl Typography {
             font,
             spacing,
             |ink, x, y| match ink {
-                Ink::Bitmap(glyph) => atlas.paint(glyph, x, y, &mut pixel),
+                Ink::Bitmap(letter) => {
+                    atlas.paint(letter.body, x, y, &mut pixel);
+                    if let Some(accent) = letter.accent {
+                        atlas.paint(accent, x, y, &mut pixel);
+                    }
+                }
                 Ink::Shaped(run) => self
                     .fallback
                     .lock()
@@ -183,6 +179,30 @@ mod tests {
         assert_eq!(text.measure("AV", 36, 0.), [3. - 2. + 4., 44.]);
         let glyph = text.draw("A", 36, [1, 2, 3], 0.).unwrap();
         assert!(glyph.pixels().any(|p| p[3] > 0));
+    }
+
+    #[test]
+    fn ogonek_preserves_the_native_letter_and_its_spacing() {
+        let text = Typography::with_atlas(sample());
+        assert_eq!(text.measure("AĄV", 36, 10.), text.measure("AAV", 36, 10.));
+        let a = text.draw("A", 36, [1, 2, 3], 0.).unwrap();
+        let accented = text.draw("Ą", 36, [1, 2, 3], 0.).unwrap();
+        assert_eq!(text.draw("A\u{0328}", 36, [1, 2, 3], 0.).unwrap(), accented);
+        assert_eq!(a.dimensions(), accented.dimensions());
+        let baseline = a
+            .enumerate_pixels()
+            .filter(|(_, _, p)| p[3] != 0)
+            .map(|(_, y, _)| y)
+            .max()
+            .unwrap();
+        for (x, y, p) in a.enumerate_pixels().filter(|(_, y, _)| *y <= baseline) {
+            assert_eq!(accented.get_pixel(x, y), p);
+        }
+        assert!(
+            accented
+                .enumerate_pixels()
+                .any(|(_, y, p)| y > baseline && p[3] != 0)
+        );
     }
 
     #[test]

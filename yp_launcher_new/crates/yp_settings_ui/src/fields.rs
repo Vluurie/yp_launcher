@@ -50,11 +50,34 @@ fn hex_fallback(field: &TableField) -> i64 {
         .map_or(0, |(_, fallback)| *fallback)
 }
 
+fn readable_key(key: &str) -> String {
+    key.split('_')
+        .filter(|part| !part.is_empty())
+        .map(|part| {
+            let mut chars = part.chars();
+            match chars.next() {
+                Some(first) => format!("{}{}", first.to_uppercase(), chars.as_str()),
+                None => String::new(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 pub fn column_for(field: &TableField) -> RuleColumn {
     let key: &str = &field.key;
-    let label = SharedString::from(field.key.clone());
-    match field.kind {
+    let label = SharedString::from(readable_key(key));
+    let mut column = match field.kind {
         Kind::String | Kind::Enum => RuleColumn::text_owned(key, label),
+        Kind::Float => {
+            let default = if key.ends_with("_multiplier") || key.ends_with("_scale") {
+                1.0
+            } else {
+                0.0
+            };
+            RuleColumn::float_owned(key, label, default)
+        }
+        Kind::List => RuleColumn::float_list_owned(key, label, field.length.unwrap_or(4), 1.0),
         _ if key == ROOM_COLUMN => RuleColumn::room_owned(key, label),
         _ if key == RINGS_COLUMN => RuleColumn::choice_owned(key, label, RING_OPTIONS.to_vec(), RING_OPTIONS[0]),
         _ if key == FROM_RINGS_COLUMN => {
@@ -65,8 +88,15 @@ pub fn column_for(field: &TableField) -> RuleColumn {
             label,
             kind: ColumnKind::Hex,
             fallback: Json::from(hex_fallback(field)),
+            optional: false,
+            description: None,
         },
+    };
+    column.optional = !field.required;
+    if !field.description.is_empty() {
+        column.description = Some(SharedString::from(field.description.clone()));
     }
+    column
 }
 
 fn preset_options(setting: &Setting) -> Vec<(Json, SharedString)> {
@@ -559,8 +589,8 @@ mod tests {
             control_for(&bloom),
             Control::Slider { min: 0.0, max: 4320.0, step: 20.0, zero_below: Some(360.0) }
         );
-        let scale = setting(json!({ "id": "lodmod.render_scale", "type": "float", "default": 1.0, "range": { "min": 0.5, "max": 4.0 }, "ui": { "step": 0.25 } }));
-        assert_eq!(control_for(&scale), Control::Slider { min: 0.5, max: 4.0, step: 0.25, zero_below: None });
+        let scale = setting(json!({ "id": "lodmod.render_scale", "type": "float", "default": 1.0, "range": { "min": 0.5, "max": 4.0 }, "ui": { "step": 0.05 } }));
+        assert_eq!(control_for(&scale), Control::Slider { min: 0.5, max: 4.0, step: 0.05, zero_below: None });
     }
 
     #[test]
@@ -574,5 +604,25 @@ mod tests {
         assert_eq!(columns[1].kind, ColumnKind::Choice { options: vec![2, 3, 4], hex: false });
         assert_eq!(columns[1].fallback, json!(2));
         assert_eq!(columns[2].fallback, json!(0));
+
+        let overrides = setting(json!({
+            "id": "lodmod.shadow_overrides",
+            "type": "list",
+            "default": [],
+            "items": {
+                "type": "table",
+                "fields": [
+                    { "key": "room", "required": false, "type": "int" },
+                    { "key": "shadow_distance_multiplier", "required": false, "type": "float" },
+                    { "key": "shadow_blur_scale", "required": false, "type": "list", "length": 4 }
+                ]
+            }
+        }));
+        let Control::Rules { columns } = control_for(&overrides) else { panic!("expected rules") };
+        assert!(columns.iter().all(|c| c.optional));
+        assert_eq!(columns[1].kind, ColumnKind::Float);
+        assert_eq!(columns[1].fallback, json!(1.0));
+        assert_eq!(columns[2].kind, ColumnKind::FloatList { length: 4 });
+        assert_eq!(columns[2].fallback, json!([1.0, 1.0, 1.0, 1.0]));
     }
 }

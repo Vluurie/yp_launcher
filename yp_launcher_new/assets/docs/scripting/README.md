@@ -8,6 +8,7 @@
 4. [Making a change](03_getting_started.md) - where the files are and how to edit one
 5. [Scripts](04_scripts.md) - the Ruby half, for conversations and anything that reacts
 6. [Script methods](scripting.md) - every method a script can call, one by one
+7. [Object and command methods](_methods.md) - all 875 methods (869 built-in + 6 NAMS custom) on players, enemies, entities, state objects, and actions
 
 ## Individual actions
 
@@ -52,10 +53,20 @@
 | [ConditionCommands](ConditionCommands.md) | Sends one set of commands if a condition holds, another if not |
 | [CameraAction](CameraAction.md) | Takes over the camera |
 | [CameraTargetAction](CameraTargetAction.md) | Turns the camera to look at something |
+| [PathCameraAction](PathCameraAction.md) | Holds the camera at a fixed angle and optionally guides the player along a path |
+| [PathCameraArea](PathCameraArea.md) | A PathCameraAction triggered by a region, with blend-in and blend-out |
+
+**NAMS custom actions**
+
+| Action | What it does |
+|---|---|
+| [NamsHapAutoRun](NamsHapAutoRun.md) | Runs a scriptable sequence of movement, travel, dialogue, input, combat, hacking, inventory, and wait waypoints |
 
 Settings that many actions share have their own pages: [what gets placed](_layouts.md),
 [areas](_areas.md) and [conditions](_conditions.md). The switches around the lists are on
 [groups](_groups.md) and the [token categories](_token_categories.md) they watch.
+For all 875 receiver methods (869 built-in + 6 NAMS custom) callable from Ruby, `SendCommand`, and `ConditionBlock`, see
+[Object and command methods](_methods.md).
 
 The game also [sends signals by itself](_signals.md), and a script or a ConditionBlock can
 react to them. [Save state](_save_state.md) explains what an action writes into the save,

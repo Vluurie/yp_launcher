@@ -78,6 +78,7 @@ pub fn install_requests(
             } else {
                 textures_for_outfit(variant, detected)
             },
+            ..VariantInstallRequest::default()
         })
         .collect()
 }
@@ -91,7 +92,8 @@ pub fn requests_without_textures(
         .map(|variant| VariantInstallRequest {
             requested_name: variant_name(base_name, variant),
             variant_sub_path: variant.sub_path.clone(),
-            texture_pack_sub_paths: Vec::new(),
+            update_if_newer: true,
+            ..VariantInstallRequest::default()
         })
         .collect()
 }

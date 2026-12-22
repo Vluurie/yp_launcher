@@ -7,6 +7,7 @@ use crate::extras;
 use crate::fields::Marker;
 use crate::page::{column, tab_page};
 use crate::schema_page::{self, CardPlan, ResetText, TabScope};
+use crate::upscalers;
 
 const SCOPE: &str = "lodmod";
 const FILE: &str = "lodmod.toml";
@@ -45,11 +46,14 @@ fn matches_query(setting: &Setting, category: &str, words: &[&str]) -> bool {
 
 impl LodModTab {
     pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
-        let config = cx.stores().config.clone();
+        let stores = cx.stores().clone();
+        let config = stores.config.clone();
         let search =
             cx.new(|cx| InputState::new(window, cx).placeholder(cx.t().lod_search_settings()));
         let subscriptions = vec![
             cx.observe(&config, |_, _, cx| cx.notify()),
+            cx.observe(&stores.upscalers, |_, _, cx| cx.notify()),
+            cx.observe(&stores.session, |_, _, cx| cx.notify()),
             cx.observe_global::<I18n>(|this, cx| {
                 let hint = cx.t().lod_search_settings();
                 this.search
@@ -242,8 +246,15 @@ impl LodModTab {
             .into_iter()
             .collect();
         let mut rows = schema_page::RowContext::default();
+        let mut has_upscaler_setting = false;
         for setting in plan.settings.iter().filter(|s| s.id != MASTER) {
+            if setting.id == extras::D3D12_UPSCALER_ID {
+                has_upscaler_setting = true;
+            }
             content.extend(rows.field(SCOPE, setting, &self.config, Marker::Always, window, cx));
+        }
+        if plan.category.id == "graphics/d3d12" && !has_upscaler_setting {
+            content.push(upscalers::section(window, cx));
         }
         let advanced = schema_page::generic_rows(
             SCOPE,
