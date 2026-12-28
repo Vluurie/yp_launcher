@@ -65,6 +65,7 @@ fn scan_installed_mod(root_path: &Path, id: &str) -> InstalledMod {
         kind,
         manifest,
         plugin_missing,
+        plugin_invalid: None,
         native,
         data,
         requires_missing: Vec::new(),

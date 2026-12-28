@@ -205,6 +205,7 @@ pub struct InstalledMod {
     pub kind: ModKind,
     pub manifest: Option<ManifestInfo>,
     pub plugin_missing: bool,
+    pub plugin_invalid: Option<String>,
     pub native: Option<NativeSummary>,
     pub data: Option<DataSummary>,
     pub requires_missing: Vec<String>,
@@ -224,6 +225,7 @@ impl InstalledMod {
             kind,
             manifest: None,
             plugin_missing: false,
+            plugin_invalid: None,
             native: None,
             data: None,
             requires_missing: Vec::new(),
@@ -257,6 +259,7 @@ impl InstalledMod {
 
     pub fn has_load_problems(&self) -> bool {
         self.plugin_missing
+            || self.plugin_invalid.is_some()
             || self.manifest_problem().is_some()
             || !self.entity_problems().is_empty()
     }

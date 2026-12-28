@@ -335,5 +335,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "modsUiPluginInvalid": "nie jest wtyczką SDK",
+  "modsUiPluginInvalidTooltip": "Ta biblioteka DLL nie jest prawidłową wtyczką NAMS SDK, więc NAMS ją pomija. Zainstaluj biblioteki DLL spoza SDK przez kartę Zewnętrzne."
 }

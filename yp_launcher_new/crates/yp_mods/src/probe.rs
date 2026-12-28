@@ -148,9 +148,9 @@ pub(crate) fn is_texture_pack_root(root: &Path) -> bool {
 }
 
 pub(crate) fn has_loose_data_dir(content_root: &Path) -> bool {
-    fsx::child_dirs(content_root)
-        .iter()
-        .any(|dir| is_data_dir_key(&dir.name.to_lowercase()))
+    fsx::child_dirs(content_root).iter().any(|dir| {
+        is_data_dir_key(&dir.name.to_lowercase()) && fsx::any_walked_file(&dir.path, |_| true)
+    })
 }
 
 pub(crate) fn has_loose_data_files(content_root: &Path) -> bool {
@@ -240,9 +240,10 @@ fn has_config_subdir_at(root: &Path, subdirs: &[&str]) -> bool {
 
 pub(crate) fn data_has_subdirs(dir: &Path) -> bool {
     dir.is_dir()
-        && fsx::child_dirs(dir)
-            .iter()
-            .any(|entry| is_data_dir_key(&entry.name.to_lowercase()))
+        && fsx::child_dirs(dir).iter().any(|entry| {
+            is_data_dir_key(&entry.name.to_lowercase())
+                && fsx::any_walked_file(&entry.path, |_| true)
+        })
 }
 
 pub(crate) fn has_unsupported_cpk(root: &Path) -> bool {

@@ -1,10 +1,12 @@
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::time::Duration;
 
 use futures::channel::mpsc;
 use gpui::{App, Context, EventEmitter, Task};
 use yp_core::watch::Recursive;
-use yp_core::{CancelToken, GamePaths, Progress, ProgressSink};
+use yp_core::{CancelToken, GamePaths, Os, Progress, ProgressSink};
+use yp_host::nams_cli;
 use yp_host::session::BusyCounter;
 use yp_mods::defaults::{DefaultEntry, DefaultKind};
 use yp_mods::profiles::ModProfiles;
@@ -78,11 +80,57 @@ impl<D: Clone + Default + PartialEq + Send + 'static> DataSlot<D> {
     }
 }
 
+const NAMS_MODS_LIST_TIMEOUT: Duration = Duration::from_secs(5);
+
+fn reload_mods_with_cli(
+    data: &mut ModsData,
+    game: &GamePaths,
+    env: &AppEnv,
+) -> Result<(), ModsError> {
+    data.reload(game)?;
+    if env.host.os() != Os::Windows {
+        return Ok(());
+    }
+    let has_present_plugin = data.mods.iter().any(|installed| {
+        !installed.plugin_missing
+            && installed
+                .manifest
+                .as_ref()
+                .and_then(|manifest| manifest.plugin.as_deref())
+                .is_some()
+    });
+    if !has_present_plugin {
+        return Ok(());
+    }
+    let Some(statuses) = nams_cli::mods_list(
+        &*env.runner,
+        &env.paths,
+        game.root(),
+        Some(NAMS_MODS_LIST_TIMEOUT),
+    ) else {
+        return Ok(());
+    };
+    for installed in &mut data.mods {
+        if let Some(status) = statuses
+            .iter()
+            .find(|status| status.name == installed.id && status.plugin_valid == Some(false))
+        {
+            installed.plugin_invalid = Some(status.plugin_error.clone().unwrap_or_default());
+        }
+    }
+    Ok(())
+}
+
 pub(crate) trait SlotStore: Sized + 'static {
     type Data: Clone + Default + PartialEq + Send + 'static;
 
     fn slot(&mut self) -> &mut DataSlot<Self::Data>;
     fn refresh(data: &mut Self::Data, game: &GamePaths) -> Result<(), ModsError>;
+    fn refresh_work(
+        &self,
+    ) -> Box<dyn FnOnce(&mut Self::Data, &GamePaths) -> Result<(), ModsError> + Send> {
+        Box::new(Self::refresh)
+    }
     fn changed(&mut self, cx: &mut Context<Self>);
     fn failed(&mut self, error: Arc<ModsError>, cx: &mut Context<Self>);
 }
@@ -138,7 +186,8 @@ fn slot_run<S: SlotStore>(
 }
 
 fn slot_reload<S: SlotStore>(store: &mut S, cx: &mut Context<S>) -> Task<bool> {
-    slot_run(store, cx, true, S::refresh)
+    let work = store.refresh_work();
+    slot_run(store, cx, true, work)
 }
 
 fn slot_load<S: SlotStore>(store: &mut S, cx: &mut Context<S>) {
@@ -190,6 +239,13 @@ impl SlotStore for ModsStore {
 
     fn refresh(data: &mut ModsData, game: &GamePaths) -> Result<(), ModsError> {
         data.reload(game)
+    }
+
+    fn refresh_work(
+        &self,
+    ) -> Box<dyn FnOnce(&mut ModsData, &GamePaths) -> Result<(), ModsError> + Send> {
+        let env = self.env.clone();
+        Box::new(move |data, game| reload_mods_with_cli(data, game, &env))
     }
 
     fn changed(&mut self, cx: &mut Context<Self>) {
@@ -285,7 +341,7 @@ impl ModsStore {
                 &cancel,
             );
             if result.is_ok()
-                && let Err(error) = data.reload(&game)
+                && let Err(error) = reload_mods_with_cli(data, &game, &env)
             {
                 log::warn!("could not list the installed mods: {error}");
             }
@@ -370,7 +426,7 @@ impl ModsStore {
         let job = self.slot.cell.spawn(move |data| {
             let result = work(&env.staging(), &game, &relay(progress), &cancel);
             if result.is_ok()
-                && let Err(error) = data.reload(&game)
+                && let Err(error) = reload_mods_with_cli(data, &game, &env)
             {
                 log::warn!("could not list the installed mods: {error}");
             }
@@ -433,7 +489,7 @@ impl ModsStore {
                 &cancel,
             );
             if results.iter().any(Result::is_ok)
-                && let Err(error) = data.reload(&game)
+                && let Err(error) = reload_mods_with_cli(data, &game, &env)
             {
                 log::warn!("could not list the installed mods: {error}");
             }
@@ -474,9 +530,10 @@ impl ModsStore {
     ) -> Task<bool> {
         let id = mod_id.to_owned();
         let removed = id.clone();
+        let env = self.env.clone();
         let uninstall = slot_run(self, cx, false, move |data, game| {
             yp_mods::uninstall::uninstall(game, &id, delete_bundled_textures)?;
-            data.reload(game)
+            reload_mods_with_cli(data, game, &env)
         });
         cx.spawn(async move |this, cx| {
             let succeeded = uninstall.await;

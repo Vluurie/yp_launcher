@@ -335,5 +335,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "modsUiPluginInvalid": "ไม่ใช่ปลั๊กอิน SDK",
+  "modsUiPluginInvalidTooltip": "DLL นี้ไม่ใช่ปลั๊กอิน NAMS SDK ที่ถูกต้อง ดังนั้น NAMS จึงข้ามไป โปรดติดตั้ง DLL ที่ไม่ใช่ SDK ผ่านแท็บเธิร์ดปาร์ตี้"
 }

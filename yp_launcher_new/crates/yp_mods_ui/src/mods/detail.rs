@@ -511,16 +511,26 @@ impl ModsView {
             rows.push((strings.mod_version(), detail_text("mod-detail-version", version)));
         }
         if let Some(plugin) = &manifest.plugin {
-            let missing = installed.plugin_missing.then(|| {
-                Chip::new(strings.mods_ui_not_found())
-                    .id("mod-detail-plugin-missing")
-                    .tone(ChipTone::Error)
-                    .size(ChipSize::Small)
-                    .tooltip_text(strings.mods_ui_plugin_missing_tooltip())
-            });
+            let status = if installed.plugin_missing {
+                Some(
+                    Chip::new(strings.mods_ui_not_found())
+                        .id("mod-detail-plugin-missing")
+                        .tone(ChipTone::Error)
+                        .size(ChipSize::Small)
+                        .tooltip_text(strings.mods_ui_plugin_missing_tooltip()),
+                )
+            } else {
+                installed.plugin_invalid.as_ref().map(|_| {
+                    Chip::new(strings.mods_ui_plugin_invalid())
+                        .id("mod-detail-plugin-invalid")
+                        .tone(ChipTone::Error)
+                        .size(ChipSize::Small)
+                        .tooltip_text(strings.mods_ui_plugin_invalid_tooltip())
+                })
+            };
             rows.push((
                 strings.mods_ui_plugin(),
-                text_with_chip(detail_text("mod-detail-plugin", plugin), missing, sizes),
+                text_with_chip(detail_text("mod-detail-plugin", plugin), status, sizes),
             ));
         }
         if let Some(wanted) = &manifest.nams_min_version {

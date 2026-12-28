@@ -174,7 +174,11 @@ pub fn available_plugins(
 ) -> HashSet<String> {
     let from_mods = mods
         .iter()
-        .filter(|installed| !installed.plugin_missing && !is_disabled(&mod_rel_path(&installed.id)))
+        .filter(|installed| {
+            !installed.plugin_missing
+                && installed.plugin_invalid.is_none()
+                && !is_disabled(&mod_rel_path(&installed.id))
+        })
         .filter_map(|installed| installed.manifest.as_ref()?.plugin.as_deref())
         .filter_map(plugin_name);
     launcher_plugins.iter().cloned().chain(from_mods).collect()
