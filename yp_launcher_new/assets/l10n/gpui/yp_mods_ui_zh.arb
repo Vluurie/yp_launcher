@@ -335,5 +335,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "modsUiPluginInvalid": "非 SDK 插件",
+  "modsUiPluginInvalidTooltip": "此 DLL 不是有效的 NAMS SDK 插件，NAMS 将跳过它。请通过第三方选项卡安装非 SDK DLL。"
 }

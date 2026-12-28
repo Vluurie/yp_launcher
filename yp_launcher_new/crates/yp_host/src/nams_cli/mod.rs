@@ -57,6 +57,25 @@ impl NamsTexturePack {
 pub struct NamsPlugin {
     pub name: String,
     pub size: i64,
+    pub valid_sdk_plugin: bool,
+    pub validation_error: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NamsModStatus {
+    pub name: String,
+    pub plugin_valid: Option<bool>,
+    pub plugin_error: Option<String>,
+}
+
+impl NamsModStatus {
+    pub fn from_json(json: &Value) -> Self {
+        Self {
+            name: text(json, "name").unwrap_or_default(),
+            plugin_valid: json.get("plugin_valid").and_then(Value::as_bool),
+            plugin_error: text(json, "plugin_error"),
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -97,6 +116,11 @@ impl NamsInfo {
                                 Some(other) => other.to_string(),
                             },
                             size: integer(plugin, "size").unwrap_or(0),
+                            valid_sdk_plugin: plugin
+                                .get("valid_sdk_plugin")
+                                .and_then(Value::as_bool)
+                                .unwrap_or(true),
+                            validation_error: text(plugin, "validation_error"),
                         })
                         .collect()
                 })
@@ -149,6 +173,23 @@ pub fn info(runner: &dyn ProcessRunner, paths: &AppPaths, game_dir: &Path, timeo
     let stdout = run_for_stdout(runner, paths, &["info"], game_dir, timeout)?;
     let decoded: Value = serde_json::from_str(&stdout).ok()?;
     decoded.is_object().then(|| NamsInfo::from_json(&decoded))
+}
+
+pub fn mods_list(
+    runner: &dyn ProcessRunner,
+    paths: &AppPaths,
+    game_dir: &Path,
+    timeout: Option<Duration>,
+) -> Option<Vec<NamsModStatus>> {
+    let stdout = run_for_stdout(runner, paths, &["mods", "list"], game_dir, timeout)?;
+    let decoded: Value = serde_json::from_str(&stdout).ok()?;
+    let mods = decoded.as_object()?.get("mods")?.as_array()?;
+    Some(
+        mods.iter()
+            .filter(|entry| entry.is_object())
+            .map(NamsModStatus::from_json)
+            .collect(),
+    )
 }
 
 pub fn verify(platform: &dyn HostPlatform, runner: &dyn ProcessRunner, paths: &AppPaths, game_dir: &Path) -> VerifyOutcome {

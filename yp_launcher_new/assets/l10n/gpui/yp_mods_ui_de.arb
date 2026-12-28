@@ -335,5 +335,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "modsUiPluginInvalid": "kein SDK-Plugin",
+  "modsUiPluginInvalidTooltip": "Diese DLL ist kein gültiges NAMS-SDK-Plugin, daher überspringt NAMS sie. Installiere Nicht-SDK-DLLs über den Tab \"Drittanbieter\"."
 }
