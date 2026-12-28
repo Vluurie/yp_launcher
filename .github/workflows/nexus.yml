@@ -131,5 +131,7 @@ jobs:
           category: ${{ matrix.category }}
           description: ${{ matrix.description }}
           archive_existing_version: true
+          allow_mod_manager_download: false
+          primary_mod_manager_download: false
           update_mod_version: true
           changelog: ${{ matrix.changelog && steps.prep.outputs.notes || '' }}
