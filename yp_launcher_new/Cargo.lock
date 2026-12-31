@@ -7080,7 +7080,7 @@ dependencies = [
 
 [[package]]
 name = "yp_app"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "embed-resource",
  "gpui",
@@ -7101,7 +7101,7 @@ dependencies = [
 
 [[package]]
 name = "yp_builders"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "image 0.25.99",
  "log",
@@ -7119,7 +7119,7 @@ dependencies = [
 
 [[package]]
 name = "yp_config"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "indexmap",
  "serde",
@@ -7131,7 +7131,7 @@ dependencies = [
 
 [[package]]
 name = "yp_core"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "dirs 7.0.0",
  "encoding_rs",
@@ -7156,7 +7156,7 @@ dependencies = [
 
 [[package]]
 name = "yp_cutscenes"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "log",
  "serde",
@@ -7170,7 +7170,7 @@ dependencies = [
 
 [[package]]
 name = "yp_docs"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "log",
  "pulldown-cmark",
@@ -7184,7 +7184,7 @@ dependencies = [
 
 [[package]]
 name = "yp_docs_ui"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "futures",
  "gpui",
@@ -7206,7 +7206,7 @@ dependencies = [
 
 [[package]]
 name = "yp_formats"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "glam",
  "image 0.25.99",
@@ -7218,7 +7218,7 @@ dependencies = [
 
 [[package]]
 name = "yp_health"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "indexmap",
  "jiff",
@@ -7239,7 +7239,7 @@ dependencies = [
 
 [[package]]
 name = "yp_host"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "dirs 7.0.0",
  "gilrs",
@@ -7265,7 +7265,7 @@ dependencies = [
 
 [[package]]
 name = "yp_i18n"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "log",
  "serde",
@@ -7276,7 +7276,7 @@ dependencies = [
 
 [[package]]
 name = "yp_inspector"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "image 0.25.99",
  "tempfile",
@@ -7287,7 +7287,7 @@ dependencies = [
 
 [[package]]
 name = "yp_mods"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "indexmap",
  "jiff",
@@ -7304,7 +7304,7 @@ dependencies = [
 
 [[package]]
 name = "yp_mods_ui"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "futures",
  "gpui",
@@ -7327,7 +7327,7 @@ dependencies = [
 
 [[package]]
 name = "yp_nier_ui"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "cosmic-text",
  "flate2",
@@ -7342,7 +7342,7 @@ dependencies = [
 
 [[package]]
 name = "yp_settings_ui"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "futures",
  "gpui",
@@ -7368,7 +7368,7 @@ dependencies = [
 
 [[package]]
 name = "yp_shell"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "futures",
  "gpui",
@@ -7392,7 +7392,7 @@ dependencies = [
 
 [[package]]
 name = "yp_state"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "futures",
  "gpui",
@@ -7418,7 +7418,7 @@ dependencies = [
 
 [[package]]
 name = "yp_thirdparty"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "indexmap",
  "log",
@@ -7435,7 +7435,7 @@ dependencies = [
 
 [[package]]
 name = "yp_ui"
-version = "5.0.1"
+version = "5.1.0"
 dependencies = [
  "futures",
  "gpui",

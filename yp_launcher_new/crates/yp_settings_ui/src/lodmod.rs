@@ -1,5 +1,5 @@
 use gpui::{ScrollHandle, Subscription};
-use yp_config::Setting;
+use yp_config::{Category, Setting};
 use yp_state::{ConfigStore, prelude::*};
 use yp_ui::prelude::*;
 
@@ -12,7 +12,60 @@ use crate::upscalers;
 const SCOPE: &str = "lodmod";
 const FILE: &str = "lodmod.toml";
 const MASTER: &str = "lodmod.enabled";
+const D3D12_CATEGORY: &str = "graphics/d3d12";
 pub const TAB: TabScope = TabScope::roots(&["graphics"]);
+
+fn split_upscaling_plans(
+    plans: Vec<CardPlan>,
+    store: &ConfigStore,
+    strings: &'static yp_i18n::Strings,
+) -> Vec<CardPlan> {
+    let mut out = Vec::with_capacity(plans.len() + 1);
+    for mut plan in plans {
+        if plan.category.id != D3D12_CATEGORY {
+            out.push(plan);
+            continue;
+        }
+        let (upscale_settings, d3d12_settings): (Vec<Setting>, Vec<Setting>) = plan
+            .settings
+            .into_iter()
+            .partition(|setting| extras::is_upscaler_setting(&setting.id));
+        let (upscale_advanced, d3d12_advanced): (Vec<Setting>, Vec<Setting>) = plan
+            .advanced
+            .into_iter()
+            .partition(|setting| extras::is_upscaler_setting(&setting.id));
+
+        if !d3d12_settings.is_empty() || !d3d12_advanced.is_empty() {
+            let refs: Vec<&Setting> = d3d12_settings.iter().chain(&d3d12_advanced).collect();
+            plan.changed = schema_page::changed_labels(&refs, store);
+            plan.category.count = refs.len();
+            plan.settings = d3d12_settings;
+            plan.advanced = d3d12_advanced;
+            out.push(plan);
+        }
+
+        if !upscale_settings.is_empty() || !upscale_advanced.is_empty() {
+            let refs: Vec<&Setting> = upscale_settings.iter().chain(&upscale_advanced).collect();
+            let changed = schema_page::changed_labels(&refs, store);
+            out.push(CardPlan {
+                id: schema_page::card_id(SCOPE, extras::UPSCALING_CATEGORY),
+                advanced_id: schema_page::card_id(
+                    SCOPE,
+                    &format!("{}-advanced", extras::UPSCALING_CATEGORY),
+                ),
+                category: Category {
+                    id: extras::UPSCALING_CATEGORY.to_owned(),
+                    title: strings.graphics_upscaling_category().to_owned(),
+                    count: refs.len(),
+                },
+                settings: upscale_settings,
+                advanced: upscale_advanced,
+                changed,
+            });
+        }
+    }
+    out
+}
 
 #[derive(Clone, PartialEq)]
 enum Destination {
@@ -253,7 +306,7 @@ impl LodModTab {
             }
             content.extend(rows.field(SCOPE, setting, &self.config, Marker::Always, window, cx));
         }
-        if plan.category.id == "graphics/d3d12" && !has_upscaler_setting {
+        if plan.category.id == extras::UPSCALING_CATEGORY && !has_upscaler_setting {
             content.push(upscalers::section(window, cx));
         }
         let advanced = schema_page::generic_rows(
@@ -291,7 +344,7 @@ impl Render for LodModTab {
             &self.config,
             cx,
         );
-        let plans = schema_page::plans(SCOPE, &TAB, store);
+        let plans = split_upscaling_plans(schema_page::plans(SCOPE, &TAB, store), store, strings);
         let detail = self.selected.as_ref().and_then(|selected| match selected {
             Destination::Category(id) => {
                 let plan = plans.iter().find(|p| p.category.id == *id)?;

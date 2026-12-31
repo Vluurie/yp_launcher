@@ -1,25 +1,52 @@
 use std::path::{Path, PathBuf};
 
-use gpui::{PathPromptOptions, ScrollHandle, Subscription, Task};
+use gpui::{FontWeight, MouseButton, NavigationDirection, PathPromptOptions, ScrollHandle, Subscription, Task};
+use serde_json::Value as Json;
 use yp_builders::CheatTableOutcome;
-use yp_config::{Kind, Setting};
+use yp_config::{Kind, Setting, naiom_keys};
+use yp_host::launch::nams_dll;
 use yp_state::ConfigStore;
 use yp_state::prelude::*;
 use yp_ui::prelude::*;
-use yp_host::launch::nams_dll;
 use yp_ui::{
-    Button, ButtonStyle, Icon, IconButton, IconName, IconSize, Label, LabelSize, TintColor, Tooltip,
+    Button, ButtonStyle, CaptureFlow, CaptureInput, Icon, IconButton, IconName, IconSize,
+    KeyCapture, Label, LabelSize, Select, SelectItem, SettingRow, TintColor, Tooltip,
 };
 
+use crate::binding::{
+    Capture, ModifierState, PointerButton, controller_label, display_binding, is_controller_binding,
+};
 use crate::extras::CONTENT_GRID_PREFIX;
-use crate::fields::Marker;
+use crate::fields::{Marker, field_id};
+use crate::naiom::{allows_mouse, controller_options};
 use crate::page::{banner, card, column, muted_text, row_divider, tab_page};
 use crate::schema_page::{self, CardPlan, RowContext, TabScope};
 
 const SCOPE: &str = "nams";
 const FILE: &str = "nams.toml";
 const CONTENT_CATEGORY: &str = "content";
-pub const TAB: TabScope = TabScope::roots(&["native", "content", "thirdparty"]);
+const MOD_MENU_PAD_ID: &str = "nams.mod_menu.pad";
+pub const TAB: TabScope = TabScope::roots(&["native", "mod_menu", "content", "thirdparty"]);
+
+pub fn toggle_controller_button(current: &str, button: &str) -> String {
+    let mut parts = naiom_keys::combo_parts(current);
+    if let Some(index) = parts.iter().position(|part| part == button) {
+        parts.remove(index);
+    } else {
+        parts.push(button.to_owned());
+    }
+    parts.join("+")
+}
+
+fn pointer_button(button: MouseButton) -> PointerButton {
+    match button {
+        MouseButton::Left => PointerButton::Left,
+        MouseButton::Right => PointerButton::Right,
+        MouseButton::Middle => PointerButton::Middle,
+        MouseButton::Navigate(NavigationDirection::Back) => PointerButton::Back,
+        MouseButton::Navigate(NavigationDirection::Forward) => PointerButton::Forward,
+    }
+}
 
 pub fn is_grid_setting(setting: &Setting) -> bool {
     setting.kind == Kind::Bool && setting.id.starts_with(CONTENT_GRID_PREFIX)
@@ -73,6 +100,8 @@ fn file_name(path: &Path) -> String {
 pub struct NamsTab {
     config: Entity<ConfigStore>,
     scroll: ScrollHandle,
+    capturing: Option<SharedString>,
+    capture: Capture,
     cheat_table: Option<CheatTableNotice>,
     convert_task: Option<Task<()>>,
     dll_rejected: bool,
@@ -92,12 +121,19 @@ impl NamsTab {
         Self {
             config,
             scroll: ScrollHandle::new(),
+            capturing: None,
+            capture: Capture::new(),
             cheat_table: None,
             convert_task: None,
             dll_rejected: false,
             dll_task: None,
             _subscriptions: subscriptions,
         }
+    }
+
+    pub fn set_binding(&mut self, id: &str, binding: &str, cx: &mut Context<Self>) {
+        self.config
+            .update(cx, |store, cx| store.set(id, Json::String(binding.to_owned()), cx));
     }
 
     pub fn dll_rejected(&self) -> bool {
@@ -242,8 +278,220 @@ impl NamsTab {
     }
 
     pub fn confirm_reset(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.capturing = None;
+        self.capture = Capture::new();
         let text = schema_page::reset_text(&TAB, self.config.read(cx), cx.t());
         schema_page::confirm_reset(TAB, &text, &self.config, window, cx);
+    }
+
+    fn clear_binding_button(
+        &self,
+        id: ElementId,
+        setting_id: SharedString,
+        cx: &mut Context<Self>,
+    ) -> IconButton {
+        IconButton::new((id, "clear"), IconName::Close)
+            .icon_size(IconSize::Small)
+            .icon_color(Color::Secondary)
+            .tooltip(Tooltip::text(cx.t().naiom_cursor_clear()))
+            .on_click(cx.listener(move |this, _, _, cx| {
+                if this.capturing.as_ref() == Some(&setting_id) {
+                    this.capturing = None;
+                    this.capture = Capture::new();
+                }
+                this.set_binding(&setting_id, "", cx);
+            }))
+    }
+
+    fn key_binding_row(&self, setting: &Setting, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let strings = cx.t();
+        let sizes = window.sizes(cx);
+        let value = self.config.read(cx).text(&setting.id);
+        let id = field_id(SCOPE, &setting.id);
+        let setting_id = SharedString::from(setting.id.clone());
+        let mouse = allows_mouse(setting);
+        let pending = (self.capturing.as_ref() == Some(&setting_id))
+            .then(|| self.capture.pending_label())
+            .flatten()
+            .map(SharedString::from)
+            .unwrap_or_else(|| SharedString::new_static(strings.press_key()));
+        let change_id = setting_id.clone();
+        let input_id = setting_id.clone();
+        let view = cx.entity().downgrade();
+        let capture = KeyCapture::new((id.clone(), "capture"), display_binding(&value, strings))
+            .capturing_label(pending)
+            .capture_modifiers(true)
+            .capture_mouse(mouse)
+            .capture_wheel(mouse)
+            .on_capturing_change(cx.listener(move |this, active: &bool, _, cx| {
+                if *active {
+                    this.capturing = Some(change_id.clone());
+                    this.capture = Capture::new();
+                } else if this.capturing.as_ref() == Some(&change_id) {
+                    this.capturing = None;
+                    this.capture = Capture::new();
+                }
+                cx.notify();
+            }))
+            .on_input(move |input: &CaptureInput, _, cx| {
+                let input_id = input_id.clone();
+                view.update(cx, |this, cx| {
+                    let result = match input {
+                        CaptureInput::Key(keystroke) => {
+                            let state = ModifierState {
+                                shift: keystroke.modifiers.shift,
+                                ctrl: keystroke.modifiers.control,
+                                alt: keystroke.modifiers.alt,
+                            };
+                            this.capture.key_down_with(state, &keystroke.key)
+                        }
+                        CaptureInput::Modifiers(modifiers) => {
+                            let state = ModifierState {
+                                shift: modifiers.shift,
+                                ctrl: modifiers.control,
+                                alt: modifiers.alt,
+                            };
+                            this.capture.modifiers_changed(state)
+                        }
+                        CaptureInput::Mouse(button) => {
+                            this.capture.pointer_down(pointer_button(*button), mouse)
+                        }
+                        CaptureInput::Wheel(delta) => this.capture.wheel(f32::from(delta.y), mouse),
+                    };
+                    if let Some(binding) = result {
+                        this.capturing = None;
+                        this.set_binding(&input_id, &binding, cx);
+                        CaptureFlow::Finish
+                    } else {
+                        cx.notify();
+                        CaptureFlow::Continue
+                    }
+                })
+                .unwrap_or(CaptureFlow::Finish)
+            });
+        let clear = (!value.is_empty()).then(|| self.clear_binding_button(id.clone(), setting_id, cx));
+        SettingRow::new(id, setting.label.clone())
+            .description_opt(
+                Some(SharedString::from(setting.description.clone())).filter(|text| !text.is_empty()),
+            )
+            .apply_marker(Marker::RestartOnly.kind(setting.restart_required))
+            .hoverable(false)
+            .control(
+                h_flex()
+                    .items_center()
+                    .gap(sizes.spacing_sm)
+                    .child(capture)
+                    .children(clear),
+            )
+            .into_any_element()
+    }
+
+    fn pad_binding_row(&self, setting: &Setting, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let strings = cx.t();
+        let theme = cx.theme();
+        let sizes = window.sizes(cx);
+        let value = self.config.read(cx).text(&setting.id);
+        let parts = naiom_keys::combo_parts(&value);
+        let id = field_id(SCOPE, &setting.id);
+        let setting_id = SharedString::from(setting.id.clone());
+        let badge = h_flex()
+            .flex_none()
+            .justify_center()
+            .items_center()
+            .gap(sizes.spacing_md)
+            .min_w(sizes.config_input_width)
+            .px(sizes.padding_md)
+            .py(sizes.padding_sm)
+            .rounded(Sizes::CONTROL_RADIUS)
+            .border_1()
+            .border_color(theme.colors.border_medium)
+            .bg(theme.colors.input_background)
+            .text_size(sizes.font_sm)
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(if value.is_empty() {
+                theme.colors.text_muted
+            } else {
+                theme.colors.text_primary
+            })
+            .when(is_controller_binding(&value), |this| {
+                this.child(
+                    Icon::new(IconName::SportsEsportsOutlined)
+                        .size(IconSize::Small)
+                        .color(Color::Accent),
+                )
+            })
+            .child(display_binding(&value, strings));
+        let options = controller_options(setting);
+        let picker = (!options.is_empty()).then(|| {
+            let select_id = setting_id.clone();
+            Select::new((id.clone(), "controller"), SharedString::default())
+                .trigger_icon(IconName::SportsEsportsOutlined)
+                .tooltip(strings.keybind_pick_controller())
+                .items(options.iter().map(|option| {
+                    let active = parts.iter().any(|part| part == option);
+                    SelectItem::new(controller_label(option, strings).unwrap_or(option), *option).icon(
+                        if active {
+                            IconName::CheckBox
+                        } else {
+                            IconName::CheckBoxOutlineBlank
+                        },
+                    )
+                }))
+                .on_select(cx.listener(move |this, option: &&'static str, _, cx| {
+                    let current = this.config.read(cx).text(&select_id);
+                    let next = toggle_controller_button(&current, option);
+                    this.set_binding(&select_id, &next, cx);
+                }))
+        });
+        let clear = (!value.is_empty()).then(|| self.clear_binding_button(id.clone(), setting_id, cx));
+        SettingRow::new(id, setting.label.clone())
+            .description_opt(
+                Some(SharedString::from(setting.description.clone())).filter(|text| !text.is_empty()),
+            )
+            .apply_marker(Marker::RestartOnly.kind(setting.restart_required))
+            .hoverable(false)
+            .control(
+                h_flex()
+                    .items_center()
+                    .gap(sizes.spacing_sm)
+                    .child(badge)
+                    .children(picker)
+                    .children(clear),
+            )
+            .into_any_element()
+    }
+
+    fn setting_rows(
+        &self,
+        settings: &[Setting],
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> Vec<AnyElement> {
+        let mut context = RowContext::default();
+        let mut rows = Vec::new();
+        for setting in settings {
+            let element = if setting.id == MOD_MENU_PAD_ID {
+                self.pad_binding_row(setting, window, cx)
+            } else if setting.is_key_binding() {
+                self.key_binding_row(setting, window, cx)
+            } else {
+                schema_page::field(SCOPE, setting, &self.config, Marker::RestartOnly, cx)
+                    .into_any_element()
+            };
+            rows.extend(context.wrap(setting, element, &self.config, window, cx));
+        }
+        rows
+    }
+
+    fn category_card(
+        &self,
+        plan: CardPlan,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let rows = self.setting_rows(&plan.settings, window, cx);
+        let advanced = self.setting_rows(&plan.advanced, window, cx);
+        schema_page::finish_card(plan, rows, advanced, window, cx).into_any_element()
     }
 
     fn cheat_table_card(&self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
@@ -398,14 +646,7 @@ impl Render for NamsTab {
                 if plan.category.id == CONTENT_CATEGORY {
                     wide.push(self.content_card(plan, window, cx));
                 } else {
-                    cards.push(schema_page::generic_card(
-                        SCOPE,
-                        plan,
-                        &self.config,
-                        Marker::RestartOnly,
-                        window,
-                        cx,
-                    ));
+                    cards.push(self.category_card(plan, window, cx));
                 }
             }
             cards.insert(0, self.nams_dll_card(window, cx));
@@ -462,5 +703,35 @@ mod tests {
         assert_eq!(grid, vec!["nams.content.custom_items"]);
         let master = schema.setting("nams.experimental_default_outfits").unwrap();
         assert!(!is_grid_setting(master));
+    }
+
+    #[test]
+    fn mod_menu_settings_belong_to_the_nams_tab_and_toggle_pad_combos() {
+        let schema: yp_config::Schema =
+            serde_json::from_value(yp_config::testing::sample_schema()).unwrap();
+        let ids: Vec<&str> = TAB
+            .settings(&schema)
+            .filter(|setting| setting.category == "mod_menu")
+            .map(|setting| setting.id.as_str())
+            .collect();
+        assert_eq!(
+            ids,
+            vec![
+                "nams.mod_menu.enabled",
+                "nams.mod_menu.key",
+                "nams.mod_menu.pad",
+                "nams.mod_menu.keep_running",
+            ]
+        );
+        assert_eq!(
+            toggle_controller_button("CONTROLLER_LTHUMB+CONTROLLER_RTHUMB", "CONTROLLER_RTHUMB"),
+            "CONTROLLER_LTHUMB"
+        );
+        assert_eq!(
+            toggle_controller_button("CONTROLLER_LTHUMB", "CONTROLLER_RTHUMB"),
+            "CONTROLLER_LTHUMB+CONTROLLER_RTHUMB"
+        );
+        assert_eq!(toggle_controller_button("", "CONTROLLER_BACK"), "CONTROLLER_BACK");
+        assert_eq!(toggle_controller_button("CONTROLLER_BACK", "CONTROLLER_BACK"), "");
     }
 }

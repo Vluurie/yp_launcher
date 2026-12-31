@@ -272,10 +272,9 @@ fn fixed_values_are_dropdowns_with_translated_labels(cx: &mut TestAppContext) {
     assert_eq!(lod[1].1.as_ref(), vanilla);
     let shadows = options("lodmod.shadow_resolution", cx);
     assert_eq!(shadows.len(), 5);
-    let experimental = cx.update(|cx| cx.t().graphics_backend_d3d12_experimental());
     let backend = options("nams.graphics_backend", cx);
     assert_eq!(backend[0], (json!("d3d11"), "Direct3D 11".into()));
-    assert_eq!(backend[1], (json!("d3d12"), experimental.into()));
+    assert_eq!(backend[1], (json!("d3d12"), "Direct3D 12".into()));
 }
 
 #[gpui::test]
@@ -364,14 +363,32 @@ fn direct3d_12_settings_follow_the_backend_not_lodmod(cx: &mut TestAppContext) {
     let switch = "lodmod.d3d12_backend";
     let rtao = "lodmod.d3d12.ambient_occlusion";
     let radius = "lodmod.d3d12.ao_radius";
+    let upscaler = "lodmod.d3d12.upscaler";
     assert!(!shown(switch, &stores, cx), "the dropdown stands for the in-game switch");
     assert!(!shown(rtao, &stores, cx));
+    assert!(!shown("lodmod.d3d12.sun_shadows", &stores, cx));
+    assert!(shown(upscaler, &stores, cx), "upscaler works on D3D11 too");
+    assert!(shown("lodmod.d3d12.dx11_upscaler", &stores, cx));
+    assert!(!shown("lodmod.d3d12.upscale_quality", &stores, cx));
+    assert!(!shown("lodmod.d3d12.dlss_preset", &stores, cx));
+    assert!(!shown("lodmod.d3d12.fsr_sharpness", &stores, cx));
+    stores.config.update(cx, |store, cx| store.set_now(upscaler, json!("dlss"), cx));
+    cx.run_until_parked();
+    assert!(shown("lodmod.d3d12.upscale_quality", &stores, cx));
+    assert!(shown("lodmod.d3d12.dlss_preset", &stores, cx));
+    assert!(!shown("lodmod.d3d12.fsr_sharpness", &stores, cx));
+    stores.config.update(cx, |store, cx| store.set_now(upscaler, json!("fsr"), cx));
+    cx.run_until_parked();
+    assert!(shown("lodmod.d3d12.upscale_quality", &stores, cx));
+    assert!(!shown("lodmod.d3d12.dlss_preset", &stores, cx));
+    assert!(shown("lodmod.d3d12.fsr_sharpness", &stores, cx));
     stores.config.update(cx, |store, cx| store.set_now("nams.graphics_backend", json!("d3d12"), cx));
     cx.run_until_parked();
     assert!(shown(rtao, &stores, cx), "LodMod is off, D3D12 is on");
     assert!(!shown(radius, &stores, cx), "tuning waits for RTAO");
-    assert!(!shown("lodmod.d3d12.sun_shadows", &stores, cx));
-    assert!(!shown("lodmod.d3d12.cull_casters", &stores, cx));
+    assert!(shown("lodmod.d3d12.sun_shadows", &stores, cx));
+    assert!(shown("lodmod.d3d12.cull_casters", &stores, cx));
+    assert!(!shown("lodmod.d3d12.dx11_upscaler", &stores, cx), "DX11 toggle hides on D3D12");
     stores.config.update(cx, |store, cx| store.set_now(rtao, json!(true), cx));
     cx.run_until_parked();
     assert!(shown(radius, &stores, cx));
@@ -1286,10 +1303,10 @@ fn d3d12_upscaler_section_downloads_removes_and_auto_downloads_on_select(cx: &mu
     window.simulate_resize(size(px(1400.), px(900.)));
     settle(window);
 
-    let d3d12 = window
-        .debug_bounds("lod-category-graphics/d3d12")
-        .expect("d3d12 category");
-    window.simulate_click(d3d12.center(), gpui::Modifiers::none());
+    let upscaling = window
+        .debug_bounds("lod-category-graphics/upscaling")
+        .expect("upscaling category");
+    window.simulate_click(upscaling.center(), gpui::Modifiers::none());
     settle(window);
 
     assert!(window.debug_bounds("d3d12-upscalers-section").is_some());

@@ -149,6 +149,14 @@ pub const SHOWN: &[Shown] = &[
         when: When::On("lodmod.high_grids.enabled"),
     },
     Shown {
+        id: "lodmod.d3d12.sun_shadow_softness",
+        when: When::On(SUN_SHADOWS_ID),
+    },
+    Shown {
+        id: "lodmod.d3d12.sun_shadow_denoise",
+        when: When::On(SUN_SHADOWS_ID),
+    },
+    Shown {
         id: "lodmod.d3d12.ao_radius",
         when: When::On(RTAO_ID),
     },
@@ -159,6 +167,34 @@ pub const SHOWN: &[Shown] = &[
     Shown {
         id: "lodmod.d3d12.ao_samples",
         when: When::On(RTAO_ID),
+    },
+    Shown {
+        id: "lodmod.d3d12.ao_temporal",
+        when: When::On(RTAO_ID),
+    },
+    Shown {
+        id: "lodmod.d3d12.water_reflection_detail",
+        when: When::On(WATER_REFLECTIONS_ID),
+    },
+    Shown {
+        id: "lodmod.d3d12.water_reflection_strength",
+        when: When::On(WATER_REFLECTIONS_ID),
+    },
+    Shown {
+        id: DX11_UPSCALER_ID,
+        when: When::Check(|store| !d3d12_active(store)),
+    },
+    Shown {
+        id: "lodmod.d3d12.upscale_quality",
+        when: When::Check(upscaler_active),
+    },
+    Shown {
+        id: "lodmod.d3d12.dlss_preset",
+        when: When::Check(dlss_active),
+    },
+    Shown {
+        id: "lodmod.d3d12.fsr_sharpness",
+        when: When::Check(fsr_active),
     },
 ];
 
@@ -301,14 +337,6 @@ const fn comparison(
 }
 
 pub const AFTER: &[Attached] = &[
-    Attached {
-        id: GRAPHICS_BACKEND_ID,
-        extra: Extra::Warning {
-            key: "nams-d3d12-experimental",
-            when: When::Check(d3d12_active),
-            text: Strings::graphics_backend_d3d12_warning,
-        },
-    },
     Attached {
         id: D3D12_UPSCALER_ID,
         extra: Extra::D3d12Upscalers,
@@ -583,26 +611,38 @@ pub fn d3d12_active(store: &ConfigStore) -> bool {
     }
 }
 
+pub const UPSCALING_CATEGORY: &str = "graphics/upscaling";
+const SUN_SHADOWS_ID: &str = "lodmod.d3d12.sun_shadows";
 const RTAO_ID: &str = "lodmod.d3d12.ambient_occlusion";
+const WATER_REFLECTIONS_ID: &str = "lodmod.d3d12.water_reflections";
 pub const D3D12_UPSCALER_ID: &str = "lodmod.d3d12.upscaler";
-const D3D12_UPSCALER_PREFIX: &str = "lodmod.d3d12.upscaler";
+pub const DX11_UPSCALER_ID: &str = "lodmod.d3d12.dx11_upscaler";
+const UPSCALER_IDS: &[&str] = &[
+    D3D12_UPSCALER_ID,
+    DX11_UPSCALER_ID,
+    "lodmod.d3d12.upscale_quality",
+    "lodmod.d3d12.dlss_preset",
+    "lodmod.d3d12.fsr_sharpness",
+];
+
+pub fn is_upscaler_setting(id: &str) -> bool {
+    UPSCALER_IDS.contains(&id)
+}
+
+fn upscaler_active(store: &ConfigStore) -> bool {
+    let value = store.text(D3D12_UPSCALER_ID);
+    !value.is_empty() && value != "off"
+}
+
+fn dlss_active(store: &ConfigStore) -> bool {
+    store.text(D3D12_UPSCALER_ID) == "dlss"
+}
+
+fn fsr_active(store: &ConfigStore) -> bool {
+    store.text(D3D12_UPSCALER_ID) == "fsr"
+}
 
 pub const CATEGORY_SHOWN: &[(&str, When)] = &[("graphics/d3d12", When::Check(d3d12_active))];
-
-pub const ONLY_SHOWN: &[(&str, &[&str])] = &[(
-    "graphics/d3d12",
-    &[
-        RTAO_ID,
-        "lodmod.d3d12.ao_radius",
-        "lodmod.d3d12.ao_strength",
-        "lodmod.d3d12.ao_samples",
-        D3D12_UPSCALER_ID,
-    ],
-)];
-
-fn graphics_backend_label(strings: &Strings, value: &Json) -> Option<String> {
-    (value.as_str() == Some(D3D12_BACKEND)).then(|| strings.graphics_backend_d3d12_experimental().to_owned())
-}
 
 pub const OPTIONS: &[(&str, &[f64])] = &[(
     "texture_injection.vram_budget_mb",
@@ -614,7 +654,6 @@ pub const OPTION_LABELS: &[(&str, OptionLabel)] = &[
     ("lodmod.bloom_drop_coarse_levels", bloom_drop_label),
     ("lodmod.high_grids.rings", high_grids_rings_label),
     ("texture_injection.vram_budget_mb", vram_budget_label),
-    (GRAPHICS_BACKEND_ID, graphics_backend_label),
 ];
 
 pub const ITEM_LABELS: &[(&str, ItemLabel)] = &[("lodmod.shadow_blur_scale", Strings::shadow_blur_cascade)];
@@ -657,19 +696,14 @@ pub const COLUMN_LABELS: &[(&str, Text)] = &[
 
 pub fn is_shown(setting: &Setting, store: &ConfigStore) -> bool {
     let gated = FILE_GATES.iter().any(|gate| gate.hides(setting, store));
-    !gated
-        && !is_override(setting)
-        && CATEGORY_SHOWN
+    let category_ok = UPSCALER_IDS.contains(&setting.id.as_str())
+        || CATEGORY_SHOWN
             .iter()
             .filter(|(category, _)| is_in_category(&setting.category, category))
-            .all(|(_, when)| when.holds(store))
-        && ONLY_SHOWN
-            .iter()
-            .filter(|(category, _)| setting.category == *category)
-            .all(|(_, ids)| {
-                ids.contains(&setting.id.as_str())
-                    || setting.id.starts_with(D3D12_UPSCALER_PREFIX)
-            })
+            .all(|(_, when)| when.holds(store));
+    !gated
+        && !is_override(setting)
+        && category_ok
         && SHOWN
             .iter()
             .filter(|rule| rule.id == setting.id)
