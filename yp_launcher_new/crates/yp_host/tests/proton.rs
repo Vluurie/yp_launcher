@@ -98,6 +98,27 @@ fn any_proton_comes_from_any_steam_root() {
 }
 
 #[test]
+fn any_proton_comes_from_a_secondary_library_of_a_flatpak_steam() {
+    let tree = FakeSteamTree::create();
+    let root = posix::join_all(&tree.home, &[".var", "app", "com.valvesoftware.Steam", ".local", "share", "Steam"]);
+    let library = posix::join_all(&tree.home, &["mnt", "ssd", "SteamLibrary"]);
+    support::write(
+        &posix::join_all(&root, &["steamapps", "libraryfolders.vdf"]),
+        &format!("\"libraryfolders\"\n{{\n\"0\" {{ \"path\" \"{root}\" }}\n\"1\" {{ \"path\" \"{library}\" }}\n}}\n"),
+    );
+    support::mkdirs(&posix::join_all(&root, &["steamapps", "common", "Steamworks Shared"]));
+    support::mkdirs(&posix::join_all(&library, &["steamapps", "common", "Proton BattlEye Runtime"]));
+    let proton = support::write(
+        &posix::join_all(&library, &["steamapps", "common", "Proton - Experimental", "proton"]),
+        "#!/bin/sh\n",
+    );
+    let ctx = tree.plain().with_default_steam_roots();
+    assert_eq!(ctx.steam_roots(), [root]);
+    assert_eq!(find_any_proton_path(&ctx), Some(proton));
+    assert!(yp_host::wine::runtime::is_available(&ctx));
+}
+
+#[test]
 fn any_proton_is_none_when_no_root_has_one() {
     let tree = FakeSteamTree::create();
     tree.add_steam_root();

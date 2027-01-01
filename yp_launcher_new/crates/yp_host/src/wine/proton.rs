@@ -2,6 +2,7 @@ use std::time::SystemTime;
 
 use yp_core::wine_paths::{posix, NIER_STEAM_APP_ID};
 
+use super::native_steam::native_steam_libraries;
 use super::{is_file, subdir_names, WineContext};
 
 pub const COMPAT_DATA_VAR: &str = "STEAM_COMPAT_DATA_PATH";
@@ -43,7 +44,9 @@ pub fn find_proton_path(steam_root: &str, library_root: &str) -> Option<String> 
 }
 
 pub fn find_any_proton_path(ctx: &WineContext) -> Option<String> {
-    ctx.steam_roots().iter().find_map(|root| find_proton_path(root, root))
+    native_steam_libraries(ctx)
+        .iter()
+        .find_map(|library| find_proton_path(library, library))
 }
 
 pub fn has_any_proton(ctx: &WineContext) -> bool {

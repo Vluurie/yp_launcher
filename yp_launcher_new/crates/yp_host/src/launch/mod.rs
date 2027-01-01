@@ -1,5 +1,6 @@
 pub mod command;
 pub mod failure;
+pub mod flatpak;
 pub mod nams_dll;
 pub mod record;
 pub mod steam;
