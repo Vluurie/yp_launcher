@@ -13,6 +13,7 @@ use super::{merge_installations, nams_settings_path, posix_text, HostPlatform, V
 use crate::launch::command::{
     build_crossover, build_plain_wine, build_proton, CrossOverLaunch, LaunchCommand, ProtonLaunch,
 };
+use crate::launch::flatpak;
 use crate::wine::native_steam::find_nier_in_native_steam;
 use crate::wine::prefix_steam::find_nier_in_prefixes;
 use crate::wine::runtime::{self, WineRuntime, WineSource};
@@ -172,6 +173,7 @@ impl HostPlatform for WineAdapter {
                 },
                 request.invocation,
             )
+            .map(|command| flatpak::wrap(&self.ctx, self.runner.as_ref(), &game_exe, request.invocation, command))
             .ok_or_else(|| LaunchUnavailable::ProtonMissing {
                 proton: PathBuf::from(&runtime.binary),
             }),

@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use crate::host::HostEnv;
 
 pub const NIER_STEAM_APP_ID: &str = "524220";
+pub const FLATPAK_STEAM_APP_ID: &str = "com.valvesoftware.Steam";
 pub const WINE_DEBUG_VAR: &str = "WINEDEBUG";
 pub const WINE_DEBUG_DEFAULT: &str = "-all";
 
@@ -232,7 +233,7 @@ pub fn default_steam_roots(home: &str) -> Vec<String> {
         posix::join_all(home, &[".steam", "steam"]),
         posix::join_all(home, &[".local", "share", "Steam"]),
         posix::join_all(home, &["snap", "steam", "common", ".local", "share", "Steam"]),
-        posix::join_all(home, &[".var", "app", "com.valvesoftware.Steam", ".local", "share", "Steam"]),
+        posix::join_all(home, &[".var", "app", FLATPAK_STEAM_APP_ID, ".local", "share", "Steam"]),
     ]
 }
 
